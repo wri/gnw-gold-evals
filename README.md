@@ -286,6 +286,7 @@ The repo commits [Claude Code](https://claude.com/claude-code) skills under `.cl
 | [`new-case`](.claude/skills/new-case/SKILL.md) | writing a new case: an interview about the capability, which expected field switches on which check, and verified answers before `done` |
 | [`release-gate`](.claude/skills/release-gate/SKILL.md) | the two-run release verdict: comparability checks, the `diff_runs.py` gate, and reading the count against trial noise |
 | [`sync-catalog`](.claude/skills/sync-catalog/SKILL.md) | refreshing the snapshot of project-zeno's dataset catalogue and reading what it changes in coverage |
+| [`failures-sheet`](.claude/skills/failures-sheet/SKILL.md) | a BENCHMARK run's failures as a claude.ai Sheet: every question not right on every attempt, with each reply, the checks and a comparison with the previous run |
 
 ## Legacy tools
 
