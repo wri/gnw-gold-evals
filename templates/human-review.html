@@ -42,6 +42,29 @@
   --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --s-other: #6f6e69;
   color-scheme: dark;
 }
+/* The page's own theme switch wins over the viewer's theme. */
+html:root[data-page-theme="light"] {
+  --bg: #F7F7F5; --surface: #FFFFFF; --line: #E2E2DE; --line-soft: #EFEFEB;
+  --fg: #1A1A1A; --fg-2: #3A3A3A; --muted: #595959; --btn-line: #BDBDB8;
+  --accent: #1E5AA8; --accent-ink: #123D75; --accent-soft: #E8F0FA;
+  --fail: #A8470F; --fail-ink: #8A3A0C; --fail-soft: #FBEDE3;
+  --cant: #4A4A4A; --on-strong: #FFFFFF; --chip: #F0F0EC;
+  --expected-bg: #F3F6FA; --expected-ink: #3B4F6B; --shadow: rgba(0, 0, 0, 0.06);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --s-other: #9a9994;
+  color-scheme: light;
+}
+html:root[data-page-theme="dark"] {
+  --bg: #151615; --surface: #1E1F1E; --line: #353633; --line-soft: #2A2B29;
+  --fg: #EEEDEA; --fg-2: #D3D2CD; --muted: #A4A39D; --btn-line: #575852;
+  --accent: #79A8E8; --accent-ink: #B4CEF2; --accent-soft: #1D2B3E;
+  --fail: #E3864D; --fail-ink: #F2AB80; --fail-soft: #3A2518;
+  --cant: #A8A8A3; --on-strong: #121212; --chip: #2A2B29;
+  --expected-bg: #1C2430; --expected-ink: #AEBCD0; --shadow: rgba(0, 0, 0, 0.35);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --s-other: #6f6e69;
+  color-scheme: dark;
+}
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
 a { color: var(--accent); }
@@ -59,11 +82,21 @@ button { font: inherit; color: inherit; }
 .titles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 .titles h1 { margin: 0; font-size: 17px; font-weight: 700; }
 .sub { font-size: 13px; color: var(--muted); }
+.top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.theme { display: inline-flex; border: 1px solid var(--btn-line); border-radius: 8px; overflow: hidden; }
+.theme button { min-height: 32px; padding: 0 10px; border: 0; background: var(--surface); color: var(--fg-2); font-size: 13px; cursor: pointer; }
+.theme button + button { border-left: 1px solid var(--btn-line); }
+.theme button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 .body { flex: 1 1 auto; min-height: 0; display: flex; }
 
-.rail { flex: 0 0 300px; box-sizing: border-box; overflow-y: auto; padding: 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+.rail { flex: 0 0 var(--rail-w, clamp(320px, 28vw, 480px)); min-width: 0; box-sizing: border-box; overflow-y: auto; padding: 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
 .rail section { display: flex; flex-direction: column; gap: 8px; }
 .rail > * { flex-shrink: 0; }
+.resizer { flex: 0 0 10px; margin: 0 -5px; position: relative; z-index: 2; cursor: col-resize; touch-action: none; }
+.resizer::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: transparent; transition: background 0.15s; }
+.resizer:hover::after, .resizer:focus-visible::after, .resizer.dragging::after { background: var(--accent); }
+.resizer:focus-visible { outline: none; }
+body.resizing { cursor: col-resize; user-select: none; }
 .progress { padding: 16px 18px; }
 .progress strong { font-size: 14px; font-weight: 600; }
 .bar { height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; }
@@ -200,6 +233,7 @@ textarea.missing { border-color: var(--fail); }
   .app { height: auto; min-height: 100%; }
   .top-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .body { flex-direction: column; }
+  .resizer { display: none; }
   .rail { flex: none; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .scroller { overflow: visible; }
   .col { padding-block: 16px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -222,11 +256,18 @@ textarea.missing { border-color: var(--fail); }
   <header class="top">
     <div class="top-in">
       <div class="titles"><h1>Human review</h1><span class="sub" id="subtitle"></span></div>
-      <span class="sub" id="whoami">Connecting…</span>
+      <div class="top-right">
+        <span class="sub" id="whoami">Connecting…</span>
+        <div class="theme" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
     </div>
   </header>
-  <div class="body">
-    <aside class="rail" aria-label="Your queue">
+  <div class="body" id="layout">
+    <aside class="rail" id="rail" aria-label="Your queue">
       <section class="card progress" aria-label="Progress">
         <strong id="progress-text">Loading the round</strong>
         <div class="bar" role="progressbar" aria-label="Attempts judged" aria-valuemin="0" id="progress-bar"><div id="progress-fill"></div></div>
@@ -256,6 +297,7 @@ textarea.missing { border-color: var(--fail); }
         <ol class="queue" id="queue"></ol>
       </section>
     </aside>
+    <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-controls="rail" aria-label="Resize the queue panel. Arrow keys change its width; double-click resets it." tabindex="0" aria-valuemin="260" aria-valuemax="720"></div>
     <main class="main">
       <div class="scroller" id="scroller"><div class="col" id="content"></div></div>
       <section class="dock" aria-labelledby="verdict-h" id="dock" hidden>
@@ -332,12 +374,12 @@ textarea.missing { border-color: var(--fail); }
   function loadPrefs() {
     try {
       const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
-      return { topics: new Set(raw.topics || []), langs: new Set(raw.langs || []), brief: raw.brief };
-    } catch (e) { return { topics: new Set(), langs: new Set(), brief: undefined }; }
+      return { topics: new Set(raw.topics || []), langs: new Set(raw.langs || []), brief: raw.brief, rail: raw.rail, theme: raw.theme };
+    } catch (e) { return { topics: new Set(), langs: new Set(), brief: undefined, rail: undefined, theme: undefined }; }
   }
   function savePrefs() {
     try {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({ topics: [...S.off.topics], langs: [...S.off.langs], brief: S.off.brief }));
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ topics: [...S.off.topics], langs: [...S.off.langs], brief: S.off.brief, rail: S.off.rail, theme: S.off.theme }));
     } catch (e) { /* a convenience only */ }
   }
 
@@ -784,7 +826,7 @@ textarea.missing { border-color: var(--fail); }
     const typing = t && t.closest && t.closest("textarea, input, select, [contenteditable]");
     if (e.key === "Enter") {
       if (typing) { if (e.metaKey || e.ctrlKey) { e.preventDefault(); saveAndNext(); } return; }
-      if (t && t.closest && t.closest("button, a") && !t.closest(".vbtn")) return;
+      if (t && t.closest && t.closest("button, a, [role=separator]") && !t.closest(".vbtn")) return;
       e.preventDefault(); saveAndNext();
       return;
     }
@@ -794,7 +836,66 @@ textarea.missing { border-color: var(--fail); }
   });
   const rerenderCharts = () => { if (current() && S.done == null) renderMain(); };
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerenderCharts);
-  new MutationObserver(rerenderCharts).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(rerenderCharts).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-page-theme"] });
+  function applyTheme(choice) {
+    const root = document.documentElement;
+    if (choice === "light" || choice === "dark") root.setAttribute("data-page-theme", choice);
+    else root.removeAttribute("data-page-theme");
+    document.querySelectorAll("[data-theme-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === (choice || "auto"))));
+  }
+  document.querySelectorAll("[data-theme-choice]").forEach((b) => b.addEventListener("click", () => {
+    S.off.theme = b.dataset.themeChoice === "auto" ? undefined : b.dataset.themeChoice;
+    savePrefs(); applyTheme(S.off.theme);
+  }));
+  applyTheme(S.off.theme);
+
+  // --- queue panel width ----------------------------------------------------
+  const RAIL_MIN = 260, RAIL_MAX = 720;
+  const resizer = $("resizer");
+  function railWidth() { return Math.round($("rail").getBoundingClientRect().width); }
+  function setRail(width, persist) {
+    const max = Math.max(RAIL_MIN, Math.min(RAIL_MAX, window.innerWidth - 480));
+    const w = Math.round(Math.min(max, Math.max(RAIL_MIN, width)));
+    $("layout").style.setProperty("--rail-w", w + "px");
+    resizer.setAttribute("aria-valuenow", String(w));
+    if (persist) { S.off.rail = w; savePrefs(); }
+  }
+  function resetRail() {
+    $("layout").style.removeProperty("--rail-w");
+    S.off.rail = undefined; savePrefs();
+    resizer.setAttribute("aria-valuenow", String(railWidth()));
+  }
+  resizer.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const left = $("rail").getBoundingClientRect().left;
+    resizer.setPointerCapture(e.pointerId);
+    resizer.classList.add("dragging");
+    document.body.classList.add("resizing");
+    const move = (ev) => setRail(ev.clientX - left, false);
+    const up = () => {
+      resizer.removeEventListener("pointermove", move);
+      resizer.removeEventListener("pointerup", up);
+      resizer.removeEventListener("pointercancel", up);
+      resizer.classList.remove("dragging");
+      document.body.classList.remove("resizing");
+      setRail(railWidth(), true);
+    };
+    resizer.addEventListener("pointermove", move);
+    resizer.addEventListener("pointerup", up);
+    resizer.addEventListener("pointercancel", up);
+  });
+  resizer.addEventListener("dblclick", resetRail);
+  resizer.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 80 : 24;
+    const moves = { ArrowLeft: -step, ArrowRight: step };
+    if (e.key in moves) { e.preventDefault(); setRail(railWidth() + moves[e.key], true); }
+    else if (e.key === "Home") { e.preventDefault(); setRail(RAIL_MIN, true); }
+    else if (e.key === "End") { e.preventDefault(); setRail(RAIL_MAX, true); }
+  });
+  window.addEventListener("resize", () => { if (S.off.rail) setRail(S.off.rail, false); });
+  if (S.off.rail) setRail(S.off.rail, false);
+  resizer.setAttribute("aria-valuenow", String(railWidth()));
 
   // --- start --------------------------------------------------------------
   function start() {
