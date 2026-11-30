@@ -98,9 +98,9 @@ NO_DATASET = "No dataset"
 DB_RULES = [
     {"path": "", "read": "interact", "write": "owner"},
     {"path": "verdicts", "read": "owner", "write": "owner"},
-    {"path": "verdicts/{self}", "write": "interact"},
+    {"path": "verdicts/{self}", "read": "interact", "write": "interact"},
     {"path": "progress", "read": "interact", "write": "owner"},
-    {"path": "progress/{self}", "write": "interact"},
+    {"path": "progress/{self}", "read": "interact", "write": "interact"},
 ]
 CAPABILITIES = {"db": {"rules": DB_RULES}, "user": {}}
 
