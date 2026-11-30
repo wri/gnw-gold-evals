@@ -57,6 +57,12 @@ version is a uid manifest over `cases/challenge`. Read
 | `benchmark_page.py` | Write the page data that the FE scorecards page reads (`results/benchmark/pages/<run_id>.json`) for one BENCHMARK run. Run it on the machine that ran the run, because it reads the run's agent artifacts, which are gitignored. Commit the page with the run, then regenerate `results/index.json`. `--base <run>` fills the members that a rerun did not measure from an earlier run (see [Rerunning revised members only](../benchmarks/README.md#rerunning-revised-members-only)). |
 | `plain_baseline.py` | Plain Sonnet with web search against Horizon on BENCHMARK draft-5, scored on the reply only. Output goes to `results/plain/`, never `results/benchmark/`, so the FE page cannot show it. The `ask` step spends API budget: run it only with AJ's go-ahead. |
 
+## Human review
+
+| tool | what it does |
+|---|---|
+| `human_review.py` | Run a human review round: 2 to 4 WRI experts judge chosen attempts of one run on a claude.ai page (Pass, Fail or Can't tell; the scorer's verdict stays hidden until they open Checks). `build` chooses attempts (`--ids`, `--attempt id:trial`, filters, opt-in `--random-passes N`) and writes `results/<suite>/reviews/<round>/round.json` and the page; it needs the run's saved agent states. `threads --public` makes the round's Horizon threads public (a production write: confirm first; `--dry-run` lists the calls). `url` records the published link. `collect` turns the page's saved verdicts into `verdicts.json` and `triage.json`; `triage-page` renders the classified triage for AJ. The `human-review` skill has the steps. |
+
 ## Legacy tools
 
 Status: legacy. The GOLD Google Sheet that cases used to live in is

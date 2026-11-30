@@ -18,6 +18,15 @@ The contract applies to all three ledgers, which never mix: `results/gold/`
 Each holds its own `runs/`, `recommendations/`, and gitignored `artifacts/`;
 report pages and campaigns are GOLD-only today.
 
+Any set may also hold `reviews/<round>/`: a human review round made by
+`tools/human_review.py` (the `human-review` skill), in which WRI experts
+judge chosen attempts of one run to audit the scorer. `round.json` records
+the run, the selection and each attempt's thread; `verdicts.json` the
+experts' verdicts (reviewers as R1, R2 and so on, no names); `triage.json`
+the attempts they flagged, with a proposed class and fix for AJ. The
+reviewer and triage pages are gitignored. A review never changes a run file
+or a case.
+
 A benchmark run record additionally carries `benchmark: {path, version,
 status, manifest_sha, members}`, naming the manifest (by content hash,
 errata included) that chose its cases; its `caseset`/`caseset_version` are
