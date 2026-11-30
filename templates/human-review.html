@@ -1,0 +1,835 @@
+<title>__PAGE_TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout C (AJ, 2026-11-30): rail with progress, brief, chips and queue; one
+   attempt at a time in the main column; verdict docked at the bottom. */
+:root {
+  --bg: #F7F7F5; --surface: #FFFFFF; --line: #E2E2DE; --line-soft: #EFEFEB;
+  --fg: #1A1A1A; --fg-2: #3A3A3A; --muted: #595959; --btn-line: #BDBDB8;
+  --accent: #1E5AA8; --accent-ink: #123D75; --accent-soft: #E8F0FA;
+  --fail: #A8470F; --fail-ink: #8A3A0C; --fail-soft: #FBEDE3;
+  --cant: #4A4A4A; --on-strong: #FFFFFF; --chip: #F0F0EC;
+  --expected-bg: #F3F6FA; --expected-ink: #3B4F6B; --shadow: rgba(0, 0, 0, 0.06);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --s-other: #9a9994;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151615; --surface: #1E1F1E; --line: #353633; --line-soft: #2A2B29;
+    --fg: #EEEDEA; --fg-2: #D3D2CD; --muted: #A4A39D; --btn-line: #575852;
+    --accent: #79A8E8; --accent-ink: #B4CEF2; --accent-soft: #1D2B3E;
+    --fail: #E3864D; --fail-ink: #F2AB80; --fail-soft: #3A2518;
+    --cant: #A8A8A3; --on-strong: #121212; --chip: #2A2B29;
+    --expected-bg: #1C2430; --expected-ink: #AEBCD0; --shadow: rgba(0, 0, 0, 0.35);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --s-other: #6f6e69;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151615; --surface: #1E1F1E; --line: #353633; --line-soft: #2A2B29;
+  --fg: #EEEDEA; --fg-2: #D3D2CD; --muted: #A4A39D; --btn-line: #575852;
+  --accent: #79A8E8; --accent-ink: #B4CEF2; --accent-soft: #1D2B3E;
+  --fail: #E3864D; --fail-ink: #F2AB80; --fail-soft: #3A2518;
+  --cant: #A8A8A3; --on-strong: #121212; --chip: #2A2B29;
+  --expected-bg: #1C2430; --expected-ink: #AEBCD0; --shadow: rgba(0, 0, 0, 0.35);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767; --s-other: #6f6e69;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-weight: 500; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+
+.app { height: 100%; display: flex; flex-direction: column; }
+.top { flex: none; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { padding-block: 12px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; }
+.titles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.titles h1 { margin: 0; font-size: 17px; font-weight: 700; }
+.sub { font-size: 13px; color: var(--muted); }
+.body { flex: 1 1 auto; min-height: 0; display: flex; }
+
+.rail { flex: 0 0 300px; box-sizing: border-box; overflow-y: auto; padding: 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+.rail section { display: flex; flex-direction: column; gap: 8px; }
+.rail > * { flex-shrink: 0; }
+.progress { padding: 16px 18px; }
+.progress strong { font-size: 14px; font-weight: 600; }
+.bar { height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 6px; width: 0; background: var(--accent); transition: width 0.2s; }
+.rail .brief { overflow: hidden; gap: 0; }
+.brief > button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 10px 18px; border: 0; background: var(--surface); cursor: pointer; text-align: left; }
+.brief > button span { display: flex; flex-direction: column; gap: 2px; }
+.brief b { font-size: 14px; }
+.brief small { font-size: 13px; color: var(--fg-2); }
+.brief ul { margin: 0; padding: 0 18px 14px 36px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px; }
+.chev { flex: none; transition: transform 0.15s; }
+[aria-expanded="true"] > .chev { transform: rotate(90deg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--btn-line); background: var(--surface); color: var(--fg-2); }
+.chip[aria-pressed="true"] { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.queue { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.qitem { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--surface); }
+.qitem[aria-current="true"] { border: 1.5px solid var(--accent); }
+.qitem.done { opacity: 0.7; }
+.qhead { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.qhead .mono { font-size: 12px; color: var(--muted); }
+.qtext { font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dots { display: inline-flex; gap: 4px; flex: none; }
+.dot { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--muted); }
+.dot.done { background: var(--fg); border-color: var(--fg); }
+.dot.now { border: 2.5px solid var(--accent); }
+.empty-note { font-size: 14px; color: var(--muted); margin: 0; }
+
+.main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.scroller { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.col { max-width: 920px; margin: 0 auto; padding: 24px 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+
+.question { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tags .mono { font-size: 13px; color: var(--muted); }
+.tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--fg-2); }
+.qbody { display: flex; flex-direction: column; gap: 6px; }
+.qbody p { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600; white-space: pre-line; text-wrap: pretty; }
+.expected { background: var(--expected-bg); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.expected .eyebrow { color: var(--expected-ink); }
+.expected dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 15px; line-height: 1.5; }
+.expected dt { color: var(--expected-ink); font-weight: 600; }
+.expected dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.expected dd.mono { font-size: 13px; }
+.expected small { font-size: 13px; color: var(--expected-ink); line-height: 1.45; }
+
+.attempt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.attempt-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.attempt-head span { font-size: 14px; color: var(--muted); }
+.reply { padding: 22px 26px; display: flex; flex-direction: column; gap: 12px; }
+.reply-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.reply-head a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+.md { max-width: 70ch; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol { margin: 0 0 12px; }
+.md h1, .md h2, .md h3, .md h4 { font-size: 16px; margin: 16px 0 8px; }
+.md table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; font-variant-numeric: tabular-nums; }
+.md code { font-family: var(--mono); font-size: 13px; }
+.md pre { overflow-x: auto; background: var(--bg); padding: 10px; border-radius: 6px; }
+.plain { white-space: pre-wrap; }
+
+.chart { padding: 20px 26px; display: flex; flex-direction: column; gap: 12px; }
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.chart-head h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; max-width: 56ch; }
+.btn-small { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--btn-line); background: var(--surface); font-size: 14px; font-weight: 500; cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); }
+.legend i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.canvas-box { position: relative; height: 280px; }
+.canvas-box.pie { height: 240px; max-width: 420px; }
+.table-box { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+.table-box table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.table-box th { position: sticky; top: 0; text-align: left; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--fg-2); white-space: nowrap; }
+.table-box td { padding: 7px 12px; border-bottom: 1px solid var(--line-soft); }
+.table-box td.none { color: var(--muted); }
+.caption { border-top: 1px solid var(--line-soft); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.caption p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--fg-2); max-width: 72ch; }
+.chart-note { margin: 0; font-size: 13px; color: var(--muted); }
+.nochart { margin: 0; font-size: 14px; color: var(--muted); }
+
+.fold { overflow: hidden; }
+.fold > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 22px; border: 0; background: var(--surface); text-align: left; cursor: pointer; }
+.fold > button > span { display: flex; flex-direction: column; gap: 2px; }
+.fold > button b { font-size: 15px; font-weight: 600; }
+.fold > button small { font-size: 13px; color: var(--muted); }
+.fold-body { border-top: 1px solid var(--line-soft); padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.verdict-line { margin: 0; font-size: 15px; line-height: 1.5; }
+.checks { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.checks table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.45; }
+.checks th { text-align: left; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.checks td, .checks tbody th { vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; overflow-wrap: anywhere; }
+.checks tbody th { font-weight: 600; width: 26%; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.pill.fail { background: var(--fail-soft); color: var(--fail-ink); }
+.pill.pass { background: var(--accent-soft); color: var(--accent-ink); }
+.did { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px; font-size: 14px; line-height: 1.5; }
+.did dt { color: var(--muted); }
+.did dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.did dd.mono { font-size: 13px; }
+
+.panel { padding: 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.panel h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.panel p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg-2); max-width: 62ch; }
+
+.dock { flex: none; background: var(--surface); border-top: 2px solid var(--fg); box-shadow: 0 -6px 16px var(--shadow); }
+.dock-in { max-width: 920px; margin: 0 auto; padding: 14px 28px calc(16px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.dock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.dock-row h2 { margin: 0 6px 0 0; font-size: 15px; font-weight: 700; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 8px; }
+.vbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; border: 1.5px solid var(--btn-line); background: var(--surface); color: var(--fg); }
+.vbtn[aria-pressed="true"][data-v="pass"] { border-color: var(--accent); background: var(--accent); color: var(--on-strong); }
+.vbtn[aria-pressed="true"][data-v="fail"] { border-color: var(--fail); background: var(--fail); color: var(--on-strong); }
+.vbtn[aria-pressed="true"][data-v="cant"] { border-color: var(--cant); background: var(--cant); color: var(--on-strong); }
+.vbtn:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+kbd { font: 500 12px var(--mono); padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; }
+.nav { margin-left: auto; display: flex; gap: 8px; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--btn-line); background: var(--surface); color: var(--fg); }
+.btn.solid { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.note-row { display: flex; align-items: flex-start; gap: 12px; }
+.note-row label { flex: none; width: 92px; padding-top: 9px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; }
+.note-row label span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.note-row label span.req { color: var(--fail-ink); }
+textarea { flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--btn-line); border-radius: 8px; font: 15px/1.5 var(--font); color: var(--fg); background: var(--surface); resize: vertical; }
+textarea.missing { border-color: var(--fail); }
+.dock-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-left: 104px; font-size: 13px; }
+#status { color: var(--fail-ink); }
+#status.ok { color: var(--muted); }
+.keys { color: var(--muted); }
+
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  .app { height: auto; min-height: 100%; }
+  .top-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .body { flex-direction: column; }
+  .rail { flex: none; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .scroller { overflow: visible; }
+  .col { padding-block: 16px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .reply, .chart { padding: 16px; }
+  .dock { position: sticky; bottom: 0; }
+  .dock-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .nav { margin-left: 0; }
+  .note-row { flex-direction: column; gap: 6px; }
+  .note-row label { width: auto; padding-top: 0; flex-direction: row; gap: 8px; }
+  .note-row textarea { width: 100%; }
+  .dock-foot { padding-left: 0; }
+  .keys { display: none; }
+  .did { grid-template-columns: 1fr; gap: 2px 0; }
+  .did dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="top-in">
+      <div class="titles"><h1>Human review</h1><span class="sub" id="subtitle"></span></div>
+      <span class="sub" id="whoami">Connecting…</span>
+    </div>
+  </header>
+  <div class="body">
+    <aside class="rail" aria-label="Your queue">
+      <section class="card progress" aria-label="Progress">
+        <strong id="progress-text">Loading the round</strong>
+        <div class="bar" role="progressbar" aria-label="Attempts judged" aria-valuemin="0" id="progress-bar"><div id="progress-fill"></div></div>
+      </section>
+      <section class="card brief">
+        <button type="button" id="brief-toggle" aria-expanded="true" aria-controls="brief-list">
+          <span><b>How to judge</b><small>Fail only if it could mislead.</small></span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+        </button>
+        <ul id="brief-list">
+          <li>Assume the pulled data is correct. Check places, dates and figures.</li>
+          <li>Tone, length and missing extras go in a note, not a Fail.</li>
+          <li>Outside your field? Choose Can't tell and say why.</li>
+          <li>Checks shows the scorer's verdict. Opening it is recorded.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="topics-h">
+        <h2 class="eyebrow" id="topics-h">Your topics</h2>
+        <div class="chips" id="topics"></div>
+      </section>
+      <section aria-labelledby="langs-h">
+        <h2 class="eyebrow" id="langs-h">Languages you read</h2>
+        <div class="chips" id="langs"></div>
+      </section>
+      <section aria-labelledby="queue-h">
+        <h2 class="eyebrow" id="queue-h">Queue · least reviewed first</h2>
+        <ol class="queue" id="queue"></ol>
+      </section>
+    </aside>
+    <main class="main">
+      <div class="scroller" id="scroller"><div class="col" id="content"></div></div>
+      <section class="dock" aria-labelledby="verdict-h" id="dock" hidden>
+        <div class="dock-in">
+          <div class="dock-row">
+            <h2 id="verdict-h">Your verdict</h2>
+            <div class="verdicts" role="group" aria-labelledby="verdict-h">
+              <button type="button" class="vbtn" data-v="pass" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"></polyline></svg>Pass<kbd>P</kbd></button>
+              <button type="button" class="vbtn" data-v="fail" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>Fail<kbd>F</kbd></button>
+              <button type="button" class="vbtn" data-v="cant" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8"></path><line x1="12" y1="17.5" x2="12" y2="17.51"></line></svg>Can't tell<kbd>C</kbd></button>
+            </div>
+            <div class="nav">
+              <button type="button" class="btn" id="back">Back</button>
+              <button type="button" class="btn solid" id="save">Save and next</button>
+            </div>
+          </div>
+          <div class="note-row">
+            <label for="note">Note<span id="note-hint">optional</span></label>
+            <textarea id="note" rows="2" placeholder="What could mislead someone, or why you can't tell"></textarea>
+          </div>
+          <div class="dock-foot">
+            <span id="status" role="status"></span>
+            <span class="keys">Keys: P, F or C, then Enter to save</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="application/json" id="round-data">__ROUND_DATA__</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("round-data").textContent);
+  const ROUND = DATA.round;
+  const QUESTIONS = DATA.questions.map((q, index) => ({ ...q, index }));
+  const PREFS_KEY = "human-review:" + ROUND.id;
+  const NF = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 });
+  const NF4 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 4 });
+  const VERDICT_WORD = { pass: "Pass", fail: "Fail", cant: "Can't tell" };
+
+  const $ = (id) => document.getElementById(id);
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid == null || kid === false) continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const ICON_OUT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><line x1="20" y1="4" x2="11" y2="13"></line><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>';
+  const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>';
+  function icon(html) { const s = document.createElement("span"); s.innerHTML = html; return s.firstChild; }
+  const safeUrl = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+
+  // --- state --------------------------------------------------------------
+  const S = {
+    mode: "connecting", db: null, me: null,
+    mineExists: false, mine: {}, counts: {},
+    off: loadPrefs(), cur: null, done: null,
+    drafts: {}, tried: false, saving: false, status: "", statusOk: false,
+  };
+  function loadPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+      return { topics: new Set(raw.topics || []), langs: new Set(raw.langs || []), brief: raw.brief };
+    } catch (e) { return { topics: new Set(), langs: new Set(), brief: undefined }; }
+  }
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ topics: [...S.off.topics], langs: [...S.off.langs], brief: S.off.brief }));
+    } catch (e) { /* a convenience only */ }
+  }
+
+  const visible = () => QUESTIONS.filter((q) => q.topics.some((t) => !S.off.topics.has(t)) && !S.off.langs.has(q.language));
+  const open = (q) => q.attempts.filter((a) => !S.mine[a.key]);
+  function queue() {
+    const rank = (q) => {
+      const o = open(q);
+      return [o.length ? 0 : 1, o.length ? Math.min(...o.map((a) => S.counts[a.key] || 0)) : 0, q.index];
+    };
+    return visible().sort((a, b) => {
+      const ra = rank(a), rb = rank(b);
+      return ra[0] - rb[0] || ra[1] - rb[1] || ra[2] - rb[2];
+    });
+  }
+  const firstOpen = (q) => open(q)[0] || q.attempts[0];
+  const current = () => {
+    if (!S.cur) return null;
+    const q = QUESTIONS[S.cur.q];
+    const j = q.attempts.findIndex((a) => a.key === S.cur.key);
+    return { q, a: q.attempts[j], j };
+  };
+  function draftFor(key) {
+    if (!S.drafts[key]) {
+      const saved = S.mine[key];
+      S.drafts[key] = { verdict: saved ? saved.verdict : null, note: saved ? saved.note || "" : "", checks_opened_at: saved ? saved.checks_opened_at || null : null };
+    }
+    return S.drafts[key];
+  }
+  const needsNote = (d) => d.verdict === "fail" || d.verdict === "cant";
+  const valid = (d) => !!d.verdict && !(needsNote(d) && !d.note.trim());
+
+  // --- navigation ---------------------------------------------------------
+  function goTo(q, a) {
+    S.cur = { q: q.index, key: a.key };
+    S.done = null; S.tried = false; S.status = "";
+    renderAll();
+    $("scroller").scrollTop = 0;
+    if (window.matchMedia("(max-width: 760px)").matches) $("content").scrollIntoView({ block: "start" });
+  }
+  function nextQuestion() {
+    const list = queue();
+    const q = list.find((x) => (!S.cur || x.index !== S.cur.q) && open(x).length) || list.find((x) => open(x).length);
+    if (q) goTo(q, firstOpen(q));
+    else { S.done = S.cur ? S.cur.q : -1; renderAll(); }
+  }
+  function advance() {
+    const c = current();
+    if (!c) return;
+    if (c.j + 1 < c.q.attempts.length) return goTo(c.q, c.q.attempts[c.j + 1]);
+    const o = open(c.q);
+    if (o.length) return goTo(c.q, o[0]);
+    S.done = c.q.index; S.tried = false; S.status = "";
+    renderAll();
+    $("scroller").scrollTop = 0;
+  }
+  function back() {
+    const c = current();
+    if (S.done != null && c) { S.done = null; return goTo(c.q, c.q.attempts[c.q.attempts.length - 1]); }
+    if (c && c.j > 0) goTo(c.q, c.q.attempts[c.j - 1]);
+  }
+
+  // --- saving -------------------------------------------------------------
+  function explain(e) {
+    const code = e && e.code;
+    if (code === "quota_exceeded") return "The page's storage is full. Tell the person who sent you the link.";
+    if (code === "resource_exhausted") return "Too many saves at once. Wait a moment.";
+    if (code === "revoked" || code === "not_granted") return "This view can no longer save.";
+    return "The connection failed.";
+  }
+  async function writeItem(key, item) {
+    const ref = S.db.doc("verdicts/" + S.me);
+    if (S.mineExists) await ref.update({ items: { [key]: item } });
+    else { await ref.set({ round: ROUND.id, items: { ...S.mine, [key]: item } }); S.mineExists = true; }
+  }
+  async function writeProgress() {
+    await S.db.doc("progress/" + S.me).set({ judged: Object.keys(S.mine).sort(), updated_at: new Date().toISOString() });
+  }
+  async function saveAndNext() {
+    const c = current();
+    if (S.mode !== "live" || S.saving || !c || S.done != null) return;
+    const d = draftFor(c.a.key);
+    if (!valid(d)) {
+      S.tried = true; renderDock();
+      if (d.verdict) $("note").focus();
+      return;
+    }
+    const saved = S.mine[c.a.key];
+    const changed = !saved || saved.verdict !== d.verdict || (saved.note || "") !== d.note.trim();
+    if (changed) {
+      const item = {
+        verdict: d.verdict, note: d.note.trim(),
+        checks_opened: !!d.checks_opened_at, checks_opened_at: d.checks_opened_at || null,
+        saved_at: new Date().toISOString(),
+      };
+      S.saving = true; S.status = "Saving…"; S.statusOk = true; renderDock();
+      try {
+        await writeItem(c.a.key, item);
+        S.mine = { ...S.mine, [c.a.key]: item };
+      } catch (e) {
+        S.saving = false; S.statusOk = false;
+        S.status = "Not saved. " + explain(e) + " Then press Save and next again.";
+        renderDock();
+        return;
+      }
+      S.saving = false;
+      try { await writeProgress(); } catch (e) { /* the verdict is saved; only the queue order lags */ }
+    }
+    advance();
+  }
+  function recordChecksOpened(key) {
+    const d = draftFor(key);
+    if (d.checks_opened_at) return;
+    d.checks_opened_at = new Date().toISOString();
+    const saved = S.mine[key];
+    if (S.mode === "live" && saved && !saved.checks_opened) {
+      const item = { ...saved, checks_opened: true, checks_opened_at: d.checks_opened_at };
+      writeItem(key, item).then(() => { S.mine = { ...S.mine, [key]: item }; }).catch(() => {});
+    }
+  }
+  function choose(v) {
+    const c = current();
+    if (!c || S.mode !== "live" || S.done != null) return;
+    const d = draftFor(c.a.key);
+    d.verdict = d.verdict === v ? null : v;
+    S.tried = false; S.status = "";
+    renderDock();
+    if (needsNote(d) && !d.note.trim()) $("note").focus();
+  }
+
+  // --- rail ---------------------------------------------------------------
+  function renderRail() {
+    const vis = visible();
+    const total = vis.reduce((n, q) => n + q.attempts.length, 0);
+    const judged = vis.reduce((n, q) => n + q.attempts.filter((a) => S.mine[a.key]).length, 0);
+    $("progress-text").textContent = judged + " of " + total + " attempts judged";
+    const bar = $("progress-bar");
+    bar.setAttribute("aria-valuemax", String(total));
+    bar.setAttribute("aria-valuenow", String(judged));
+    $("progress-fill").style.width = (total ? Math.round((judged / total) * 100) : 0) + "%";
+
+    const chips = (el, values, off) => {
+      el.replaceChildren(...values.map((label) => h("button", {
+        type: "button", class: "chip", "aria-pressed": String(!off.has(label)),
+        onclick: () => { off.has(label) ? off.delete(label) : off.add(label); savePrefs(); renderAll(); },
+      }, label)));
+    };
+    chips($("topics"), DATA.topics, S.off.topics);
+    chips($("langs"), DATA.languages, S.off.langs);
+
+    const list = queue();
+    if (!list.length) {
+      $("queue").replaceChildren(h("li", {}, h("p", { class: "empty-note" }, "No questions match your topics and languages.")));
+      return;
+    }
+    $("queue").replaceChildren(...list.map((q) => {
+      const isCur = !!S.cur && S.cur.q === q.index;
+      const dots = q.attempts.map((a) => h("span", { class: "dot" + (S.mine[a.key] ? " done" : isCur && S.cur.key === a.key && S.done == null ? " now" : "") }));
+      const n = q.attempts.filter((a) => S.mine[a.key]).length;
+      return h("li", {}, h("button", {
+        type: "button", class: "qitem" + (open(q).length ? "" : " done"), "aria-current": isCur ? "true" : null,
+        onclick: () => goTo(q, firstOpen(q)),
+      },
+        h("span", { class: "qhead" },
+          h("span", { class: "mono" }, q.id + " · " + q.topics.join(", ")),
+          h("span", { class: "dots", role: "img", "aria-label": n + " of " + q.attempts.length + " attempts judged" }, dots)),
+        h("span", { class: "qtext" }, q.query)));
+    }));
+  }
+
+  // --- main ---------------------------------------------------------------
+  let charts = [];
+  function destroyCharts() { charts.forEach((c) => c.destroy()); charts = []; }
+
+  function questionCard(q) {
+    const lines = q.expected.map((l) => [h("dt", {}, l.label), h("dd", { class: l.mono ? "mono" : null }, l.text)]);
+    const hasRule = q.expected.some((l) => l.mono);
+    return h("section", { class: "card question", "aria-label": "Question and expected answer" },
+      h("div", { class: "tags" },
+        h("span", { class: "mono" }, q.id),
+        h("span", { class: "tag" }, q.type),
+        q.topics.map((t) => h("span", { class: "tag" }, t)),
+        h("span", { class: "tag" }, q.language)),
+      h("div", { class: "qbody" }, h("h2", { class: "eyebrow" }, "Question"), h("p", {}, q.query)),
+      lines.length ? h("div", { class: "expected" },
+        h("h3", { class: "eyebrow" }, "Expected answer"),
+        h("dl", {}, lines),
+        h("small", {}, "From the case's expected values, with dates as of the run." +
+          (hasRule ? " The figure rule is how the scorer works out the figure from the data each attempt pulled." : ""))) : null);
+  }
+
+  function renderMarkdown(text) {
+    const box = h("div", { class: "md" });
+    if (window.marked && window.DOMPurify) {
+      try {
+        const html = window.marked.parse(text, { gfm: true, breaks: false });
+        box.innerHTML = window.DOMPurify.sanitize(html, { FORBID_TAGS: ["style", "img", "iframe", "form"], FORBID_ATTR: ["style"] });
+        box.querySelectorAll("a").forEach((a) => {
+          if (!safeUrl(a.getAttribute("href"))) a.removeAttribute("href");
+          else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        });
+        return box;
+      } catch (e) { /* fall through to plain text */ }
+    }
+    box.classList.add("plain");
+    box.textContent = text;
+    return box;
+  }
+
+  function tokens() {
+    const css = getComputedStyle(document.documentElement);
+    const t = (n) => css.getPropertyValue(n).trim();
+    return { series: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => t("--s" + i)), other: t("--s-other"), ink: t("--muted"), grid: t("--line-soft"), surface: t("--surface") };
+  }
+  const swatch = (list, i, tk) => (list.length === 1 ? tk.series[0] : tk.series[i] || tk.other);
+
+  function cellText(v) {
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number") return Number.isInteger(v) ? String(v) : NF4.format(v);
+    return String(v);
+  }
+  function dataTable(view) {
+    return h("div", { class: "table-box" }, h("table", {},
+      h("thead", {}, h("tr", {}, view.columns.map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {}, view.rows.map((r) => h("tr", {}, r.map((v) => {
+        const t = cellText(v);
+        return t === null ? h("td", { class: "none" }, "none") : h("td", {}, t);
+      }))))));
+  }
+
+  function drawChart(canvas, draw) {
+    if (!window.Chart) return false;
+    const tk = tokens();
+    window.Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+    window.Chart.defaults.color = tk.ink;
+    if (draw.kind === "pie") {
+      charts.push(new window.Chart(canvas, {
+        type: "pie",
+        data: { labels: draw.labels, datasets: [{ data: draw.series[0].values, backgroundColor: draw.labels.map((_, i) => tk.series[i] || tk.other), borderColor: tk.surface, borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => " " + c.label + ": " + NF.format(c.parsed) } } } },
+      }));
+      return true;
+    }
+    const many = draw.labels.length > 40;
+    const type = draw.kind === "bar" ? "bar" : "line";
+    const datasets = draw.series.map((s, i) => {
+      const c = swatch(draw.series, i, tk);
+      if (type === "bar") return { label: s.name, data: s.values, backgroundColor: c, borderColor: tk.surface, borderWidth: draw.stacked ? 1 : 0, borderRadius: many ? 0 : 4, maxBarThickness: 48 };
+      return { label: s.name, data: s.values, borderColor: c, backgroundColor: draw.kind === "area" ? c + "33" : c, fill: draw.kind === "area" ? "origin" : false, borderWidth: 2, pointRadius: many ? 0 : 3, pointHoverRadius: 4, tension: 0 };
+    });
+    charts.push(new window.Chart(canvas, {
+      type,
+      data: { labels: draw.labels, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => " " + c.dataset.label + ": " + (c.parsed.y == null ? "no value" : NF.format(c.parsed.y)) } } },
+        scales: {
+          x: { stacked: draw.stacked, ticks: { color: tk.ink, maxRotation: 0, autoSkip: true }, grid: { display: false }, border: { color: tk.grid } },
+          y: { stacked: draw.stacked, beginAtZero: true, ticks: { color: tk.ink, callback: (v) => NF.format(v) }, grid: { color: tk.grid }, border: { display: false } },
+        },
+      },
+    }));
+    return true;
+  }
+
+  function chartCard(view, n, total) {
+    const tk = tokens();
+    const tableId = "data-" + n;
+    const holder = h("div", { id: tableId, hidden: true });
+    const toggle = h("button", { type: "button", class: "btn-small", "aria-expanded": "false", "aria-controls": tableId }, "Show data");
+    toggle.addEventListener("click", () => {
+      const opening = holder.hidden;
+      if (opening && !holder.firstChild) holder.append(dataTable(view));
+      holder.hidden = !opening;
+      toggle.setAttribute("aria-expanded", String(opening));
+      toggle.textContent = opening ? "Hide data" : "Show data";
+    });
+    let figure = null, legend = null;
+    if (view.draw) {
+      const entries = view.draw.kind === "pie" ? view.draw.labels : view.draw.series.map((s) => s.name);
+      if (entries.length > 1) legend = h("div", { class: "legend" }, entries.map((name, i) => {
+        const sw = h("i", {}); sw.style.background = view.draw.kind === "pie" ? (tk.series[i] || tk.other) : swatch(entries, i, tk);
+        return h("span", {}, sw, name);
+      }));
+      const canvas = h("canvas", { role: "img", "aria-label": (view.title || "Chart") + ". Show data gives the values." });
+      figure = h("div", { class: "canvas-box" + (view.draw.kind === "pie" ? " pie" : "") }, canvas);
+      requestAnimationFrame(() => { if (!drawChart(canvas, view.draw)) { figure.replaceWith(h("p", { class: "chart-note" }, "The chart library did not load. Show data gives the values.")); } });
+    } else if (view.type === "table") {
+      holder.hidden = false; holder.append(dataTable(view));
+      toggle.setAttribute("aria-expanded", "true"); toggle.textContent = "Hide data";
+    }
+    return h("section", { class: "card chart", "aria-label": total > 1 ? "Chart " + (n + 1) + " of " + total : "Chart in the reply" },
+      h("div", { class: "chart-head" }, h("h3", {}, view.title || "Untitled chart"), view.columns.length ? toggle : null),
+      view.note ? h("p", { class: "chart-note" }, view.note) : null,
+      legend, figure, holder,
+      view.caption ? h("div", { class: "caption" }, h("span", { class: "eyebrow" }, "Chart caption"), h("p", {}, view.caption)) : null);
+  }
+
+  function fold(title, sub, body, onOpen) {
+    const id = "fold-" + Math.random().toString(36).slice(2, 8);
+    const panel = h("div", { class: "fold-body", id, hidden: true }, body);
+    const btn = h("button", { type: "button", "aria-expanded": "false", "aria-controls": id },
+      h("span", {}, h("b", {}, title), sub ? h("small", {}, sub) : null), icon(CHEV));
+    btn.addEventListener("click", () => {
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      btn.setAttribute("aria-expanded", String(opening));
+      if (opening && onOpen) onOpen();
+    });
+    return h("div", { class: "card fold" }, btn, panel);
+  }
+
+  function checksBody(ck) {
+    const rows = ck.rows.map((r) => h("tr", {},
+      h("th", { scope: "row" }, r.check),
+      h("td", {}, h("span", { class: "pill " + r.result }, r.result === "fail" ? "Fail" : "Pass")),
+      h("td", {}, [r.reason, r.actual ? "Actual: " + r.actual : null].filter(Boolean).join(" · ") || "")));
+    return [
+      h("p", { class: "verdict-line" }, h("strong", {}, "Scorer: " + ck.verdict + ". "), ck.summary),
+      rows.length ? h("div", { class: "checks" }, h("table", {},
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Check"), h("th", { scope: "col" }, "Result"), h("th", { scope: "col" }, "Reason"))),
+        h("tbody", {}, rows))) : null,
+      ck.note ? h("p", { class: "chart-note" }, ck.note) : null,
+    ];
+  }
+
+  function didBody(did) {
+    const trace = safeUrl(did.trace_url);
+    return h("dl", { class: "did" },
+      h("dt", {}, "Area"), h("dd", {}, did.area),
+      h("dt", {}, "Dataset"), h("dd", {}, did.dataset),
+      h("dt", {}, "Dates pulled"), h("dd", {}, did.dates),
+      h("dt", {}, "Steps"), h("dd", { class: "mono" }, did.steps),
+      trace ? [h("dt", {}, "Trace"), h("dd", {}, h("a", { href: trace, target: "_blank", rel: "noopener noreferrer" }, "Open in Langfuse"))] : null);
+  }
+
+  function attemptView(q, a, position) {
+    const link = safeUrl(a.thread_url);
+    return [
+      h("div", { class: "attempt-head" },
+        h("h2", {}, "Attempt " + a.trial + " of " + a.of),
+        h("span", {}, position)),
+      h("section", { class: "card reply", "aria-label": "Horizon's reply" },
+        h("div", { class: "reply-head" },
+          h("h3", { class: "eyebrow" }, "Horizon's reply"),
+          link ? h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Open this conversation in Horizon", icon(ICON_OUT), h("span", { class: "sr" }, "(opens in a new tab)")) : null),
+        a.answer ? renderMarkdown(a.answer) : h("p", { class: "nochart" }, "The reply has no text.")),
+      a.charts.length ? a.charts.map((v, n) => chartCard(v, n, a.charts.length)) : h("p", { class: "nochart" }, "No chart in this reply."),
+      fold("Checks", "Shows the scorer's verdict. Opening this is recorded.", checksBody(a.checks), () => recordChecksOpened(a.key)),
+      fold("What Horizon did", null, didBody(a.did)),
+    ];
+  }
+
+  function renderMain() {
+    destroyCharts();
+    const content = $("content");
+    const vis = visible();
+    const c = current();
+    if (!vis.length) {
+      content.replaceChildren(h("section", { class: "card panel" }, h("h2", {}, "Nothing to show"),
+        h("p", {}, "No questions match your topics and languages. Turn on a topic or a language in the panel.")));
+      return;
+    }
+    if (S.done != null || !c) {
+      const more = queue().some((q) => open(q).length);
+      const q = c ? c.q : null;
+      content.replaceChildren(...(q ? [questionCard(q)] : []), h("section", { class: "card panel" },
+        h("h2", {}, more ? "Question done" : "All done"),
+        h("p", {}, more ? "Your verdicts on this question are saved." : "You have judged every attempt in your topics and languages. Thank you. You can open any question in the queue to change a verdict."),
+        more ? h("button", { type: "button", class: "btn solid", onclick: nextQuestion }, "Next question") : null));
+      return;
+    }
+    const list = queue();
+    const pos = list.findIndex((q) => q.index === c.q.index);
+    const position = pos >= 0 ? "Question " + (pos + 1) + " of " + list.length + " in your queue" : "Outside your topics";
+    content.replaceChildren(questionCard(c.q), ...attemptView(c.q, c.a, position).flat().filter(Boolean));
+  }
+
+  // --- dock ---------------------------------------------------------------
+  function renderDock() {
+    const dock = $("dock");
+    const c = current();
+    dock.hidden = !c || S.done != null || !visible().length;
+    if (dock.hidden) return;
+    const live = S.mode === "live";
+    const d = draftFor(c.a.key);
+    $("verdict-h").textContent = "Your verdict on attempt " + c.a.trial;
+    document.querySelectorAll(".vbtn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(d.verdict === b.dataset.v));
+      b.disabled = !live || S.saving;
+    });
+    const note = $("note");
+    if (note.dataset.key !== c.a.key) { note.value = d.note; note.dataset.key = c.a.key; }
+    note.disabled = !live;
+    const hint = $("note-hint");
+    hint.textContent = needsNote(d) ? "required" : "optional";
+    hint.className = needsNote(d) ? "req" : "";
+    note.classList.toggle("missing", S.tried && needsNote(d) && !d.note.trim());
+    $("save").disabled = !live || S.saving;
+    $("back").disabled = !(c.j > 0);
+    const saved = S.mine[c.a.key];
+    let msg = S.status, ok = S.statusOk;
+    if (!msg && S.tried && !valid(d)) { msg = d.verdict ? "Add a note to save a Fail or Can't tell." : "Choose Pass, Fail or Can't tell first."; ok = false; }
+    if (!msg && S.mode === "connecting") { msg = "Connecting to the page's storage…"; ok = true; }
+    if (!msg && S.mode === "readonly") { msg = "Verdicts cannot be saved in this view. Open the link on claude.ai, signed in to your WRI account."; ok = false; }
+    if (!msg && saved) { msg = "Saved as " + VERDICT_WORD[saved.verdict] + ". Change it and save again to update."; ok = true; }
+    const status = $("status");
+    status.textContent = msg || "";
+    status.className = ok ? "ok" : "";
+  }
+
+  function renderHeader() {
+    $("subtitle").textContent = ROUND.subtitle;
+    $("whoami").textContent = S.mode === "live" ? "Your verdicts save as you go. Other reviewers cannot see them."
+      : S.mode === "readonly" ? "Read only: verdicts cannot be saved in this view." : "Connecting…";
+    const briefOpen = S.off.brief === undefined ? !Object.keys(S.mine).length : S.off.brief;
+    $("brief-toggle").setAttribute("aria-expanded", String(briefOpen));
+    $("brief-list").hidden = !briefOpen;
+  }
+  function renderAll() { renderHeader(); renderRail(); renderMain(); renderDock(); }
+
+  // --- events -------------------------------------------------------------
+  $("brief-toggle").addEventListener("click", () => {
+    S.off.brief = $("brief-toggle").getAttribute("aria-expanded") !== "true";
+    savePrefs(); renderHeader();
+  });
+  document.querySelectorAll(".vbtn").forEach((b) => b.addEventListener("click", () => choose(b.dataset.v)));
+  $("note").addEventListener("input", (e) => {
+    const c = current();
+    if (!c) return;
+    draftFor(c.a.key).note = e.target.value;
+    if (S.tried) renderDock();
+    else {
+      const d = draftFor(c.a.key);
+      $("note-hint").textContent = needsNote(d) ? "required" : "optional";
+    }
+  });
+  $("save").addEventListener("click", saveAndNext);
+  $("back").addEventListener("click", back);
+  document.addEventListener("keydown", (e) => {
+    if (S.mode !== "live" || !current() || S.done != null || e.altKey) return;
+    const t = e.target;
+    const typing = t && t.closest && t.closest("textarea, input, select, [contenteditable]");
+    if (e.key === "Enter") {
+      if (typing) { if (e.metaKey || e.ctrlKey) { e.preventDefault(); saveAndNext(); } return; }
+      if (t && t.closest && t.closest("button, a") && !t.closest(".vbtn")) return;
+      e.preventDefault(); saveAndNext();
+      return;
+    }
+    if (typing || e.metaKey || e.ctrlKey) return;
+    const v = { p: "pass", f: "fail", c: "cant" }[e.key.toLowerCase()];
+    if (v) { e.preventDefault(); choose(v); }
+  });
+  const rerenderCharts = () => { if (current() && S.done == null) renderMain(); };
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerenderCharts);
+  new MutationObserver(rerenderCharts).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // --- start --------------------------------------------------------------
+  function start() {
+    const q = queue()[0];
+    if (q) S.cur = { q: q.index, key: firstOpen(q).key };
+    renderAll();
+  }
+  function readOnly() {
+    S.mode = "readonly";
+    if (!S.cur) start(); else renderAll();
+  }
+  async function connect() {
+    const api = window.claude;
+    if (!api || typeof api.use !== "function") return readOnly();
+    let user = null, db = null;
+    try { [user, db] = await Promise.all([api.use("user"), api.use("db")]); } catch (e) { return readOnly(); }
+    const me = user ? await user.id() : null;
+    if (!db || !me) return readOnly();
+    S.db = db; S.me = me;
+    let first = true;
+    db.doc("verdicts/" + me).onSnapshot((snap) => {
+      S.mineExists = snap.exists;
+      const items = snap.exists ? (snap.data().items || {}) : {};
+      S.mine = { ...S.mine, ...items };
+      if (first) { first = false; S.mode = "live"; S.cur = null; start(); }
+      else { renderHeader(); renderRail(); renderDock(); }
+    }, () => { S.mode = "readonly"; renderAll(); });
+    db.collection("progress").onSnapshot((qs) => {
+      const counts = {};
+      qs.docs.forEach((doc) => ((doc.data() || {}).judged || []).forEach((k) => { counts[k] = (counts[k] || 0) + 1; }));
+      S.counts = counts;
+      renderRail();
+    }, () => {});
+  }
+  start();
+  connect();
+})();
+</script>
