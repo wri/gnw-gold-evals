@@ -204,24 +204,60 @@ def test_area_names_strip_gadm_suffixes():
     assert names["CIV.8.1"] == "Cavally" and names["CIV.8.1_1"] == "Cavally"
 
 
-def test_checks_view_shows_reasons_on_the_last_attempt_only(world):
+DID = {"area": "Cavally (CIV.8.1_1)", "dataset": "Integrated alerts",
+       "dates": "1 Nov 2026 to 26 Nov 2026", "steps": "pick_aoi → pull_data", "trace_url": None}
+
+
+def test_checks_view_rows_carry_bucket_expected_and_reason(world):
     e = entry(world["a"], [FAIL, PASS, PASS], reasons={"aoi_id_match": "last reason"},
               actuals={"aoi_id_match": "BRA.1"})
-    first = hr.checks_view(e, 0)
+    expected = {"aoi_id_match": "Cavally (CIV.8.1)", "dataset_id_match": "Disturbance alerts (11)"}
+    first = hr.checks_view(e, 0, expected, DID)
     assert first["verdict"] == "Fail"
-    assert first["rows"][0] == {"check": "Area", "result": "fail", "reason": None, "actual": None}
+    assert first["rows"][0] == {"check": "Area", "bucket": "Retrieval",
+                                "expected": "Cavally (CIV.8.1)", "result": "fail",
+                                "reason": "Horizon chose: Cavally (CIV.8.1_1)"}
+    assert first["rows"][1]["reason"] == "Horizon chose: Integrated alerts"
     assert "last attempt" in first["note"]
-    last = hr.checks_view(e, 2)
+    last = hr.checks_view(e, 2, expected, DID)
     assert last["verdict"] == "Pass"
-    assert last["rows"][0]["reason"] == "last reason"
+    assert last["rows"][0]["reason"] == "last reason · Actual: BRA.1"
     assert last["summary"] == "All 2 checks passed."
     assert last["note"] is None
-    assert hr.checks_view(e, 0)["summary"] == "1 of 2 checks failed: Area."
+    assert first["summary"] == "1 of 2 checks failed: Area."
+
+
+def test_checks_view_orders_rows_by_bucket(world):
+    e = entry(world["a"], [{"reply_language_match": 1.0, "chart_integrity": 1.0,
+                            "figure_match": 0.0, "aoi_id_match": 1.0}])
+    rows = hr.checks_view(e, 0, {}, DID)["rows"]
+    assert [r["bucket"] for r in rows] == sorted(
+        (r["bucket"] for r in rows), key=lambda b: hr.BUCKET_ORDER.index(b.split(" / ")[0]))
+    assert rows[0]["check"] == "Area"
 
 
 def test_checks_view_leaves_out_info_only_and_unscored_checks(world):
     e = entry(world["a"], [{"aoi_id_match": 1.0, "web_fallback": None, "agent_answer": None}])
-    assert [r["check"] for r in hr.checks_view(e, 0)["rows"]] == ["Area"]
+    assert [r["check"] for r in hr.checks_view(e, 0, {}, DID)["rows"]] == ["Area"]
+
+
+def test_checks_view_drops_an_actual_that_repeats_the_reason(world):
+    reason = "figure = 44.92: not in the reply, closest 11.90 ha (19.0%); more text"
+    e = entry(world["a"], [FAIL], reasons={"aoi_id_match": reason},
+              actuals={"aoi_id_match": reason[:40]})
+    assert hr.checks_view(e, 0, {}, DID)["rows"][0]["reason"] == reason
+
+
+def test_check_expectations_map_checks_to_case_values():
+    c = mkcase("x", aoi_ids="CIV.8.1", dataset_id="11", start_date="{month_start}",
+               end_date="{run}", figure="sum(area_ha)", language="es")
+    exp = hr.check_expectations(c, datetime(2026, 11, 26), {"CIV.8.1": "Cavally"})
+    assert exp["aoi_id_match"] == "Cavally (CIV.8.1)"
+    assert exp["dataset_id_match"] == "Disturbance alerts (11)"
+    assert exp["date_coverage"] == "1 Nov 2026 to 26 Nov 2026"
+    assert exp["figure_match"] == "sum(area_ha)"
+    assert exp["reply_language_match"] == "Spanish"
+    assert exp["chart_integrity"]  # a fixed description for checks with no case value
 
 
 def test_wide_chart_becomes_series():
@@ -292,6 +328,8 @@ def test_page_data_groups_attempts_by_question_and_hides_the_slice(world, tmp_pa
     assert attempt["thread_url"].endswith("/thread-ch-comp-1-1")
     assert attempt["did"]["steps"] == "pick_aoi → pull_data"
     assert attempt["charts"][0]["draw"]["kind"] == "bar"
+    assert attempt["checks"]["rows"][0]["expected"] == "Cavally (CIV.8.1); Guémon (CIV.8.2)"
+    assert attempt["checks"]["rows"][0]["bucket"] == "Retrieval"
     assert "random" not in json.dumps(data)
     assert data["topics"] == sorted({t for q in data["questions"] for t in q["topics"]})
 
@@ -503,12 +541,6 @@ def test_a_selection_that_matches_nothing_stops_even_with_random_passes(world):
     with pytest.raises(hr.ReviewError, match="no attempt"):
         select(world, ids=["ch-comp-1"], types=["trend"], random_passes=1, seed=1)
 
-
-def test_checks_view_drops_an_actual_that_repeats_the_reason(world):
-    reason = "figure = 44.92: not in the reply, closest 11.90 ha (19.0%); more text"
-    e = entry(world["a"], [FAIL], reasons={"aoi_id_match": reason},
-              actuals={"aoi_id_match": reason[:40]})
-    assert hr.checks_view(e, 0)["rows"][0]["actual"] is None
 
 
 # --- CLI ---------------------------------------------------------------------

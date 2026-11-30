@@ -65,8 +65,13 @@ sys.path.insert(0, str(REPO / "tools"))
 
 from benchmark_page import DATASETS  # noqa: E402
 
-from goldset.benchmark import QUERY_TYPES, load_benchmark  # noqa: E402
-from goldset.buckets import attempt_verdict, base_check_name, is_info_only  # noqa: E402
+from goldset.benchmark import QUERY_TYPES, STAGE_ORDER, load_benchmark  # noqa: E402
+from goldset.buckets import (  # noqa: E402
+    attempt_verdict,
+    base_check_name,
+    buckets_for,
+    is_info_only,
+)
 from goldset.store import Case, load_store  # noqa: E402
 from goldset.templates import resolve_templates  # noqa: E402
 
@@ -148,6 +153,45 @@ CHECK_LABELS = {
     "suggested_datasets_match": "Suggested datasets",
     "class_value_match": "Class values",
 }
+
+
+# What a check expects when the case holds no value for it (README of
+# src/goldset/evaluators has the full definitions).
+CHECK_DESCRIPTIONS = {
+    "answered_without_data": "No confident answer without a data pull",
+    "pull_source_match": "The pull used the expected dataset",
+    "chart_integrity": "Chart records joined correctly (no empty axis values)",
+    "chart_well_formed": "Every chart has data and the fields its axes name",
+    "answer_traceability": "The headline figure appears in the chart",
+    "chart_produced": "A chart",
+    "chart_type_match": "The expected chart type",
+    "charts_answer": "The chart answers the question",
+    "web_fallback": "No web links in an answer that should come from data",
+    "scope_match": "Stays within what the product can answer",
+    "ground_truth_match": "Figures match the analytics API",
+    "ground_truth_answer": "The reply's figures match the analytics API",
+    "nudge_match": "Offers the expected next step",
+    "suggested_datasets_match": "Suggests the expected datasets",
+    "class_value_match": "The expected class values",
+}
+# Checks whose expectation is one of the "Expected answer" lines.
+CHECK_EXPECTED_LINE = {
+    "aoi_id_match": "Area", "dataset_id_match": "Data", "context_layer_match": "Context layer",
+    "dataset_parameter_match": "Dataset settings", "date_coverage": "Period",
+    "date_extraction": "Period", "answer_period_match": "Period",
+    "figure_match": "Figure (scorer's rule)", "figure_claim_match": "Figure claim",
+    "expected_text_match": "Should say", "agent_answer": "Should say",
+    "clarification_requested": "Asks back", "forbidden_tools_absent": "Must not use",
+}
+# On attempts without the run's reasons, what Horizon chose (from the saved
+# state) stands in for the checks it bears on.
+CHECK_DID_FIELD = {
+    "aoi_id_match": "area", "dataset_id_match": "dataset", "pull_source_match": "dataset",
+    "context_layer_match": "dataset", "date_coverage": "dates", "date_extraction": "dates",
+    "data_pull_exists": "steps",
+    "answered_without_data": "steps",
+}
+BUCKET_ORDER = [b.capitalize() for b in STAGE_ORDER]
 
 
 class ReviewError(Exception):
@@ -430,6 +474,32 @@ def expected_lines(case: Case, started: datetime, names: dict[str, str]) -> list
     return lines
 
 
+def check_expectations(case: Case, started: datetime, names: dict[str, str]) -> dict[str, str]:
+    """What each check expects for this case, as the Checks table shows it."""
+    lines = {line["label"]: line["text"] for line in expected_lines(case, started, names)}
+    exp = expected_of(case)
+    out = dict(CHECK_DESCRIPTIONS)
+    out.update({check: lines[label] for check, label in CHECK_EXPECTED_LINE.items()
+                if label in lines})
+    if "Period" in lines and exp.get("date_tolerance_days"):
+        out["date_coverage"] = lines["Period"]
+    if _yes_no(exp.get("data_pull", "")) == "Yes":
+        out["data_pull_exists"] = "At least one data pull"
+    for check, keys in (("accepted_nudge_match", ("accept_nudge_offering",
+                                                  "accept_aoi_nudge_offering")),
+                        ("accepted_blog_match", ("accept_blog_sources",))):
+        values = [exp[k] for k in keys if exp.get(k)]
+        if values:
+            out[check] = "; ".join(values)
+    out["reply_language_match"] = LANGUAGE_LABELS.get(case.language, case.language)
+    return out
+
+
+def _bucket(check: str) -> str:
+    names = [b.capitalize() for b in buckets_for(check)]
+    return " / ".join(sorted(names, key=BUCKET_ORDER.index)) or "Other"
+
+
 def _check_label(check: str) -> str:
     base = base_check_name(check)
     label = CHECK_LABELS.get(base, _humanise(base))
@@ -437,26 +507,39 @@ def _check_label(check: str) -> str:
     return f"Turn {turn.group(1)}: {label}" if turn else label
 
 
-def checks_view(entry: dict[str, Any], index: int) -> dict[str, Any]:
-    """The scorer's view of one attempt (0-based ``index``): gating checks it
-    scored, failed first. Reasons and actuals exist for the last trial only."""
+def checks_view(entry: dict[str, Any], index: int, expected: dict[str, str],
+                did: dict[str, Any]) -> dict[str, Any]:
+    """The scorer's view of one attempt (0-based ``index``): the gating checks
+    it scored, in bucket order (failed first within a bucket), each with what
+    the case expected and a reason. The run keeps reasons and actuals for the
+    last trial only; elsewhere what Horizon chose stands in where it can."""
     trials = entry["trials"]
     trial = trials[index]
     is_last = index == len(trials) - 1
     reasons = (entry.get("reasons") or {}) if is_last else {}
     actuals = (entry.get("actuals") or {}) if is_last else {}
-    def actual(name: str) -> str | None:
-        """The trimmed actual often repeats the reason's opening words."""
-        value, reason = actuals.get(name), reasons.get(name) or ""
-        return None if value and value[:80] in reason else value
+
+    def reason(name: str) -> str | None:
+        base = base_check_name(name)
+        text = reasons.get(name)
+        actual = actuals.get(name)
+        if actual and text and actual[:80] in text:  # the trimmed actual repeats the reason
+            actual = None
+        parts = [text, f"Actual: {actual}" if actual else None]
+        if not text and not actual and did.get(CHECK_DID_FIELD.get(base, "")):
+            parts.append(f"Horizon chose: {did[CHECK_DID_FIELD[base]]}")
+        return " · ".join(p for p in parts if p) or None
 
     rows = [
-        {"check": _check_label(name), "result": "pass" if value == 1.0 else "fail",
-         "reason": reasons.get(name), "actual": actual(name)}
+        {"check": _check_label(name), "bucket": _bucket(name),
+         "expected": expected.get(base_check_name(name), ""),
+         "result": "pass" if value == 1.0 else "fail", "reason": reason(name)}
         for name, value in sorted((trial.get("checks") or {}).items())
         if value is not None and not is_info_only(name)
     ]
-    rows.sort(key=lambda r: r["result"] == "pass")
+    rows.sort(key=lambda r: (BUCKET_ORDER.index(r["bucket"].split(" / ")[0])
+                             if r["bucket"] != "Other" else len(BUCKET_ORDER),
+                             r["result"] == "pass"))
     failed = [r["check"] for r in rows if r["result"] == "fail"]
     verdict = attempt_verdict(trial)
     if not rows:
@@ -591,6 +674,7 @@ def page_data(run, cases, members, picks, states, round_name, suite) -> dict[str
     started = _started(run)
     entries = {e["uid"]: e for e in run["results"]}
     questions: dict[str, dict[str, Any]] = {}
+    expectations: dict[str, dict[str, str]] = {}
     for p in picks:
         case, entry = cases[p.uid], entries[p.uid]
         if p.uid not in questions:
@@ -604,14 +688,16 @@ def page_data(run, cases, members, picks, states, round_name, suite) -> dict[str
                 "expected": expected_lines(case, started, area_names(same_question)),
                 "attempts": [],
             }
+            expectations[p.uid] = check_expectations(case, started, area_names(same_question))
         st = states[p.key]
+        did = did_view(st, entry)
         questions[p.uid]["attempts"].append({
             "key": p.key, "trial": p.trial, "of": len(entry["trials"]),
             "answer": st.get("final_answer") or "",
             "charts": [chart_view(c) for c in st.get("charts_data") or []],
-            "did": did_view(st, entry),
+            "did": did,
             "thread_url": thread_url(run["environment"], st["thread_id"]),
-            "checks": checks_view(entry, p.trial - 1),
+            "checks": checks_view(entry, p.trial - 1, expectations[p.uid], did),
         })
     qs = list(questions.values())
     label = SUITE_LABELS.get(suite, suite.upper())

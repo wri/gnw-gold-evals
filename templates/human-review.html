@@ -187,17 +187,18 @@ body.resizing { cursor: col-resize; user-select: none; }
 .fold-body { border-top: 1px solid var(--line-soft); padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
 .verdict-line { margin: 0; font-size: 15px; line-height: 1.5; }
 .checks { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
-.checks table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.45; }
+.checks table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; line-height: 1.45; }
 .checks th { text-align: left; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--fg-2); }
 .checks td, .checks tbody th { vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; overflow-wrap: anywhere; }
-.checks tbody th { font-weight: 600; width: 26%; }
+.checks tbody th { font-weight: 600; width: 22%; }
+.checks td.expected { width: 30%; }
+.checks td.result { width: 72px; }
+.bucket { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.steps { margin: 0; font-size: 14px; color: var(--fg-2); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.steps .mono { font-size: 13px; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .pill.fail { background: var(--fail-soft); color: var(--fail-ink); }
 .pill.pass { background: var(--accent-soft); color: var(--accent-ink); }
-.did { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px; font-size: 14px; line-height: 1.5; }
-.did dt { color: var(--muted); }
-.did dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.did dd.mono { font-size: 13px; }
 
 .panel { padding: 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .panel h2 { margin: 0; font-size: 20px; font-weight: 700; }
@@ -246,8 +247,6 @@ textarea.missing { border-color: var(--fail); }
   .note-row textarea { width: 100%; }
   .dock-foot { padding-left: 0; }
   .keys { display: none; }
-  .did { grid-template-columns: 1fr; gap: 2px 0; }
-  .did dd { margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -281,7 +280,7 @@ textarea.missing { border-color: var(--fail); }
           <li>Assume the pulled data is correct. Check places, dates and figures.</li>
           <li>Tone, length and missing extras go in a note, not a Fail.</li>
           <li>Outside your field? Choose Can't tell and say why.</li>
-          <li>Checks shows the scorer's verdict. Opening it is recorded.</li>
+          <li>Checks shows the scorer's verdict and what Horizon did. Opening it is recorded.</li>
         </ul>
       </section>
       <section aria-labelledby="topics-h">
@@ -693,28 +692,23 @@ textarea.missing { border-color: var(--fail); }
     return h("div", { class: "card fold" }, btn, panel);
   }
 
-  function checksBody(ck) {
+  function checksBody(ck, did) {
+    const trace = safeUrl(did.trace_url);
     const rows = ck.rows.map((r) => h("tr", {},
-      h("th", { scope: "row" }, r.check),
-      h("td", {}, h("span", { class: "pill " + r.result }, r.result === "fail" ? "Fail" : "Pass")),
-      h("td", {}, [r.reason, r.actual ? "Actual: " + r.actual : null].filter(Boolean).join(" · ") || "")));
+      h("th", { scope: "row" }, r.check, h("span", { class: "bucket" }, r.bucket)),
+      h("td", { class: "expected" }, r.expected || ""),
+      h("td", { class: "result" }, h("span", { class: "pill " + r.result }, r.result === "fail" ? "Fail" : "Pass")),
+      h("td", {}, r.reason || "")));
     return [
       h("p", { class: "verdict-line" }, h("strong", {}, "Scorer: " + ck.verdict + ". "), ck.summary),
+      h("p", { class: "steps" }, h("span", {}, "Steps: ", h("span", { class: "mono" }, did.steps)),
+        trace ? h("a", { href: trace, target: "_blank", rel: "noopener noreferrer" }, "Open the trace in Langfuse") : null),
       rows.length ? h("div", { class: "checks" }, h("table", {},
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Check"), h("th", { scope: "col" }, "Result"), h("th", { scope: "col" }, "Reason"))),
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Check"), h("th", { scope: "col" }, "Expected"),
+          h("th", { scope: "col" }, "Result"), h("th", { scope: "col" }, "Reason"))),
         h("tbody", {}, rows))) : null,
       ck.note ? h("p", { class: "chart-note" }, ck.note) : null,
     ];
-  }
-
-  function didBody(did) {
-    const trace = safeUrl(did.trace_url);
-    return h("dl", { class: "did" },
-      h("dt", {}, "Area"), h("dd", {}, did.area),
-      h("dt", {}, "Dataset"), h("dd", {}, did.dataset),
-      h("dt", {}, "Dates pulled"), h("dd", {}, did.dates),
-      h("dt", {}, "Steps"), h("dd", { class: "mono" }, did.steps),
-      trace ? [h("dt", {}, "Trace"), h("dd", {}, h("a", { href: trace, target: "_blank", rel: "noopener noreferrer" }, "Open in Langfuse"))] : null);
   }
 
   function attemptView(q, a, position) {
@@ -729,8 +723,7 @@ textarea.missing { border-color: var(--fail); }
           link ? h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Open this conversation in Horizon", icon(ICON_OUT), h("span", { class: "sr" }, "(opens in a new tab)")) : null),
         a.answer ? renderMarkdown(a.answer) : h("p", { class: "nochart" }, "The reply has no text.")),
       a.charts.length ? a.charts.map((v, n) => chartCard(v, n, a.charts.length)) : h("p", { class: "nochart" }, "No chart in this reply."),
-      fold("Checks", "Shows the scorer's verdict. Opening this is recorded.", checksBody(a.checks), () => recordChecksOpened(a.key)),
-      fold("What Horizon did", null, didBody(a.did)),
+      fold("Checks", "The scorer's verdict and what Horizon did. Opening this is recorded.", checksBody(a.checks, a.did), () => recordChecksOpened(a.key)),
     ];
   }
 
