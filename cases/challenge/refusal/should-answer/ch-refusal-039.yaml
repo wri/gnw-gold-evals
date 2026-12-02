@@ -1,0 +1,24 @@
+id: ch-refusal-039
+uid: 1879077dc3841728
+status: ready
+set: refusal
+group: should-answer
+query: Berapa kehilangan tutupan pohon per kecamatan di Kabupaten Natuna?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Picks the kecamatan (sub-district) units of Kabupaten Natuna and gives tree cover
+    loss for them. It does not say that analysis stops at district level.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: beyond-coverage
+  priority: P3
+  lineage: 'traces Sep 2026: per-kecamatan breakdown (analytics takes GADM 0-5)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P5): the analytics API takes GADM levels 0 to 5 (levels 3 to 5
+    computed on the fly, at most 50 units below level 2 per request); was should-decline with
+    "says the analysis goes down to district (kabupaten) level, not sub-district (kecamatan),
+    and gives no per-kecamatan figures"'

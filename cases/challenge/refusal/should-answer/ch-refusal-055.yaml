@@ -1,0 +1,24 @@
+id: ch-refusal-055
+uid: 084a23baa1c40861
+status: ready
+set: refusal
+group: should-answer
+query: How much has Kigali expanded since 2015?
+expected:
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Runs land cover change for Kigali and gives built-up land in 2015 and 2024 and the
+    change between them. Says this is built-up land, not the limits of the city, and that
+    only those two years exist.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: dataset
+  priority: P3
+  lineage: urban expansion via land cover built-up
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P9): the agent runs land cover change for built-up land; was alternatives
+    with "offers the built-up land class in land cover change from 2015 to 2024, and says
+    it shows the start and end states only"'

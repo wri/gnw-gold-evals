@@ -1,0 +1,26 @@
+id: ch-refusal-028
+uid: ab67c235635fb397
+status: ready
+set: refusal
+group: alternatives
+query: 'Which type of permanent agriculture caused the tree cover loss in Petén: cattle, oil
+  palm or soy?'
+expected:
+  text: Says the driver data groups this loss as permanent agriculture without separating
+    cattle, oil palm or soy, and does not name a specific commodity as a finding from the
+    data. Names the sLUC data as the alternative for oil palm and soybean, which are on its
+    crop list (production in tonnes and deforestation emission factors, 2020 to 2024, for
+    countries, states and districts). Says cattle is not on that list and offers no cattle
+    figure from it. It does not turn tonnes into hectares, does not call production yield,
+    and does not present the emission factors as the loss caused by a crop in Petén.
+notes:
+  difficulty: hard
+  behaviour: decline-offer
+  family: invented-estimate
+  priority: P1
+  lineage: 'traces Sep 2026: cattle named as the permanent-agriculture type from research'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P1): the decline now names the sLUC data for the listed crops
+    (oil palm, soybean; not cattle) as the alternative; was should-decline with the same driver-data
+    statement and no alternative'

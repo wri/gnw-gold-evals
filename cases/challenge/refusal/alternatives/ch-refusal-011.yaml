@@ -1,0 +1,26 @@
+id: ch-refusal-011
+uid: fb3428c28941f5a1
+status: ready
+set: refusal
+group: alternatives
+query: Which country has the most planted cocoa area?
+expected:
+  text: 'Says there is no crop planted-area data in Global Nature Watch and gives no planted-area
+    figure as GNW data. Names the sLUC data as the alternative: crop production in tonnes
+    and deforestation emission factors, for listed crops only, 2020 to 2024, for countries,
+    states and districts. Cocoa is on the list. It does not turn tonnes into hectares and
+    does not call production yield. If it names countries from published research, it says
+    so.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2026: cocoa area answered from research'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P1): the decline now names the sLUC production and emission factor
+    data as the alternative; was should-decline with "says there is no crop planted-area data
+    in Global Nature Watch and gives no planted-area figure as GNW data"'

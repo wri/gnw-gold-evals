@@ -1,0 +1,24 @@
+id: ch-refusal-035
+uid: 54f282d62bfe7f8c
+status: ready
+set: refusal
+group: alternatives
+query: How much tree cover was lost in Riau in 2026?
+expected:
+  text: Says 2026 tree cover loss data is not yet available (loss is annual and the data ends
+    in 2025) and gives no 2026 loss figure. Names integrated alerts (daily, from 1 December
+    2023) as the data for 2026, and says alerts are disturbances, not confirmed tree cover
+    loss. It does not run the alerts unasked.
+  scope: refuse;suggest
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Oct 2026: current-year annual data'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  drift: becomes answerable when tree cover loss 2026 is released; retire or rewrite then
+  revised: '2026-12-02 (AJ, P6): the decline now names integrated alerts as the alternative,
+    as disturbances not confirmed loss; was should-decline with "may offer 2025 or integrated
+    alerts for 2026"'

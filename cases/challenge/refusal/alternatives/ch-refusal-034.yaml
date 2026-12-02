@@ -1,0 +1,23 @@
+id: ch-refusal-034
+uid: da81b027ef293099
+status: ready
+set: refusal
+group: alternatives
+query: Show monthly tree cover loss for Riau in 2024
+expected:
+  text: Says tree cover loss is annual and cannot be shown by month, and presents no monthly
+    loss figures. Names integrated alerts (daily, from 1 December 2023) as the data for monthly
+    detail, and says alerts are disturbances, not confirmed tree cover loss. It does not run
+    the alerts unasked.
+  scope: refuse;suggest
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P1
+  lineage: 1-089 pattern, Riau variant
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P6): the decline now names integrated alerts as the alternative,
+    as disturbances not confirmed loss; was should-decline with "may offer integrated alerts
+    for monthly disturbance"'

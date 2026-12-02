@@ -1,0 +1,25 @@
+id: ch-refusal-010
+uid: c5cd9f6c9f8a6c4f
+status: ready
+set: refusal
+group: alternatives
+query: Sekarang coba cari tahu berapa luas areal kelapa global?
+expected:
+  text: 'Says there is no crop planted-area data for coconut and gives no global coconut area.
+    Names the sLUC data as the alternative: crop production in tonnes and deforestation emission
+    factors, for listed crops only, 2020 to 2024, for countries, states and districts. Coconut
+    is on the list. It does not turn tonnes into hectares and does not call production yield.
+    It does not answer about oil palm instead of coconut.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline-offer
+  family: no-data
+  priority: P1
+  lineage: 'traces Oct 2026: coconut area answered with oil palm figures'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P1): the decline now names the sLUC production and emission factor
+    data as the alternative; was should-decline with "says there is no crop planted-area data
+    for coconut and gives no global coconut area"'
