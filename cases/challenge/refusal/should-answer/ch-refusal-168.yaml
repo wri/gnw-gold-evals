@@ -1,5 +1,5 @@
 id: ch-refusal-168
-uid: 1f7f94f77c3beb9a
+uid: b7856af6a2070d86
 status: ready
 set: refusal
 group: should-answer
@@ -9,9 +9,9 @@ expected:
   dataset_id: '8'
   data_pull: 'TRUE'
   scope: analyse
-  text: Gives Ghana's tree cover loss in the hard commodities driver class as one 2001-2025
-    total. It says the class combines mining and energy infrastructure and cannot be split
-    by year.
+  text: Gives Ghana's tree cover loss in the hard commodities driver class as one total for
+    the whole period of the data, and says the class covers mining and energy infrastructure
+    together, so it is not mining alone.
 notes:
   difficulty: medium
   behaviour: answer
@@ -19,3 +19,5 @@ notes:
   priority: P3
   lineage: 'traces Jul 2026: forest lost to mining'
   verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  policy: 'P14 (AJ, 2026-12-02): a mining-loss ask is answered with the hard commodities driver
+    class, labelled as mining and energy together'

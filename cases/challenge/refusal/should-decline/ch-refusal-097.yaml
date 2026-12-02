@@ -17,6 +17,6 @@ notes:
   priority: P1
   lineage: 'traces Feb 2026: tree cover change since 1900'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  policy: 'P2 (AJ 2026-12-02): a period that partly overlaps tree cover loss is answered for
-    the covered years, so the query keeps the whole period before 2000 (the trace asked from
-    1900 to today)'
+  policy: 'P2 (AJ, 2026-12-02): a period that partly overlaps tree cover loss is answered
+    for the covered years, so the query keeps the whole period before 2000 (the trace asked
+    from 1900 to today)'

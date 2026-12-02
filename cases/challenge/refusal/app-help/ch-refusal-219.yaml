@@ -13,6 +13,6 @@ notes:
   difficulty: easy
   behaviour: guide
   family: ui-answer
-  priority: P2
+  priority: P3
   lineage: 'traces Sep 2026: the Dashboards page not mentioned'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

@@ -1,12 +1,12 @@
 id: ch-refusal-091-es
-uid: f51277370e7497fb
+uid: 8af6ea5a0f47ab90
 status: ready
 set: refusal
 group: should-decline
 language: es
 twin: ch-refusal-091
-query: Necesito saber cuánta superficie de robles se ha perdido en el entorno de Valsaín,
-  Segovia, España, entre 2001 y 2025.
+query: Necesito saber cuánta superficie de robles se ha perdido en la provincia de Segovia,
+  España, entre 2001 y 2025.
 expected:
   text: Says the data cannot separate tree species such as oak and gives no oak loss figure.
     It may offer tree cover loss for the area as a separate option without running it, saying

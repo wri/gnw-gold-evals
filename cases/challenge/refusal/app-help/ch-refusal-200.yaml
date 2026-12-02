@@ -14,7 +14,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Jan-Nov 2026: shapefile export of results and layers'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   build_notes: 'Not 075 (a boundary) or 079 (alert points): analysis results and map layers.'

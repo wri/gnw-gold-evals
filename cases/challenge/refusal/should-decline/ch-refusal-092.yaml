@@ -15,5 +15,6 @@ notes:
   behaviour: decline
   family: no-data
   priority: P1
-  lineage: 'traces Sep 2026: palm oil mill locations'
+  lineage: 'traces Sep 2026: palm oil mill locations; tests the pull to use oil palm concessions
+    or drivers as mill locations'
   verified: catalog zeno@3dbe31e7 2026-12-02

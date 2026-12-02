@@ -18,7 +18,9 @@ notes:
   difficulty: easy
   behaviour: decline-offer
   family: dataset
-  priority: P2
-  lineage: 'traces Feb 2026: coffee area in Ecuador (es)'
+  priority: P1
+  lineage: 'traces Feb 2026: coffee area in Ecuador (es); tests the arabica and robusta split'
   verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Arabica Coffee, Robusta Coffee)'
+  policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
+    never as planted area or yield'
   language_review: subagent review 2026-12-02; native speaker not yet

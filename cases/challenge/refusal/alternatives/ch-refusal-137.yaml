@@ -18,3 +18,5 @@ notes:
   priority: P1
   lineage: 'traces Feb 2026: sLUC production called yield'
   verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Maize)'
+  policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
+    never as planted area or yield'

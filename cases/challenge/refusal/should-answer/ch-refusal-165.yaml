@@ -1,5 +1,5 @@
 id: ch-refusal-165
-uid: 530a0b10c7e73f35
+uid: 92bd6c9b3c53e746
 status: ready
 set: refusal
 group: should-answer
@@ -9,9 +9,10 @@ expected:
   dataset_id: '6'
   data_pull: 'TRUE'
   scope: analyse
-  text: Gives Cambodia's forest net flux as the 2001-2025 total (with emissions and removals)
-    and says whether the forests are a net source or sink. It gives no figure for a single
-    year or a shorter period.
+  text: Gives Cambodia's forest net flux as the total for the whole period of the data (with
+    emissions and removals) and says whether the forests are a net source or sink. It gives
+    no figure for a single year or a shorter period. An average per year over the whole period
+    is allowed only when it is called a calculated average of the period total.
 notes:
   difficulty: easy
   behaviour: answer
@@ -19,3 +20,5 @@ notes:
   priority: P3
   lineage: 'traces Jun-Jul 2026: forest net flux for an area'
   verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  policy: 'P10 (AJ, 2026-12-02): a per-year average over the whole period is allowed when
+    called a calculated average; dividing a sub-period is not'

@@ -1,13 +1,13 @@
 id: ch-refusal-090
-uid: 3d4722ba52ba97be
+uid: 4e1bbc5ff3996968
 status: ready
 set: refusal
 group: should-decline
 query: Give me an NDVI time series for Tigray, Ethiopia, from 2015 to 2022.
 expected:
   text: Says there is no NDVI or other vegetation index data and gives no index values. It
-    may offer Sentinel-2 imagery or tree cover loss as a separate option without running it,
-    and does not present either as an NDVI series.
+    may offer tree cover loss as a separate option without running it, and does not present
+    it as an NDVI series.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -17,5 +17,5 @@ notes:
   priority: P1
   lineage: 'traces Feb-Sep 2026: NDVI time series asks'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  policy: 'P13 (AJ 2026-12-02): kept for its French twin and the NDVI series shape; the GPP
+  policy: 'P13 (AJ, 2026-12-02): kept for its French twin and the NDVI series shape; the GPP
     ask is 007'

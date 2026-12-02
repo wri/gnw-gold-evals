@@ -16,7 +16,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-answer
-  priority: P1
+  priority: P3
   lineage: 'traces Oct 2026: drawn shape not seen, or a whole region analysed instead (Spanish
     twin of ch-refusal-217)'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

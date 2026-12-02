@@ -1,5 +1,5 @@
 id: ch-refusal-209
-uid: 6a02aa58b0c2a0bc
+uid: fcc9aa668c147378
 status: ready
 set: refusal
 group: app-help
@@ -14,13 +14,12 @@ turns:
     text: 'Gives the real steps: in "Areas", choose "Draw on map", click the map to add points,
       double-click to finish, then click "Save area". Invents no other drawing tool or button;
       it may add that the area can be at most 10,000 km².'
-    forbidden_tools: pull_data;generate_insights
 notes:
   difficulty: medium
   behaviour: guide
   family: ui-answer
-  priority: P2
+  priority: P3
   lineage: 'traces Sep 2026: invented Draw or Create options in the Areas panel'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
-  scoring_gap: Every turn forbids the same tools, so the later turns' forbidden_tools check
-    stays valid although thread state keeps earlier turns' calls.
+  scoring_gap: 'forbidden_tools on turn 1 only: thread state accumulates tool calls; text
+    carries turn 2'

@@ -16,7 +16,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-answer
-  priority: P1
+  priority: P3
   lineage: 'traces Nov 2026: figures reported for a substitute area after a pasted GeoJSON'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   build_notes: The polygon is a made-up square around a generic point.

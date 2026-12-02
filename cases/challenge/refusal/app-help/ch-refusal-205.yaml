@@ -13,7 +13,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-answer
-  priority: P2
+  priority: P3
   lineage: 'traces Feb-Sep 2026: PDF export asks; the dashboard Export button not named'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   build_notes: 'Single-turn: the exemplars asked after an analysis, but the guidance does

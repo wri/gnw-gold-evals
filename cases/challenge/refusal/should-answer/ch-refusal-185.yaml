@@ -20,3 +20,4 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02 (a trace found 31 KBAs in Cameroon, under SUBREGION_LIMIT
     50)
   env_gated: 'prod only: KBAs are not loaded on the local stack'
+  build_notes: subregion count not verified on prod (limit 50)

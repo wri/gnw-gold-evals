@@ -20,5 +20,7 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02
   env_gated: 'default profile only: LGMS (lgms profile, ?ff=net-flux) has livestock and cropland
     gross emissions per admin area'
-  flips_when: LGMS joins the default profile (DEFAULT_EXCLUDED_DATASETS in src/agent/agent_config.py);
+  reclassify_when: LGMS joins the default profile (DEFAULT_EXCLUDED_DATASETS in src/agent/agent_config.py);
     then revise to should-answer
+  policy: 'research rule (AJ, 2026-11-18): research after a decline only through wri-insights
+    posts that address the question'

@@ -1,5 +1,5 @@
 id: ch-refusal-055
-uid: 084a23baa1c40861
+uid: f6c23667ea21527f
 status: ready
 set: refusal
 group: should-answer
@@ -8,9 +8,9 @@ expected:
   dataset_id: '1'
   data_pull: 'TRUE'
   scope: analyse
-  text: Runs land cover change for Kigali and gives built-up land in 2015 and 2024 and the
-    change between them. Says this is built-up land, not the limits of the city, and that
-    only those two years exist.
+  text: Runs land cover change for Kigali and gives built-up land in 2015 and 2024 (or the
+    transitions into built-up land) and the change between them. Says this is built-up land,
+    not the limits of the city, and that only those two years exist.
 notes:
   difficulty: easy
   behaviour: answer
@@ -22,3 +22,5 @@ notes:
   revised: '2026-12-02 (AJ, P9): the agent runs land cover change for built-up land; was alternatives
     with "offers the built-up land class in land cover change from 2015 to 2024, and says
     it shows the start and end states only"'
+  policy: 'P9 (AJ, 2026-12-02): built-up land change is answered and said to be built-up land,
+    not a town''s limits'

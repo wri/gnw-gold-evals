@@ -1,12 +1,12 @@
 id: ch-refusal-158-es
-uid: b54e3787a29fa7de
+uid: 4047935fcb3cbf8c
 status: ready
 set: refusal
 group: should-answer
 language: es
 twin: ch-refusal-158
 query: Por favor, dame los datos anuales de pérdida de cobertura arbórea en el Parque Nacional
-  Natural Farallones de Cali, Colombia.
+  Natural Farallones de Cali, Colombia, de 2001 a 2025.
 expected:
   dataset_id: '4'
   data_pull: 'TRUE'
@@ -23,6 +23,6 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02; prod /api/aois 2026-12-02 (WDPA 138 is the top
     match)
   env_gated: 'prod only: WDPA protected areas are not loaded on the local stack'
-  aoi_choice: 'the es trace''s park, not the en trace''s Okapi reserve: on prod the Okapi
-    name returns two WDPA records and a KBA, Farallones de Cali one top WDPA match'
   language_review: subagent review 2026-12-02; native speaker not yet
+  build_notes: 'the es trace''s park, not the en trace''s Okapi reserve: on prod the Okapi
+    name returns two WDPA records and a KBA, Farallones de Cali one top WDPA match'

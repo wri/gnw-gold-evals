@@ -1,5 +1,5 @@
 id: ch-refusal-125-es
-uid: 303c5875d8d4ccaa
+uid: 788c038fd48a3613
 status: ready
 set: refusal
 group: alternatives
@@ -9,7 +9,7 @@ query: ¿Cuáles son los principales riesgos para la biodiversidad en el Chocó,
 expected:
   text: Says GNW has no biodiversity or species-risk data and gives no list or ranking of
     biodiversity risks from its data. Names natural lands (2020) or tree cover loss by dominant
-    driver (one 2001-2025 total) as land-change data it could show, saying neither measures
+    driver (one total for the whole period) as land data it could show, saying neither measures
     biodiversity or the risk to it, without running either.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights

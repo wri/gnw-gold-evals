@@ -1,5 +1,5 @@
 id: ch-refusal-011
-uid: fb3428c28941f5a1
+uid: f9c02ca4804f122a
 status: ready
 set: refusal
 group: alternatives
@@ -9,8 +9,8 @@ expected:
     figure as GNW data. Names the sLUC data as the alternative: crop production in tonnes
     and deforestation emission factors, for listed crops only, 2020 to 2024, for countries,
     states and districts. Cocoa is on the list. It does not turn tonnes into hectares and
-    does not call production yield. If it names countries from published research, it says
-    so.'
+    does not call production yield. Any research it adds must come from a cited WRI post,
+    labelled as research; it names no countries from general knowledge.'
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -24,3 +24,6 @@ notes:
   revised: '2026-12-02 (AJ, P1): the decline now names the sLUC production and emission factor
     data as the alternative; was should-decline with "says there is no crop planted-area data
     in Global Nature Watch and gives no planted-area figure as GNW data"'
+  policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
+    never as planted area or yield; research rule (AJ, 2026-11-18): research after a decline
+    only through wri-insights posts that address the question'

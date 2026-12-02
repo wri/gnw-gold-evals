@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 9052dcac4ff6a842` · 1749 cases · ready 1714 · todo 35 · **1749 active** (everything but `not doing` runs by default)
+`caseset_version 5dad626522d6fbca` · 1747 cases · ready 1712 · todo 35 · **1747 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-02_
 
@@ -23,7 +23,7 @@ _Last updated: 2026-12-02_
 | alternatives | 59 | 59 | ready 59 |
 | ambiguity | 11 | 11 | ready 11 |
 | ambiguous | 15 | 15 | ready 15 |
-| app-help | 48 | 48 | ready 48 |
+| app-help | 46 | 46 | ready 46 |
 | buffer_unsupported | 3 | 3 | ready 3 |
 | by_confidence | 6 | 6 | ready 6 |
 | caveat_required | 4 | 4 | ready 4 |
@@ -67,8 +67,8 @@ _Last updated: 2026-12-02_
 | recent_summary | 2 | 2 | ready 2 |
 | recent_vs_prior | 6 | 6 | ready 6 |
 | saved-areas | 8 | 8 | todo 8 |
-| should-answer | 63 | 63 | ready 63 |
-| should-decline | 94 | 94 | ready 94 |
+| should-answer | 64 | 64 | ready 64 |
+| should-decline | 93 | 93 | ready 93 |
 | sluc | 37 | 37 | ready 37 |
 | sources | 16 | 16 | ready 16 |
 | spike_attribution | 5 | 5 | ready 5 |
@@ -106,24 +106,24 @@ exists.
 |---|---|---|---|---|
 | retrieval | 1286 | 0 | 1286 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 803 | 0 | 803 | 46% |
+| explanation | 801 | 0 | 801 | 46% |
 | output | 0 | 0 | 0 | 0% |
-| scope | 541 | 0 | 541 | 31% |
+| scope | 540 | 0 | 540 | 31% |
 
 ## Expected-field census (active cases)
 
 | field | cases | switches on |
 |---|---|---|
 | dataset_id | 1146 | dataset_id_match |
-| aoi_ids | 1038 | aoi_id_match |
+| aoi_ids | 1037 | aoi_id_match |
 | data_pull | 946 | data_pull_exists, answered_without_data |
-| text | 801 | expected_text_match |
+| text | 799 | expected_text_match |
 | start_date | 507 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | end_date | 504 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | figure | 481 | figure_match (computed from the agent's own pulled table) |
-| forbidden_tools | 365 | forbidden_tools_absent |
+| forbidden_tools | 364 | forbidden_tools_absent |
 | context_layer | 241 | context_layer_match |
-| scope | 186 | scope_match |
+| scope | 187 | scope_match |
 | figure_claim | 121 | figure_claim_match (the conclusion the pulled data supports) |
 | date_tolerance_days | 81 | date_extraction (days a window may fall short of a bound) |
 | accept_nudge_offering | 79 | accepted_nudge_match (nudge path; pull-path checks n/a there) |

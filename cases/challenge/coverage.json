@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "9052dcac4ff6a842",
-  "case_count": 1749,
+  "caseset_version": "5dad626522d6fbca",
+  "case_count": 1747,
   "statuses": {
-    "ready": 1714,
+    "ready": 1712,
     "todo": 35
   },
-  "active_count": 1749,
+  "active_count": 1747,
   "groups": [
     {
       "group": "acronyms",
@@ -83,10 +83,10 @@
     },
     {
       "group": "app-help",
-      "cases": 48,
-      "active": 48,
+      "cases": 46,
+      "active": 46,
       "statuses": {
-        "ready": 48
+        "ready": 46
       }
     },
     {
@@ -438,18 +438,18 @@
     },
     {
       "group": "should-answer",
-      "cases": 63,
-      "active": 63,
+      "cases": 64,
+      "active": 64,
       "statuses": {
-        "ready": 63
+        "ready": 64
       }
     },
     {
       "group": "should-decline",
-      "cases": 94,
-      "active": 94,
+      "cases": 93,
+      "active": 93,
       "statuses": {
-        "ready": 94
+        "ready": 93
       }
     },
     {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 803,
+      "dedicated": 801,
       "shared_only": 0
     },
     "output": {
@@ -626,7 +626,7 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 541,
+      "dedicated": 540,
       "shared_only": 0
     }
   },
@@ -638,7 +638,7 @@
     },
     {
       "field": "aoi_ids",
-      "cases": 1038,
+      "cases": 1037,
       "switches_on": "aoi_id_match"
     },
     {
@@ -648,7 +648,7 @@
     },
     {
       "field": "text",
-      "cases": 801,
+      "cases": 799,
       "switches_on": "expected_text_match"
     },
     {
@@ -668,7 +668,7 @@
     },
     {
       "field": "forbidden_tools",
-      "cases": 365,
+      "cases": 364,
       "switches_on": "forbidden_tools_absent"
     },
     {
@@ -678,7 +678,7 @@
     },
     {
       "field": "scope",
-      "cases": 186,
+      "cases": 187,
       "switches_on": "scope_match"
     },
     {

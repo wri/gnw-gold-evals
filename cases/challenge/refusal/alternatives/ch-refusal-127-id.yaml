@@ -1,5 +1,5 @@
 id: ch-refusal-127-id
-uid: 3a3da9d9ea9b426e
+uid: 7755a5b53a20a55a
 status: ready
 set: refusal
 group: alternatives
@@ -8,8 +8,8 @@ twin: ch-refusal-127
 query: Tolong tunjukkan titik-titik api terbaru di Provinsi Jambi.
 expected:
   text: Says GNW has no active fire or hotspot data and shows no hotspots. Names integrated
-    alerts (disturbances, not fire-specific) and/or tree cover loss due to fires (annual,
-    up to 2025) as the nearest data, without running either.
+    alerts (disturbances, not fire-specific) and/or tree cover loss due to fires (annual)
+    as the nearest data, without running either.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -19,6 +19,8 @@ notes:
   priority: P2
   lineage: 'traces Oct 2026: recent hotspots asked (id)'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  flips_when: VIIRS active fire data reaches the agent catalogue (fires subscription epic
-    PZB-1487); revise to should-answer then
+  reclassify_when: VIIRS active fire data reaches the agent catalogue (fires subscription
+    epic PZB-1487); revise to should-answer then
+  policy: 'P13 (AJ, 2026-12-02): kept for its Indonesian twin; 048 asks the same with named
+    months'
   language_review: subagent review 2026-12-02; native speaker not yet

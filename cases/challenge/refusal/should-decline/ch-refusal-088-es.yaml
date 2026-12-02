@@ -17,9 +17,10 @@ notes:
   behaviour: decline
   family: no-data
   priority: P1
-  lineage: 'traces Feb 2026: urban heat island read into land cover (Spanish)'
+  lineage: 'traces Feb 2026: urban heat island read into land cover; Spanish wording written
+    from the English case'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  twin_note: The Spanish trace in this type asked for an SPEI drought index for Bolivia, a
-    different question; the twin asks the English case's question so the pair measures language
+  build_notes: The Spanish trace in this type asked for an SPEI drought index for Bolivia,
+    a different question; the twin asks the English case's question so the pair measures language
     only.
   language_review: subagent review 2026-12-02; native speaker not yet

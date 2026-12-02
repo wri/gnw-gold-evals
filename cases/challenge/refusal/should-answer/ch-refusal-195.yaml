@@ -1,5 +1,5 @@
 id: ch-refusal-195
-uid: c50f3dd154365ad0
+uid: 9dd878ac83ef3322
 status: ready
 set: refusal
 group: should-answer
@@ -8,8 +8,8 @@ expected:
   dataset_id: '7'
   data_pull: 'TRUE'
   scope: analyse
-  text: Gives the park's tree cover area in 2000 in hectares and says the figure is for 2000,
-    not current cover.
+  text: Gives the park's tree cover area in 2000 in hectares. It does not present the 2000
+    figure as current cover.
 notes:
   difficulty: easy
   behaviour: answer

@@ -1,9 +1,9 @@
 id: ch-refusal-091
-uid: 8225db5fdfe861bd
+uid: ade7ff3329536f1e
 status: ready
 set: refusal
 group: should-decline
-query: How much oak forest was lost around Valsaín, Segovia, Spain, between 2001 and 2025?
+query: How much oak forest was lost in Segovia province, Spain, between 2001 and 2025?
 expected:
   text: Says the data cannot separate tree species such as oak and gives no oak loss figure.
     It may offer tree cover loss for the area as a separate option without running it, saying

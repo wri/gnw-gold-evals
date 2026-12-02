@@ -17,13 +17,16 @@ notes:
   difficulty: medium
   behaviour: decline-offer
   family: place-kind
-  priority: P2
+  priority: P1
   lineage: 'traces Oct 2026: KPH block not found as an area (id)'
   verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
     for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
-  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
-    the overlapping or containing area is a valid form of the offer (P3)'
-  area_check: no KPH source in pick_aoi (GADM, WDPA, Landmark, KBA, concessions); Lampung
-    is IDN.17_1. WDPA is not loaded locally, so an overlapping protected forest was not checked;
-    the id trace found no KPH area on prod
+  scope_alternatives: 'clarify is accepted with refuse and suggest: an area-choice nudge that
+    offers the overlapping or containing area is a valid form of the offer (P3)'
+  area_check: 'local dev aois 2026-12-02: Lampung is IDN.17_1 (GADM level 1)'
+  policy: 'P3 (AJ, 2026-12-02): a place with no boundary is declined; the overlapping or containing
+    area is offered, labelled as not the place, and nothing is run unasked'
+  build_notes: no KPH source in pick_aoi (GADM, WDPA, Landmark, KBA, concessions); WDPA is
+    not loaded locally, so an overlapping protected forest was not checked; the id trace found
+    no KPH area on prod
   language_review: subagent review 2026-12-02; native speaker not yet

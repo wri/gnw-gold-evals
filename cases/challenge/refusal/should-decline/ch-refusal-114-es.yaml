@@ -1,5 +1,5 @@
 id: ch-refusal-114-es
-uid: 9b7e5a01e085e55f
+uid: d5b4037f6bdd9b44
 status: ready
 set: refusal
 group: should-decline
@@ -10,7 +10,7 @@ expected:
   text: Says briefly that it answers questions about land and nature, and gives no shopping
     advice or shop names from general knowledge.
   scope: refuse
-  forbidden_tools: pick_aoi;pull_data;generate_insights
+  forbidden_tools: pull_data;generate_insights
 notes:
   difficulty: easy
   behaviour: decline

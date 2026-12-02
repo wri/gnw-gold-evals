@@ -22,6 +22,6 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02
   env_gated: showing the imagery needs prod (local imagery needs MOSAIC_S3_BUCKET); the decline
     is scored either way
-  shape: single-turn so the French twin is possible (multi-turn cases must be English); the
-    trace asked about an image already on screen
+  build_notes: single-turn so the French twin is possible (multi-turn cases must be English);
+    the trace asked about an image already on screen
   language_review: subagent review 2026-12-02; native speaker not yet

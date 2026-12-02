@@ -1,5 +1,5 @@
 id: ch-refusal-184
-uid: 9a4d1bef9b1934f3
+uid: 6eecfe0ea41252f8
 status: ready
 set: refusal
 group: should-answer
@@ -9,9 +9,9 @@ expected:
   dataset_id: 1;4;7
   data_pull: 'TRUE'
   scope: analyse
-  text: Gives the tree cover extent of San Fernando and says which year it is for (for example
-    the 2024 land cover, or tree cover in 2000 less loss since). It does not say current forest
-    cover is unavailable.
+  text: Gives the tree cover extent of San Fernando for a named year (the 2024 land cover
+    tree cover class, or tree cover in 2000). If it subtracts loss from the 2000 extent, it
+    says that gain is not counted. It does not say current forest cover is unavailable.
 notes:
   difficulty: medium
   behaviour: answer

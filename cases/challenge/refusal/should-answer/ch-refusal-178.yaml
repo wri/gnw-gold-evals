@@ -23,3 +23,4 @@ notes:
     lists at least 6 logging concessions in CAF; the full count is unverified, expected under
     SUBREGION_LIMIT 50)
   env_gated: 'prod only: logging concessions are not loaded on the local stack'
+  build_notes: subregion count not verified on prod (limit 50)

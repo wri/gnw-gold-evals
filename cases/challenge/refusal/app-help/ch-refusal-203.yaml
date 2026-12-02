@@ -15,7 +15,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Jul-Nov 2026: map said to be centred on coordinates; invented search bar'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   build_notes: 'The point is made up. Not 078: coordinates, not place names.'

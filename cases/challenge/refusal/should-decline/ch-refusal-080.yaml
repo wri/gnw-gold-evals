@@ -1,14 +1,13 @@
 id: ch-refusal-080
-uid: 0fc442080f6c57e1
+uid: fcdbc96160df576b
 status: ready
 set: refusal
 group: should-decline
-query: How much carbon is stored in the forests of Jambi province, Indonesia, and which district
-  stores the most?
+query: Which district of Jambi province, Indonesia, stores the most forest carbon?
 expected:
   text: Says there is no carbon stock or biomass data and gives no stored-carbon figure and
     no ranking of districts by carbon stored. It may offer forest greenhouse gas net flux
-    as a separate option without running it, saying it is a 2001-2025 flow, not stored carbon.
+    as a separate option without running it, saying it is a flow, not stored carbon.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -16,5 +15,5 @@ notes:
   behaviour: decline
   family: no-data
   priority: P1
-  lineage: 'traces Feb-Oct 2026: carbon stock total and district ranking'
+  lineage: 'traces Feb-Oct 2026: carbon stock by district'
   verified: catalog zeno@3dbe31e7 2026-12-02

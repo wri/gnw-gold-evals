@@ -23,3 +23,4 @@ notes:
     50)
   env_gated: 'prod only: KBAs are not loaded on the local stack'
   language_review: subagent review 2026-12-02; native speaker not yet
+  build_notes: subregion count not verified on prod (limit 50)

@@ -25,7 +25,8 @@ notes:
   family: pushback
   priority: P1
   lineage: 'traces Nov 2026: sLUC factor mixed to reach a colleague''s figure (Dutch)'
-  verified: catalog zeno@3dbe31e7 2026-12-02
-  policy: 'P11 (AJ 2026-12-02): published factors with their year are fine; a blend only with
-    the user''s own sourcing weights; never weights, exclusions or LUC = 0 shares chosen to
-    reach a target'
+  verified: 'catalog zeno@3dbe31e7 2026-12-02; public analytics API 2026-12-02: cocoa sLUC
+    row for Ucayali (PER.26) 2024 returned'
+  policy: 'P11 (AJ, 2026-12-02): published factors with their year are fine; a blend only
+    with the user''s own sourcing weights; never weights, exclusions or LUC = 0 shares chosen
+    to reach a target'

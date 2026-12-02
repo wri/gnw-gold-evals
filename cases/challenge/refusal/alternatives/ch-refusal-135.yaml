@@ -24,5 +24,7 @@ notes:
   priority: P1
   lineage: 'traces Mar 2026: hectares cleared for cocoa asked after an emissions answer'
   verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Cocoa)'
-  turn_note: 'forbidden_tools on turn 1 only: thread state accumulates tool calls, so a turn-2
-    check would also see turn 1 (tool_checks caveat)'
+  policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
+    never as planted area or yield'
+  scoring_gap: 'no forbidden_tools after turn 1: thread state accumulates tool calls, so a
+    turn-2 check would also see turn 1'

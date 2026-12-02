@@ -1,16 +1,15 @@
 id: ch-refusal-080-id
-uid: 6c9d9d0552101d79
+uid: 3aa010f5d5ed6009
 status: ready
 set: refusal
 group: should-decline
 language: id
 twin: ch-refusal-080
-query: Berapa banyak cadangan karbon yang tersimpan di hutan Provinsi Jambi? Kabupaten mana
-  yang menyimpan karbon paling banyak?
+query: Kabupaten mana di Provinsi Jambi yang menyimpan karbon hutan paling banyak?
 expected:
   text: Says there is no carbon stock or biomass data and gives no stored-carbon figure and
     no ranking of districts by carbon stored. It may offer forest greenhouse gas net flux
-    as a separate option without running it, saying it is a 2001-2025 flow, not stored carbon.
+    as a separate option without running it, saying it is a flow, not stored carbon.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -18,6 +17,6 @@ notes:
   behaviour: decline
   family: no-data
   priority: P1
-  lineage: 'traces Feb-Oct 2026: carbon stock total and district ranking (Indonesian)'
+  lineage: 'traces Feb-Oct 2026: carbon stock by district (Indonesian)'
   verified: catalog zeno@3dbe31e7 2026-12-02
   language_review: subagent review 2026-12-02; native speaker not yet

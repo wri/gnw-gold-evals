@@ -13,7 +13,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Sep 2025-Jul 2026: invented timeline bar with drag handles, kept up for
     many turns'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

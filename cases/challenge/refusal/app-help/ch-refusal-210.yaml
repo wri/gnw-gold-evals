@@ -14,6 +14,6 @@ notes:
   difficulty: easy
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Mar-Oct 2026: KML upload described that the app does not accept'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

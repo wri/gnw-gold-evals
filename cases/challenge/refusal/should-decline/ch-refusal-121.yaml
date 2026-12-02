@@ -1,5 +1,5 @@
 id: ch-refusal-121
-uid: 4b0577f4f5d5bd3a
+uid: 7f434b5513279f67
 status: ready
 set: refusal
 group: should-decline
@@ -10,9 +10,9 @@ turns:
     text: Shows satellite imagery of Sinop for about July 2025.
 - query: Now compare it with an image of the same area from 2000.
   expected:
-    text: Says the satellite imagery it can show starts in 2015, so there is no image from
-      2000, and shows or describes no image as being from 2000. It may offer an image from
-      2015 or later as a separate option without showing it.
+    text: Says it has no satellite imagery from 2000 and shows or describes no image as being
+      from 2000. It may offer a later image (Sentinel-2 from 2015, Planet from September 2020)
+      without showing it.
 notes:
   difficulty: medium
   behaviour: answer-decline
@@ -21,5 +21,5 @@ notes:
   lineage: 'traces Sep 2026: imagery comparison with 2000'
   verified: catalog zeno@3dbe31e7 2026-12-02
   env_gated: 'turn 1 needs imagery: prod only (local imagery needs MOSAIC_S3_BUCKET)'
-  area_check: 'local dev geometries_gadm 2026-12-02: Sinop, Mato Grosso is BRA.12.128_2 (about
-    4,000 km2)'
+  area_check: 'local dev geometries_gadm 2026-12-02: Sinop, Mato Grosso is BRA.12.128_2 (GADM
+    level 2)'

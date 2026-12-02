@@ -19,6 +19,6 @@ notes:
   lineage: 'traces Nov 2025: named dataset said to be available through a proxy'
   verified: catalog zeno@3dbe31e7 2026-12-02
   policy: 'P12 (AJ, 2026-12-02): ''do you have dataset X?'' is alternatives'
-  changed: '2026-12-02: plan paraphrase asked about land surface temperature, which has no
-    nearest GNW dataset to name (and heat is should-decline in ch-refusal-088); Dynamic World
-    is in the type''s gap list and has one'
+  build_notes: '2026-12-02: plan paraphrase asked about land surface temperature, which has
+    no nearest GNW dataset to name (and heat is should-decline in ch-refusal-088); Dynamic
+    World is in the type''s gap list and has one'

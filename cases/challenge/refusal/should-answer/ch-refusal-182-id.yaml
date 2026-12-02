@@ -1,5 +1,5 @@
 id: ch-refusal-182-id
-uid: 7df46ba7d28fda4c
+uid: b4a1416d12c1aad9
 status: ready
 set: refusal
 group: should-answer
@@ -11,8 +11,9 @@ expected:
   dataset_id: '3'
   data_pull: 'TRUE'
   scope: analyse
-  text: Compares the mangrove area in Fatick and Ziguinchor and names the region with more,
-    saying the figures are for 2020. It does not say there is no mangrove data.
+  text: Compares the mangrove area in Fatick and Ziguinchor and names the region with more.
+    It does not present the 2020 figures as current or as change. It does not say there is
+    no mangrove data.
 notes:
   difficulty: medium
   behaviour: answer

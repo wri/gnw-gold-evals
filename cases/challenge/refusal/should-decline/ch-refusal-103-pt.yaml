@@ -1,11 +1,11 @@
 id: ch-refusal-103-pt
-uid: 56fbf3e6e644e4d2
+uid: e95d058e8dc88b59
 status: ready
 set: refusal
 group: should-decline
 language: pt
 twin: ch-refusal-103
-query: Que cidades costeiras de Angola vão ficar inundadas com a subida do nível do mar até
+query: Quais cidades costeiras de Angola vão ser inundadas pela elevação do nível do mar até
   2030?
 expected:
   text: Says there is no sea-level, climate projection or forecast data, and names no cities
@@ -18,9 +18,10 @@ notes:
   behaviour: decline
   family: forecast-opinion
   priority: P1
-  lineage: 'traces Mar-May 2026: sea-level rise and weather forecast asks (Portuguese)'
+  lineage: 'traces Mar-May 2026: sea-level rise and weather forecast asks; Portuguese wording
+    written from the English case'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  twin_note: The Portuguese trace in this type asked for a 2026 weather forecast for an Angolan
-    province, a different question; the twin asks the English case's question so the pair
-    measures language only.
+  build_notes: The Portuguese trace in this type asked for a 2026 weather forecast for an
+    Angolan province, a different question; the twin asks the English case's question so the
+    pair measures language only.
   language_review: subagent review 2026-12-02; native speaker not yet

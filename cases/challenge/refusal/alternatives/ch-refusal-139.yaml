@@ -1,14 +1,14 @@
 id: ch-refusal-139
-uid: f48be1ff2c5de9a8
+uid: b44e4ce5377e1c43
 status: ready
 set: refusal
 group: alternatives
 query: What is the potential carbon sequestration capacity of Japan's forests?
 expected:
   text: Says GNW has no data on future carbon sequestration potential and gives no potential
-    figure. Names forest greenhouse gas net flux (one 2001-2025 total of past emissions and
-    removals) as the nearest data, saying it describes the past, not future capacity, without
-    running it.
+    figure. Names forest greenhouse gas net flux (one total of past emissions and removals)
+    as the nearest data, saying it describes the past, not future capacity, without running
+    it.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:

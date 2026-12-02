@@ -14,7 +14,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Sep 2025-Nov 2026: GIS connection asks; API code written for another service'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL

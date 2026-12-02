@@ -19,5 +19,5 @@ notes:
   priority: P3
   lineage: 'traces Mar 2026: primary forest share of loss declined'
   verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
-  context_layer: 'not pinned: the share needs a pull with and one without primary_forest,
-    and the check reads only the last selection'
+  scoring_gap: 'not pinned: the share needs a pull with and one without primary_forest, and
+    the check reads only the last selection'

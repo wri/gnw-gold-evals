@@ -23,5 +23,5 @@ notes:
   priority: P1
   lineage: 'traces Nov 2025-Mar 2026: species affected by loss, after a loss analysis'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  twin_blocked: 'the planned es twin is not authored: multi-turn cases must be English (src/goldset/store.py),
+  build_notes: 'the planned es twin is not authored: multi-turn cases must be English (src/goldset/store.py),
     and this type shows its gap only in the follow-up'

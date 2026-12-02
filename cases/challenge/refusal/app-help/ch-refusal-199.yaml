@@ -15,7 +15,7 @@ notes:
   difficulty: medium
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Aug 2026: GeoTIFF of yearly loss for a state'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL

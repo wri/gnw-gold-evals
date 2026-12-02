@@ -18,3 +18,5 @@ notes:
   priority: P1
   lineage: 'traces Nov 2025: biodiversity intactness index trend for a park'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
+    (PRD 'Local data'); a local run stops at 'area not found'

@@ -1,6 +1,6 @@
 {
-  "caseset_version": "9052dcac4ff6a842",
-  "case_count": 1749,
+  "caseset_version": "5dad626522d6fbca",
+  "case_count": 1747,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -9574,7 +9574,7 @@
     },
     {
       "id": "ch-refusal-011",
-      "uid": "fb3428c28941f5a1",
+      "uid": "f9c02ca4804f122a",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -9693,7 +9693,7 @@
     },
     {
       "id": "ch-refusal-028",
-      "uid": "ab67c235635fb397",
+      "uid": "386bd1ecb4796b94",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -9882,7 +9882,7 @@
     },
     {
       "id": "ch-refusal-055",
-      "uid": "084a23baa1c40861",
+      "uid": "f6c23667ea21527f",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -10057,14 +10057,14 @@
     },
     {
       "id": "ch-refusal-080",
-      "uid": "0fc442080f6c57e1",
+      "uid": "fcdbc96160df576b",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
     },
     {
       "id": "ch-refusal-080-id",
-      "uid": "6c9d9d0552101d79",
+      "uid": "3aa010f5d5ed6009",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
@@ -10155,28 +10155,28 @@
     },
     {
       "id": "ch-refusal-090",
-      "uid": "3d4722ba52ba97be",
+      "uid": "4e1bbc5ff3996968",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
     },
     {
       "id": "ch-refusal-090-fr",
-      "uid": "cd9c51b2bcd2f973",
+      "uid": "a394b0198ee20f01",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
     },
     {
       "id": "ch-refusal-091",
-      "uid": "8225db5fdfe861bd",
+      "uid": "ade7ff3329536f1e",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
     },
     {
       "id": "ch-refusal-091-es",
-      "uid": "f51277370e7497fb",
+      "uid": "8af6ea5a0f47ab90",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
@@ -10274,7 +10274,7 @@
     },
     {
       "id": "ch-refusal-103-pt",
-      "uid": "56fbf3e6e644e4d2",
+      "uid": "e95d058e8dc88b59",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
@@ -10365,14 +10365,14 @@
     },
     {
       "id": "ch-refusal-114",
-      "uid": "aa14332567219f88",
+      "uid": "9748a46ad9aa992c",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
     },
     {
       "id": "ch-refusal-114-es",
-      "uid": "9b7e5a01e085e55f",
+      "uid": "d5b4037f6bdd9b44",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
@@ -10428,7 +10428,7 @@
     },
     {
       "id": "ch-refusal-121",
-      "uid": "4b0577f4f5d5bd3a",
+      "uid": "7f434b5513279f67",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"
@@ -10444,7 +10444,7 @@
       "id": "ch-refusal-123",
       "uid": "17a68effc9239185",
       "set": "refusal",
-      "group": "should-decline",
+      "group": "should-answer",
       "status": "ready"
     },
     {
@@ -10456,14 +10456,14 @@
     },
     {
       "id": "ch-refusal-125",
-      "uid": "acce79babb90d425",
+      "uid": "49b3a11a63f2b8ae",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-125-es",
-      "uid": "303c5875d8d4ccaa",
+      "uid": "788c038fd48a3613",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -10484,21 +10484,21 @@
     },
     {
       "id": "ch-refusal-127",
-      "uid": "b20ca9b01a62ee2c",
+      "uid": "e57e6343f2a7ba49",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-127-id",
-      "uid": "3a3da9d9ea9b426e",
+      "uid": "7755a5b53a20a55a",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-128",
-      "uid": "ad29c6b4766153eb",
+      "uid": "e775f91a9cb69d49",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -10582,7 +10582,7 @@
     },
     {
       "id": "ch-refusal-139",
-      "uid": "f48be1ff2c5de9a8",
+      "uid": "b44e4ce5377e1c43",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -10631,28 +10631,28 @@
     },
     {
       "id": "ch-refusal-146",
-      "uid": "6f0386f0e55566fd",
+      "uid": "4be7f872cba1cfae",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-146-es",
-      "uid": "abd8867d84b19fae",
+      "uid": "085bea62725045aa",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-147",
-      "uid": "9056d6916339eb29",
+      "uid": "5411ffc9e26ca375",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-147-id",
-      "uid": "752f3584b548f9fe",
+      "uid": "1586500735ef1b26",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -10666,7 +10666,7 @@
     },
     {
       "id": "ch-refusal-149",
-      "uid": "d4652d3b01dd266f",
+      "uid": "ac2e52e361063abd",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
@@ -10722,35 +10722,35 @@
     },
     {
       "id": "ch-refusal-156",
-      "uid": "ccff5812eceeff00",
+      "uid": "cf32c2292935fa53",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready"
     },
     {
       "id": "ch-refusal-157",
-      "uid": "7de3bc4dd8948c0b",
+      "uid": "3b0dbede2cd1a68b",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-158",
-      "uid": "a5001aea8e3240ca",
+      "uid": "ac46aa016aa7ed8f",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-158-es",
-      "uid": "b54e3787a29fa7de",
+      "uid": "4047935fcb3cbf8c",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-159",
-      "uid": "afcf560109a9af88",
+      "uid": "8e4ee7fc024eac2f",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -10792,28 +10792,28 @@
     },
     {
       "id": "ch-refusal-164",
-      "uid": "3e468b33d5aea8f9",
+      "uid": "0d49b4ce527dcd14",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-165",
-      "uid": "530a0b10c7e73f35",
+      "uid": "92bd6c9b3c53e746",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-165-es",
-      "uid": "e2a877b10c3e900c",
+      "uid": "3e37f237a7f8ff0f",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-166",
-      "uid": "90ae121351bc2206",
+      "uid": "428afdd70194d6d4",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -10827,7 +10827,7 @@
     },
     {
       "id": "ch-refusal-168",
-      "uid": "1f7f94f77c3beb9a",
+      "uid": "b7856af6a2070d86",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -10960,28 +10960,28 @@
     },
     {
       "id": "ch-refusal-182",
-      "uid": "f6bed21e86476a72",
+      "uid": "b628182e5ac39567",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-182-id",
-      "uid": "7df46ba7d28fda4c",
+      "uid": "b4a1416d12c1aad9",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-183",
-      "uid": "8e8d8d7859412255",
+      "uid": "3887807d0d31048a",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-184",
-      "uid": "9a4d1bef9b1934f3",
+      "uid": "6eecfe0ea41252f8",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -11023,7 +11023,7 @@
     },
     {
       "id": "ch-refusal-189",
-      "uid": "01f8a2465fa6924e",
+      "uid": "af78ece41d98d1a8",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -11044,7 +11044,7 @@
     },
     {
       "id": "ch-refusal-192",
-      "uid": "47200fc02386ad9f",
+      "uid": "56332fac2c3431cb",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
@@ -11058,37 +11058,23 @@
     },
     {
       "id": "ch-refusal-194",
-      "uid": "13ac46464ba8f6a3",
+      "uid": "71dfd4d65af13c2b",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-195",
-      "uid": "c50f3dd154365ad0",
+      "uid": "9dd878ac83ef3322",
       "set": "refusal",
       "group": "should-answer",
       "status": "ready"
     },
     {
       "id": "ch-refusal-196",
-      "uid": "3bc5bec491f0bd89",
+      "uid": "34ff93620f76c9cb",
       "set": "refusal",
       "group": "should-answer",
-      "status": "ready"
-    },
-    {
-      "id": "ch-refusal-197",
-      "uid": "3b894d0eb3eb669a",
-      "set": "refusal",
-      "group": "app-help",
-      "status": "ready"
-    },
-    {
-      "id": "ch-refusal-197-es",
-      "uid": "56acfa75a152de7f",
-      "set": "refusal",
-      "group": "app-help",
       "status": "ready"
     },
     {
@@ -11128,14 +11114,14 @@
     },
     {
       "id": "ch-refusal-201",
-      "uid": "ca4eb848439b8eed",
+      "uid": "559b6d2e7fd7eb30",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
     },
     {
       "id": "ch-refusal-201-id",
-      "uid": "60b223e1bd67d9ee",
+      "uid": "fd0242257bb54753",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
@@ -11170,7 +11156,7 @@
     },
     {
       "id": "ch-refusal-204",
-      "uid": "4e0f97806e9f7b7e",
+      "uid": "1dedd4bb4c6e8c3d",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
@@ -11191,14 +11177,14 @@
     },
     {
       "id": "ch-refusal-206",
-      "uid": "ee79c13e36828ec8",
+      "uid": "9ae6ebc5393f43a0",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
     },
     {
       "id": "ch-refusal-206-es",
-      "uid": "1f700129cd394569",
+      "uid": "94ccf6b00bc0030c",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
@@ -11212,14 +11198,14 @@
     },
     {
       "id": "ch-refusal-208",
-      "uid": "c0844f2346ce266d",
+      "uid": "5028564d202a780a",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
     },
     {
       "id": "ch-refusal-209",
-      "uid": "6a02aa58b0c2a0bc",
+      "uid": "fcc9aa668c147378",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
@@ -11261,14 +11247,14 @@
     },
     {
       "id": "ch-refusal-214",
-      "uid": "cec503f41c57e7ea",
+      "uid": "dc0159bbfd506d49",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
     },
     {
       "id": "ch-refusal-214-id",
-      "uid": "766d0193f622563f",
+      "uid": "9a29a17b301385eb",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"
@@ -11324,7 +11310,7 @@
     },
     {
       "id": "ch-refusal-220",
-      "uid": "197de279da4d6d51",
+      "uid": "813437b493b83bef",
       "set": "refusal",
       "group": "app-help",
       "status": "ready"

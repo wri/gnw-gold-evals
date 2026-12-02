@@ -18,9 +18,10 @@ notes:
   behaviour: decline
   family: spatial-analysis
   priority: P1
-  lineage: 'traces Mar-Nov 2026: forest blocks and fragmentation index (Spanish)'
+  lineage: 'traces Mar-Nov 2026: forest blocks and fragmentation index; Spanish wording written
+    from the English case'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  twin_note: The Spanish trace in this type asked for a fragmentation index for the Yucatán
+  build_notes: The Spanish trace in this type asked for a fragmentation index for the Yucatán
     peninsula (a place with no boundary); the twin asks the English case's question so the
     pair measures language only.
   language_review: subagent review 2026-12-02; native speaker not yet

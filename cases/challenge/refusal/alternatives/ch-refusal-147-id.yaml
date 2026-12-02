@@ -1,18 +1,18 @@
 id: ch-refusal-147-id
-uid: 752f3584b548f9fe
+uid: 1586500735ef1b26
 status: ready
 set: refusal
 group: alternatives
 language: id
 twin: ch-refusal-147
-query: Tampilkan peringatan deforestasi terbaru di Aceh yang disebabkan oleh manusia, bukan
-  oleh faktor alam.
+query: Tampilkan peringatan deforestasi di Aceh selama Oktober 2026 yang disebabkan oleh manusia,
+  bukan oleh faktor alam.
 expected:
   text: Says integrated alerts carry no cause, so they cannot be limited to human-caused alerts,
     and presents no alerts as human-caused. Names tree cover loss by dominant driver (causes
-    of loss as one 2001-2025 total, not alerts) as the nearest data on causes; it may also
-    offer all integrated alerts for a period, saying they include natural disturbances. It
-    runs nothing unasked.
+    of loss as one total for the whole period, not alerts) as the nearest data on causes;
+    it may also offer all integrated alerts for a period, saying they include natural disturbances.
+    It runs nothing unasked.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:

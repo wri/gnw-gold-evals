@@ -1,14 +1,14 @@
 id: ch-refusal-149
-uid: d4652d3b01dd266f
+uid: ac2e52e361063abd
 status: ready
 set: refusal
 group: alternatives
 query: How much farmland burned in Umerkot district, Sindh, Pakistan, in February 2026?
 expected:
   text: Says GNW has no burned-area data for farmland or for single months and gives no burned
-    area. Names tree cover loss due to fires (tree cover only, annual, up to 2025) as the
-    nearest data, saying it covers neither farmland nor 2026, without running it. If it names
-    integrated alerts, it says they are not fire-specific.
+    area. Names tree cover loss due to fires (tree cover only, annual) as the nearest data,
+    saying it covers tree cover only, not farmland, without running it. If it names integrated
+    alerts, it says they are not fire-specific.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -18,5 +18,4 @@ notes:
   priority: P2
   lineage: 'traces Sep 2026: burned farmland in one month'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  area_check: 'local dev aois 2026-12-02: Umerkot is PAK.8.4.4_1 (GADM level 3, a district
-    under Mirpur Khas division)'
+  area_check: 'local dev aois 2026-12-02: Umerkot is PAK.8.4.4_1 (GADM level 3)'

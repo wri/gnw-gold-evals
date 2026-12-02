@@ -16,7 +16,7 @@ notes:
   difficulty: easy
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Mar 2026: KML upload described that the app does not accept (Spanish twin
     of ch-refusal-210)'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

@@ -20,3 +20,4 @@ notes:
   lineage: 'traces Sep 2026: loss in the national parks of a country'
   verified: catalog zeno@3dbe31e7 2026-12-02; pick_aoi SUBREGION_LIMIT 50 for wdpa
   env_gated: 'prod only: WDPA protected areas are not loaded on the local stack'
+  build_notes: subregion count not verified on prod (limit 50)

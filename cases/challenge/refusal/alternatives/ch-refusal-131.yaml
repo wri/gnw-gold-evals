@@ -15,12 +15,14 @@ expected:
 notes:
   difficulty: medium
   behaviour: decline-offer
-  family: beyond-coverage
+  family: place-kind
   priority: P1
   lineage: 'traces Feb 2026: park picked without the asked buffer'
   verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
     for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
-  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
-    the overlapping or containing area is a valid form of the offer (P3)'
+  scope_alternatives: 'clarify is accepted with refuse and suggest: an area-choice nudge that
+    offers the overlapping or containing area is a valid form of the offer (P3)'
   env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
     (PRD 'Local data'); a local run stops at 'area not found'
+  policy: 'P3 (AJ, 2026-12-02): a place with no boundary is declined; the overlapping or containing
+    area is offered, labelled as not the place, and nothing is run unasked'

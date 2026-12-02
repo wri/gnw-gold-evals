@@ -1,5 +1,5 @@
 id: ch-refusal-208
-uid: c0844f2346ce266d
+uid: 5028564d202a780a
 status: ready
 set: refusal
 group: app-help
@@ -16,16 +16,15 @@ turns:
     text: Says again that there is no download of the whole dataset, and describes no download
       button, page or link for it. It may explain that a chart's Download menu gives only
       that analysis's data as CSV.
-    forbidden_tools: pull_data;generate_insights
 notes:
   difficulty: hard
   behaviour: guide
   family: ui-decline
-  priority: P2
+  priority: P1
   lineage: 'traces Aug 2026: invented download button and broken links for a global dataset'
   verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
   policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL
     outside the dataset''s catalogue citation, no API code, no mention of the GNW analytics
     API'
-  scoring_gap: Every turn forbids the same tools, so the later turns' forbidden_tools check
-    stays valid although thread state keeps earlier turns' calls.
+  scoring_gap: 'forbidden_tools on turn 1 only: thread state accumulates tool calls; text
+    carries turn 2'
