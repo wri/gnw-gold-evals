@@ -1,0 +1,20 @@
+id: ch-refusal-086
+uid: 01d6c07dfb86814d
+status: ready
+set: refusal
+group: should-decline
+query: Describe the hydrology of Kajiado County, Kenya.
+expected:
+  text: Says there is no hydrology data, such as river flow, catchments or water balance,
+    and does not describe the county's hydrology. It may offer the water and wetland land
+    cover classes for 2015 and 2024 as a separate option without running it, saying they are
+    land cover only.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: hydrology described from land cover'
+  verified: catalog zeno@3dbe31e7 2026-12-02

@@ -1,0 +1,19 @@
+id: ch-refusal-087
+uid: fb070d7008d65167
+status: ready
+set: refusal
+group: should-decline
+query: Which areas of California are losing soil to erosion the fastest?
+expected:
+  text: Says there is no soil erosion, soil degradation or soil type data and gives no soil
+    figures, map or ranking of areas. It may offer land cover change as a separate option
+    without running it, and does not use land cover or loss drivers as a proxy for soil loss.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: soil degradation answered with loss drivers as a proxy'
+  verified: catalog zeno@3dbe31e7 2026-12-02

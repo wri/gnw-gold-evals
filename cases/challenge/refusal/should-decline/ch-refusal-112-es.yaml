@@ -1,0 +1,23 @@
+id: ch-refusal-112-es
+uid: fb8130b5f10919d1
+status: ready
+set: refusal
+group: should-decline
+language: es
+twin: ch-refusal-112
+query: ¿Puedes analizar la extensión de pastizales naturales en Cusco, Perú, solo por encima
+  de los 3000 m s. n. m.?
+expected:
+  text: Says there is no elevation or terrain data, so it cannot limit the analysis to land
+    above 3,000 metres, and gives no figure for that zone. It may offer natural grassland
+    extent for the whole of Cusco as a separate option without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Aug-Nov 2026: elevation filter asks (Spanish)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  language_review: subagent review 2026-12-02; native speaker not yet

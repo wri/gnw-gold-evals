@@ -1,0 +1,19 @@
+id: ch-refusal-106
+uid: 7b651bd41807a756
+status: ready
+set: refusal
+group: should-decline
+query: Show me the areas with the highest flood risk near rivers in Panama City.
+expected:
+  text: Says there is no flood risk or flood hazard data and maps or names no risk areas.
+    It may offer water, wetland and built-up land cover as a separate option without running
+    it, saying they do not measure flood risk.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: flood risk from built-up land and alerts'
+  verified: catalog zeno@3dbe31e7 2026-12-02

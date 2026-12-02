@@ -1,0 +1,19 @@
+id: ch-refusal-107
+uid: f8f2542e61795333
+status: ready
+set: refusal
+group: should-decline
+query: How did bird populations change in Mato Grosso, Brazil, between 2015 and 2025?
+expected:
+  text: Says there is no wildlife population or abundance data and gives no trend. It may
+    offer tree cover loss for the state as a separate option without running it, saying it
+    does not measure bird populations.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Jan 2026: bird decline inferred from tree cover loss'
+  verified: catalog zeno@3dbe31e7 2026-12-02

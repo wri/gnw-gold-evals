@@ -1,0 +1,19 @@
+id: ch-refusal-095
+uid: 6766cf97df7c1da3
+status: ready
+set: refusal
+group: should-decline
+query: Show how bark beetle infestations spread across the United States from 2005 to 2025.
+expected:
+  text: Says there is no pest, disease or invasive species data and shows no infestation spread.
+    It may offer tree cover loss or integrated alerts as a separate option without running
+    it, saying they do not identify a cause such as beetles.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: pine beetle spread from the natural disturbances driver'
+  verified: catalog zeno@3dbe31e7 2026-12-02

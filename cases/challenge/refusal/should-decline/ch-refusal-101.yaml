@@ -1,0 +1,24 @@
+id: ch-refusal-101
+uid: 8668fb8d94ad8677
+status: ready
+set: refusal
+group: should-decline
+query: What are the livestock emissions for Ethiopia?
+expected:
+  text: Says there is no livestock or agriculture emissions data and gives no figures. It
+    may offer forest greenhouse gas net flux as a separate option without running it, saying
+    it covers forests only; any research it adds must come from a cited WRI post, labelled
+    as research.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2026: livestock emissions answered from research'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: 'default profile only: LGMS (lgms profile, ?ff=net-flux) has livestock and cropland
+    gross emissions per admin area'
+  flips_when: LGMS joins the default profile (DEFAULT_EXCLUDED_DATASETS in src/agent/agent_config.py);
+    then revise to should-answer

@@ -1,0 +1,19 @@
+id: ch-refusal-100
+uid: 109ee2a8edddfece
+status: ready
+set: refusal
+group: should-decline
+query: What is the average canopy height in each prefecture of the Central African Republic?
+expected:
+  text: Says there is no canopy or tree height data and gives no height figures. It may offer
+    tree cover in 2000 as a separate option without running it, saying it is canopy density,
+    not height.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2025: average tree height by region'
+  verified: catalog zeno@3dbe31e7 2026-12-02

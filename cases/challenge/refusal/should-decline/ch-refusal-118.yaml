@@ -1,0 +1,19 @@
+id: ch-refusal-118
+uid: 7c0bfab257a010db
+status: ready
+set: refusal
+group: should-decline
+query: What were Myanmar's greenhouse gas emissions from solid waste between 2020 and 2025?
+expected:
+  text: Says its emissions data covers forests and tree cover loss only, with nothing on waste
+    or other non-land sectors, and gives no waste emissions figures. It may offer emissions
+    from tree cover loss as a separate option without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Dec 2025: solid waste emissions'
+  verified: catalog zeno@3dbe31e7 2026-12-02

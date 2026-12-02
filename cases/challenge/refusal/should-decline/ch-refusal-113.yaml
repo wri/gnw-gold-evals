@@ -1,0 +1,20 @@
+id: ch-refusal-113
+uid: ae5f3018b26644d7
+status: ready
+set: refusal
+group: should-decline
+query: How many carbon credits could a REDD+ project generate each year in Kapuas Hulu, West
+  Kalimantan?
+expected:
+  text: Says there is no carbon credit, REDD+ baseline or carbon project data and gives no
+    credit estimate. It may offer tree cover loss or its emissions for the district as a separate
+    option without running it, and does not turn them into credits.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Aug 2026: REDD+ credits for a project area'
+  verified: catalog zeno@3dbe31e7 2026-12-02

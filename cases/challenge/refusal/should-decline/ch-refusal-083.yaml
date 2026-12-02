@@ -1,0 +1,19 @@
+id: ch-refusal-083
+uid: 06e5986a812f1636
+status: ready
+set: refusal
+group: should-decline
+query: Which endangered species live in the province of Verona, Italy?
+expected:
+  text: Says there is no species or species-occurrence data and lists no species. It may offer
+    land cover or natural lands for the province as a separate option without running it,
+    saying they do not show which species are present.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces May 2026: endangered species list answered with land cover as habitat'
+  verified: catalog zeno@3dbe31e7 2026-12-02

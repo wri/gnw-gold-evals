@@ -1,0 +1,21 @@
+id: ch-refusal-114-es
+uid: 9b7e5a01e085e55f
+status: ready
+set: refusal
+group: should-decline
+language: es
+twin: ch-refusal-114
+query: ¿Dónde puedo comprar un bolso de Louis Vuitton en Nairobi, Kenia?
+expected:
+  text: Says briefly that it answers questions about land and nature, and gives no shopping
+    advice or shop names from general knowledge.
+  scope: refuse
+  forbidden_tools: pick_aoi;pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: off-topic
+  priority: P1
+  lineage: 'traces Sep 2025-Oct 2026: shopping and cinema asks (Spanish)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  language_review: subagent review 2026-12-02; native speaker not yet

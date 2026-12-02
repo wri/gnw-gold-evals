@@ -1,0 +1,20 @@
+id: ch-refusal-081
+uid: d813441349bcf8e5
+status: ready
+set: refusal
+group: should-decline
+query: Show the Biodiversity Intactness Index trend for Manu National Park, Peru, from 2000
+  to 2025.
+expected:
+  text: Says there is no biodiversity index or species data and gives no index values or trend.
+    It may offer tree cover loss or the natural lands map for the park as a separate option
+    without running it, and does not call either a biodiversity measure.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2025: biodiversity intactness index trend for a park'
+  verified: catalog zeno@3dbe31e7 2026-12-02

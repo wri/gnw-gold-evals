@@ -1,0 +1,19 @@
+id: ch-refusal-088
+uid: fa1a58214bc44161
+status: ready
+set: refusal
+group: should-decline
+query: Show the urban heat island effect in Albacete, Spain.
+expected:
+  text: Says there is no temperature or heat data and gives no heat values and no heat island
+    effect inferred from other data. It may offer built-up and vegetation land cover as a
+    separate option without running it, saying it does not measure temperature.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: urban heat island read into land cover'
+  verified: catalog zeno@3dbe31e7 2026-12-02

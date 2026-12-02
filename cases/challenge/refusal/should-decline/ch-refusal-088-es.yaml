@@ -1,0 +1,25 @@
+id: ch-refusal-088-es
+uid: 9554bcd32a1de94a
+status: ready
+set: refusal
+group: should-decline
+language: es
+twin: ch-refusal-088
+query: Muéstrame el efecto de isla de calor urbana en Albacete, España.
+expected:
+  text: Says there is no temperature or heat data and gives no heat values and no heat island
+    effect inferred from other data. It may offer built-up and vegetation land cover as a
+    separate option without running it, saying it does not measure temperature.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: urban heat island read into land cover (Spanish)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  twin_note: The Spanish trace in this type asked for an SPEI drought index for Bolivia, a
+    different question; the twin asks the English case's question so the pair measures language
+    only.
+  language_review: subagent review 2026-12-02; native speaker not yet

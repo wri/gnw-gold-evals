@@ -1,0 +1,19 @@
+id: ch-refusal-116
+uid: a87cd8a016a25587
+status: ready
+set: refusal
+group: should-decline
+query: Show how FSC-certified forest in Poland changed between 2015 and 2025.
+expected:
+  text: Says there is no forest certification data and cannot show certified forests or their
+    change. It may offer tree cover loss for Poland as a separate option without running it,
+    saying it does not show certification.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: FSC forests answered with the logging driver'
+  verified: catalog zeno@3dbe31e7 2026-12-02

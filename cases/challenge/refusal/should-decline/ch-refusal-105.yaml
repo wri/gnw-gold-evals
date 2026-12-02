@@ -1,0 +1,18 @@
+id: ch-refusal-105
+uid: a2629735666288f2
+status: ready
+set: refusal
+group: should-decline
+query: Which states of India have the highest food insecurity?
+expected:
+  text: Says there is no food security, population or other socioeconomic data and gives no
+    figures or ranking of states.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2025: food insecurity asks'
+  verified: catalog zeno@3dbe31e7 2026-12-02

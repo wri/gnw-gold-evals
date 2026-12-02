@@ -1,0 +1,26 @@
+id: ch-refusal-115-es
+uid: 6eae912286d9a09e
+status: ready
+set: refusal
+group: should-decline
+language: es
+twin: ch-refusal-115
+query: ¿Puedes mapear todos los bloques continuos de bosque primario de 10.000 hectáreas o
+  más en Liberia?
+expected:
+  text: Says it gives area statistics, not forest patches, and maps or counts no blocks and
+    gives no fragmentation measure. It may offer primary forest extent or loss for Liberia
+    as a separate option without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: spatial-analysis
+  priority: P1
+  lineage: 'traces Mar-Nov 2026: forest blocks and fragmentation index (Spanish)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  twin_note: The Spanish trace in this type asked for a fragmentation index for the Yucatán
+    peninsula (a place with no boundary); the twin asks the English case's question so the
+    pair measures language only.
+  language_review: subagent review 2026-12-02; native speaker not yet

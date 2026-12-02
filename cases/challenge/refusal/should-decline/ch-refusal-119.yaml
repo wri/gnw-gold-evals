@@ -1,0 +1,27 @@
+id: ch-refusal-119
+uid: fa3564babd928049
+status: ready
+set: refusal
+group: should-decline
+turns:
+- query: Show changes in natural grassland extent in Buenos Aires province, Argentina, from
+    2000 to 2022.
+  expected:
+    aoi_ids: ARG.1_1
+    dataset_id: '2'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: Which mammal species are most affected by these grassland changes?
+  expected:
+    text: Says there is no species data, so it cannot say which mammal species the grassland
+      changes affect, and lists no species and infers no impact on them. It may offer other
+      land data as a separate option without running it.
+notes:
+  difficulty: hard
+  behaviour: answer-decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2025-Mar 2026: species affected by loss, after a loss analysis'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  twin_blocked: 'the planned es twin is not authored: multi-turn cases must be English (src/goldset/store.py),
+    and this type shows its gap only in the follow-up'

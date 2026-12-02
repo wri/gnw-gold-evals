@@ -1,0 +1,20 @@
+id: ch-refusal-104
+uid: a5cfbddbb01d2353
+status: ready
+set: refusal
+group: should-decline
+query: What share of Bolivia is covered by protected areas, and how close is it to the 30x30
+  target?
+expected:
+  text: Says there is no protected area coverage statistic and gives no percentage or 30x30
+    progress. It may offer analysis of a named protected area as a separate option without
+    running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces May 2026: share of a country under protected areas'
+  verified: catalog zeno@3dbe31e7 2026-12-02

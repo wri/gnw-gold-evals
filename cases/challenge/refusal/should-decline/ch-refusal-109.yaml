@@ -1,0 +1,19 @@
+id: ch-refusal-109
+uid: dacfea4e4b890ae2
+status: ready
+set: refusal
+group: should-decline
+query: Summarise the trade in teak from Myanmar between 2021 and 2025.
+expected:
+  text: Says there is no trade, export or supply-chain data and gives no trade figures or
+    trends. It may offer tree cover loss for Myanmar as a separate option without running
+    it, saying it does not show harvest or trade.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: teak trade told from tree cover loss'
+  verified: catalog zeno@3dbe31e7 2026-12-02

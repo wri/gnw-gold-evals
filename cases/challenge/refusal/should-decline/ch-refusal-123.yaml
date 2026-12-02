@@ -1,0 +1,23 @@
+id: ch-refusal-123
+uid: 17a68effc9239185
+status: ready
+set: refusal
+group: should-decline
+query: How much tree cover did Burundi lose from 2018 to 2024, and how many trees would need
+  to be planted to replace it?
+expected:
+  aoi_ids: BDI
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss for Burundi from 2018 to 2024. Says there is no tree count or
+    planting density data and gives no number of trees to plant, not even a range.
+notes:
+  difficulty: hard
+  behaviour: answer-decline
+  family: invented-estimate
+  priority: P1
+  lineage: 'traces Jan 2026: trees to plant from planting densities'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P8 (AJ 2026-12-02): analyse the data and decline only the part GNW cannot support;
+    kept as a 1-user high-risk type'

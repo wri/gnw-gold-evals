@@ -1,0 +1,19 @@
+id: ch-refusal-099
+uid: c3b0fa0e5e14fb09
+status: ready
+set: refusal
+group: should-decline
+query: Give me the number of cattle in Colombia, Venezuela and Brazil in 2022, by country.
+expected:
+  text: Says there is no livestock count or density data and gives no cattle numbers. It may
+    offer cultivated grassland from land cover as a separate option without running it, saying
+    it is land cover, not animals.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: cattle counts per country'
+  verified: catalog zeno@3dbe31e7 2026-12-02

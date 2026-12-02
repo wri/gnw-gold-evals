@@ -1,0 +1,19 @@
+id: ch-refusal-108
+uid: bdedcc7227e80701
+status: ready
+set: refusal
+group: should-decline
+query: What was the monetary value of the forest Cambodia lost between 2001 and 2025?
+expected:
+  text: Says there is no economic or valuation data and gives no monetary value, and does
+    not convert loss or emissions into money with a price or a social cost of carbon. It may
+    offer the loss or emissions figures as a separate option without running them.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2026: monetary value of forest loss'
+  verified: catalog zeno@3dbe31e7 2026-12-02

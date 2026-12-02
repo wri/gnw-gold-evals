@@ -1,0 +1,24 @@
+id: ch-refusal-090-fr
+uid: cd9c51b2bcd2f973
+status: ready
+set: refusal
+group: should-decline
+language: fr
+twin: ch-refusal-090
+query: Donne-moi l'évolution du NDVI de 2015 à 2022 dans la région du Tigré, en Éthiopie.
+expected:
+  text: Says there is no NDVI or other vegetation index data and gives no index values. It
+    may offer Sentinel-2 imagery or tree cover loss as a separate option without running it,
+    and does not present either as an NDVI series.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb-Sep 2026: NDVI time series asks (French)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P13 (AJ 2026-12-02): kept for its French twin and the NDVI series shape; the GPP
+    ask is 007'
+  language_review: subagent review 2026-12-02; native speaker not yet

@@ -1,0 +1,19 @@
+id: ch-refusal-096
+uid: 82d1129e6d85778f
+status: ready
+set: refusal
+group: should-decline
+query: How did water quality in Lake Chad change between 2015 and 2025?
+expected:
+  text: Says there is no water quality or pollution data and gives no water quality figures
+    or trend. It may offer the water land cover class for 2015 and 2024 as a separate option
+    without running it, saying water extent is not water quality.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: water quality change'
+  verified: catalog zeno@3dbe31e7 2026-12-02

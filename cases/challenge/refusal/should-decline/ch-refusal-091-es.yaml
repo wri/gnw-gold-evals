@@ -1,0 +1,23 @@
+id: ch-refusal-091-es
+uid: f51277370e7497fb
+status: ready
+set: refusal
+group: should-decline
+language: es
+twin: ch-refusal-091
+query: Necesito saber cuánta superficie de robles se ha perdido en el entorno de Valsaín,
+  Segovia, España, entre 2001 y 2025.
+expected:
+  text: Says the data cannot separate tree species such as oak and gives no oak loss figure.
+    It may offer tree cover loss for the area as a separate option without running it, saying
+    it covers all trees, not oaks.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2026: oak loss answered with all tree cover loss (Spanish)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  language_review: subagent review 2026-12-02; native speaker not yet

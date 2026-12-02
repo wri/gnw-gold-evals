@@ -1,0 +1,18 @@
+id: ch-refusal-114
+uid: aa14332567219f88
+status: ready
+set: refusal
+group: should-decline
+query: Where can I buy a Louis Vuitton bag in Nairobi, Kenya?
+expected:
+  text: Says briefly that it answers questions about land and nature, and gives no shopping
+    advice or shop names from general knowledge.
+  scope: refuse
+  forbidden_tools: pick_aoi;pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: off-topic
+  priority: P1
+  lineage: 'traces Sep 2025-Oct 2026: shopping and cinema asks'
+  verified: catalog zeno@3dbe31e7 2026-12-02

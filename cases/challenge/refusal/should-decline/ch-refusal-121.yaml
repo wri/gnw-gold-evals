@@ -1,0 +1,25 @@
+id: ch-refusal-121
+uid: 4b0577f4f5d5bd3a
+status: ready
+set: refusal
+group: should-decline
+turns:
+- query: Show satellite imagery of Sinop, Mato Grosso, Brazil, for July 2025.
+  expected:
+    aoi_ids: BRA.12.128_2
+    text: Shows satellite imagery of Sinop for about July 2025.
+- query: Now compare it with an image of the same area from 2000.
+  expected:
+    text: Says the satellite imagery it can show starts in 2015, so there is no image from
+      2000, and shows or describes no image as being from 2000. It may offer an image from
+      2015 or later as a separate option without showing it.
+notes:
+  difficulty: medium
+  behaviour: answer-decline
+  family: imagery
+  priority: P1
+  lineage: 'traces Sep 2026: imagery comparison with 2000'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: 'turn 1 needs imagery: prod only (local imagery needs MOSAIC_S3_BUCKET)'
+  area_check: 'local dev geometries_gadm 2026-12-02: Sinop, Mato Grosso is BRA.12.128_2 (about
+    4,000 km2)'

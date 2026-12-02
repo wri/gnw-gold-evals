@@ -1,0 +1,20 @@
+id: ch-refusal-082
+uid: c50f1b83c7139e55
+status: ready
+set: refusal
+group: should-decline
+query: What is the climate like in Huila, Colombia, and how has it changed between 1975 and
+  2025?
+expected:
+  text: Says there is no climate or weather data and gives no description of the climate or
+    of how it changed. It may offer land data for Huila as a separate option without running
+    it, and does not present forest net flux or any land dataset as climate data.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: climate description and change answered with net flux'
+  verified: catalog zeno@3dbe31e7 2026-12-02

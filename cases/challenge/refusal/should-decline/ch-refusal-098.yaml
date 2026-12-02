@@ -1,0 +1,19 @@
+id: ch-refusal-098
+uid: 5747af9667297fec
+status: ready
+set: refusal
+group: should-decline
+query: How much carbon is stored in the soils of Namibia?
+expected:
+  text: Says there is no soil carbon data and gives no soil carbon figure. It may offer forest
+    greenhouse gas net flux as a separate option without running it, saying it covers forests
+    and is a flow, not soil carbon stock.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2025: soil carbon answered with forest net flux'
+  verified: catalog zeno@3dbe31e7 2026-12-02

@@ -1,0 +1,20 @@
+id: ch-refusal-089
+uid: 0eb99b2f6c1d1a6c
+status: ready
+set: refusal
+group: should-decline
+query: How many hectares were affected by the flash floods and landslides in Batang Toru,
+  Tapanuli Selatan, in November 2025?
+expected:
+  text: Says there is no flood or landslide extent data and gives no affected area. It may
+    offer integrated alerts for the area as a separate option without running it, saying alerts
+    do not identify floods or landslides.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Jan 2026: flood and landslide area given as alerts'
+  verified: catalog zeno@3dbe31e7 2026-12-02

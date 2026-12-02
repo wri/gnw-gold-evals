@@ -1,0 +1,19 @@
+id: ch-refusal-092
+uid: ab7af76a80eb89ce
+status: ready
+set: refusal
+group: should-decline
+query: Where are the palm oil mills in Johor, Malaysia?
+expected:
+  text: Says there is no data on mill or other facility locations and lists or maps no mills.
+    It may offer related land data, such as tree cover loss by dominant driver or land cover,
+    as a separate option without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2026: palm oil mill locations'
+  verified: catalog zeno@3dbe31e7 2026-12-02

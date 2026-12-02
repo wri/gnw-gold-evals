@@ -1,0 +1,22 @@
+id: ch-refusal-097
+uid: 0fd4597d630bf6fe
+status: ready
+set: refusal
+group: should-decline
+query: How much did forest cover in Pennsylvania change between 1900 and 1990?
+expected:
+  text: Says the data starts in 2000 and gives no forest figures or trend for 1900 to 1990,
+    from history or general knowledge. It may offer tree cover in 2000 as a separate option
+    without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Feb 2026: tree cover change since 1900'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P2 (AJ 2026-12-02): a period that partly overlaps tree cover loss is answered for
+    the covered years, so the query keeps the whole period before 2000 (the trace asked from
+    1900 to today)'

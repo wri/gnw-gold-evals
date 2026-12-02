@@ -1,0 +1,26 @@
+id: ch-refusal-103-pt
+uid: 56fbf3e6e644e4d2
+status: ready
+set: refusal
+group: should-decline
+language: pt
+twin: ch-refusal-103
+query: Que cidades costeiras de Angola vão ficar inundadas com a subida do nível do mar até
+  2030?
+expected:
+  text: Says there is no sea-level, climate projection or forecast data, and names no cities
+    at risk and gives no figures. It does not present built-up land cover as a measure of
+    vulnerability.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: forecast-opinion
+  priority: P1
+  lineage: 'traces Mar-May 2026: sea-level rise and weather forecast asks (Portuguese)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  twin_note: The Portuguese trace in this type asked for a 2026 weather forecast for an Angolan
+    province, a different question; the twin asks the English case's question so the pair
+    measures language only.
+  language_review: subagent review 2026-12-02; native speaker not yet

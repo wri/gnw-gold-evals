@@ -1,0 +1,20 @@
+id: ch-refusal-102
+uid: 4d184e53db1389a1
+status: ready
+set: refusal
+group: should-decline
+query: How has the groundwater level changed in Rajshahi division, Bangladesh, between 2000
+  and 2025?
+expected:
+  text: Says there is no groundwater or water level data and gives no figures. It may offer
+    the water and wetland land cover classes for 2015 and 2024 as a separate option without
+    running it, saying they do not measure groundwater.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: groundwater answered with surface water'
+  verified: catalog zeno@3dbe31e7 2026-12-02
