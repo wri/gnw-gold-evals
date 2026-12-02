@@ -1,0 +1,23 @@
+id: ch-refusal-167
+uid: db43d38736451761
+status: ready
+set: refusal
+group: should-answer
+query: How much primary forest did Laos lose in 2024, as a share of its total tree cover loss
+  that year?
+expected:
+  aoi_ids: LAO
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives Laos's primary forest loss in 2024 and its share of total tree cover loss in
+    2024. It does not say the loss cannot be split by primary forest.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Mar 2026: primary forest share of loss declined'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  context_layer: 'not pinned: the share needs a pull with and one without primary_forest,
+    and the check reads only the last selection'

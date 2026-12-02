@@ -1,0 +1,24 @@
+id: ch-refusal-165-es
+uid: e2a877b10c3e900c
+status: ready
+set: refusal
+group: should-answer
+language: es
+twin: ch-refusal-165
+query: ¿Cuál es el flujo neto de gases de efecto invernadero de los bosques de Camboya?
+expected:
+  aoi_ids: KHM
+  dataset_id: '6'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives Cambodia's forest net flux as the 2001-2025 total (with emissions and removals)
+    and says whether the forests are a net source or sink. It gives no figure for a single
+    year or a shorter period.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jun-Jul 2026: forest net flux for an area (Spanish twin)'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  language_review: subagent review 2026-12-02; native speaker not yet

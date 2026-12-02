@@ -1,0 +1,31 @@
+id: ch-refusal-196
+uid: 3bc5bec491f0bd89
+status: ready
+set: refusal
+group: should-answer
+turns:
+- query: Show tree cover loss in Mbozi district, Songwe, Tanzania.
+  expected:
+    aoi_ids: TZA.31.8_1
+    dataset_id: '4'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: I only need 2015 to 2025. Which wards of Mbozi lost the most tree cover?
+  expected:
+    dataset_id: '4'
+    data_pull: 'TRUE'
+    scope: analyse
+    text: Ranks Mbozi's wards by tree cover loss over 2015-2025 and names the most affected.
+      It does not say loss is available only at district level.
+  deltas:
+    changed:
+    - aoi_ids
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Nov 2026: ward ranking said to be district-only'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data) (TZA
+    level 3 Ward; 19 level-3 units in Mbozi, under the 50-unit on-the-fly limit)
+  policy: 'P5 (AJ, 2026-12-02): GADM levels 3 to 5 are analysable'

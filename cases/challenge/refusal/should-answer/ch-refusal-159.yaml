@@ -1,0 +1,22 @@
+id: ch-refusal-159
+uid: afcf560109a9af88
+status: ready
+set: refusal
+group: should-answer
+query: How has tree cover loss from forest and peatland fires changed in Central Kalimantan,
+  Indonesia, from 2001 to 2025?
+expected:
+  aoi_ids: IDN.14_1
+  dataset_id: '10'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss due to fires in Central Kalimantan by year from 2001 to 2025
+    and describes the trend. It says peatland fires cannot be shown separately and that this
+    is tree cover lost to fire, not burned area or fire counts.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Oct 2026: fire and peatland loss trend answered with a dataset choice'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

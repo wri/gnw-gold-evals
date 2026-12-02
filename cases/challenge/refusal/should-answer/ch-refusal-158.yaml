@@ -1,0 +1,25 @@
+id: ch-refusal-158
+uid: a5001aea8e3240ca
+status: ready
+set: refusal
+group: should-answer
+query: Please give me the annual tree cover loss data for Farallones de Cali National Natural
+  Park in Colombia.
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss for each year from 2001 to 2025 inside Farallones de Cali National
+    Natural Park. It does not decline the park as an area it cannot analyse and does not answer
+    from research instead of the data.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Sep 2026: annual loss in a named protected area'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prod /api/aois 2026-12-02 (WDPA 138 is the top
+    match)
+  env_gated: 'prod only: WDPA protected areas are not loaded on the local stack'
+  aoi_choice: 'the es trace''s park, not the en trace''s Okapi reserve: on prod the Okapi
+    name returns two WDPA records and a KBA, Farallones de Cali one top WDPA match'

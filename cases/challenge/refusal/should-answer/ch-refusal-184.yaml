@@ -1,0 +1,23 @@
+id: ch-refusal-184
+uid: 9a4d1bef9b1934f3
+status: ready
+set: refusal
+group: should-answer
+query: What is the current forest cover of San Fernando, Romblon, Philippines?
+expected:
+  aoi_ids: PHL.65.14_1
+  dataset_id: 1;4;7
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives the tree cover extent of San Fernando and says which year it is for (for example
+    the 2024 land cover, or tree cover in 2000 less loss since). It does not say current forest
+    cover is unavailable.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jul 2026: current forest cover of a municipality'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  dataset_alternatives: '1;4;7: the 2024 land cover tree cover class, or tree cover 2000 with
+    loss since, both answer when labelled with the year'

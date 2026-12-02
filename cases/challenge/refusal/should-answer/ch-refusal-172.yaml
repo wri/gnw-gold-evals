@@ -1,0 +1,20 @@
+id: ch-refusal-172
+uid: 67748761e02bb70d
+status: ready
+set: refusal
+group: should-answer
+query: Which five districts in Malawi had the most tree cover loss between 2001 and 2025?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks Malawi's districts by tree cover loss over 2001-2025 and names the top five.
+    It does not say there are too many areas to rank.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Aug 2026: district ranking said to have too many areas'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data) (MWI
+    level 1 District, 28 units; SUBREGION_LIMIT_ADMIN 1000)

@@ -1,0 +1,26 @@
+id: ch-refusal-174-es
+uid: e1cf79aede3a9454
+status: ready
+set: refusal
+group: should-answer
+language: es
+twin: ch-refusal-174
+query: Quiero saber cuánta cobertura arbórea se perdió en el distrito de Campoverde, provincia
+  de Coronel Portillo, Ucayali, Perú, entre 2001 y 2025.
+expected:
+  aoi_ids: PER.26.2.2_1
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss for Campoverde district over 2001-2025. It does not say the
+    area is too small or that analysis stops at a higher admin level.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces May 2026: sub-district (GADM level 3) loss declined (Spanish twin)'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data) (PER
+    level 3 District); ADMIN_SUBTYPES GADM 0-5
+  policy: 'P5 (AJ, 2026-12-02): GADM levels 3 to 5 are analysable'
+  language_review: subagent review 2026-12-02; native speaker not yet

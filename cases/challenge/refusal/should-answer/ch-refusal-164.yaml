@@ -1,0 +1,30 @@
+id: ch-refusal-164
+uid: 3e468b33d5aea8f9
+status: ready
+set: refusal
+group: should-answer
+turns:
+- query: Show forest disturbance alerts in Indonesia.
+  expected:
+    aoi_ids: IDN
+    dataset_id: '11'
+- query: Show them for 2026 only.
+  expected:
+    aoi_ids: IDN
+    dataset_id: '11'
+    start_date: '2026-01-01'
+    data_pull: 'TRUE'
+    scope: analyse
+    text: Gives integrated alert figures for Indonesia from 1 January 2026 onwards. It does
+      not say 2026 is in the future or that alerts stop in 2024 or 2025.
+  deltas:
+    retain:
+    - aoi_ids
+    - dataset_id
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jul-Sep 2026: 2026 alerts refused as future or unavailable in a follow-up'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

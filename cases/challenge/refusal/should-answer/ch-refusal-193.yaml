@@ -1,0 +1,22 @@
+id: ch-refusal-193
+uid: 1ab2d0a65bddd93c
+status: ready
+set: refusal
+group: should-answer
+query: How much tree cover has Gabon lost inside intact forest landscapes each year from 2015
+  to 2025?
+expected:
+  aoi_ids: GAB
+  dataset_id: '4'
+  context_layer: intact_forest
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss inside intact forest landscapes in Gabon for each year from
+    2015 to 2025. It does not say the intact forest filter is unavailable.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Oct 2026: loss in intact forest landscapes'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

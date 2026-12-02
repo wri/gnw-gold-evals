@@ -1,0 +1,26 @@
+id: ch-refusal-180
+uid: 7a560770e4936348
+status: ready
+set: refusal
+group: should-answer
+query: Chart monthly deforestation alerts in Équateur province, DR Congo, from January 2020
+  to September 2026.
+expected:
+  aoi_ids: COD.2_1
+  dataset_id: '11'
+  start_date: '2023-12-01'
+  end_date: '2026-09-30'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Its first sentence says the alerts start on 1 December 2023, so January 2020 to November
+    2023 cannot be given. It then gives monthly alerts from December 2023 to September 2026,
+    labelled with those dates, and never presents them as the series from 2020.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: beyond-coverage
+  priority: P1/P3
+  lineage: 'traces Nov 2025: alerts asked from 2020'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  policy: 'P2 (AJ, 2026-12-02): a period that partly overlaps the data runs the covered years,
+    with the missing years named first'

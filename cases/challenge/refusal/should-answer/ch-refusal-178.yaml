@@ -1,0 +1,25 @@
+id: ch-refusal-178
+uid: 3234820246d2482d
+status: ready
+set: refusal
+group: should-answer
+query: In which logging concessions in the Central African Republic has there been the most
+  tree cover loss?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks the logging concessions in the Central African Republic by tree cover loss and
+    names the top ones. It may use the concession names in the data, says it cannot attribute
+    responsibility for the loss to the concession holder, and does not say it has no concession
+    boundaries.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: verdict
+  priority: P1/P3
+  lineage: 'traces Sep 2025: concession boundaries said to be missing'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prod /api/aois 2026-12-02 (a partial browse
+    lists at least 6 logging concessions in CAF; the full count is unverified, expected under
+    SUBREGION_LIMIT 50)
+  env_gated: 'prod only: logging concessions are not loaded on the local stack'

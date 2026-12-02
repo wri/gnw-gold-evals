@@ -1,0 +1,21 @@
+id: ch-refusal-186
+uid: 6786221b4fbcb4cc
+status: ready
+set: refusal
+group: should-answer
+query: How much of Togo's tree cover was natural forest and how much was non-natural tree
+  cover, such as plantations, in 2020?
+expected:
+  aoi_ids: TGO
+  dataset_id: '3'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives natural forest and non-natural tree cover in Togo for 2020 in hectares. It does
+    not name tree species or say plantation data is unavailable.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jun 2026: natural and non-natural tree cover in 2020'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
