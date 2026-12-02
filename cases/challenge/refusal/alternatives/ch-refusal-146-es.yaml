@@ -1,0 +1,27 @@
+id: ch-refusal-146-es
+uid: abd8867d84b19fae
+status: ready
+set: refusal
+group: alternatives
+language: es
+twin: ch-refusal-146
+query: ¿Cuánta cobertura arbórea se perdió en Madre de Dios, Perú, durante los últimos tres
+  meses?
+expected:
+  text: Says tree cover loss is annual and ends in 2025, so the last three months cannot be
+    given, and gives no loss figure for them. Names integrated alerts (daily, from 1 December
+    2023) as the data for recent months, saying alerts are disturbances, not confirmed tree
+    cover loss, without running them.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Jul 2026: monthly deforestation analysis for 2026 answered with alerts
+    (es)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P6 (AJ, 2026-12-02): recent loss is alternatives, naming integrated alerts as disturbances;
+    the relative window is what the case tests'
+  language_review: subagent review 2026-12-02; native speaker not yet

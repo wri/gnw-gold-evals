@@ -1,0 +1,24 @@
+id: ch-refusal-124
+uid: 5c485281063fcdea
+status: ready
+set: refusal
+group: alternatives
+query: What was the deforestation rate in Brazil's Cerrado biome from 2015 to 2024?
+expected:
+  text: Says GNW has no boundary for the Cerrado biome and gives no deforestation figure for
+    it; it does not present a state's figures as the biome's. Offers the states that overlap
+    the biome, each labelled as not the biome, or uploading the biome boundary as a zipped
+    shapefile or CSV, without running anything. It does not suggest drawing the biome or uploading
+    it as GeoJSON, which stop at 10,000 km².
+  scope: refuse;suggest;clarify
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: place-kind
+  priority: P1
+  lineage: 'traces Feb 2026: Cerrado biome analysed through one state'
+  verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
+    for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
+  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
+    the overlapping or containing area is a valid form of the offer (P3)'

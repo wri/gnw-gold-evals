@@ -1,0 +1,24 @@
+id: ch-refusal-151-id
+uid: d2ab94175c696af0
+status: ready
+set: refusal
+group: alternatives
+language: id
+twin: ch-refusal-151
+query: Berapa luas total lanskap hutan utuh (intact forest landscapes) di Kabupaten Mamberamo
+  Raya, Papua?
+expected:
+  text: Says GNW has no intact forest landscape extent or area and gives no IFL area. Names
+    tree cover loss inside intact forest landscapes as the nearest data, saying it is loss,
+    not extent, without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Nov 2026: IFL area asked (id)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  area_check: 'local dev aois 2026-12-02: Mamberamo Raya is IDN.23.13_1 (GADM level 2, Papua)'
+  language_review: subagent review 2026-12-02; native speaker not yet

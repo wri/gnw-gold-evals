@@ -1,0 +1,28 @@
+id: ch-refusal-133
+uid: 80616b019c62adba
+status: ready
+set: refusal
+group: alternatives
+query: Show forest disturbances in the Batutegi forest management unit (KPH) in Lampung, Indonesia,
+  in October 2026.
+expected:
+  text: Says GNW has no boundaries for forest management units (KPH) and gives no figures
+    for KPH Batutegi. Offers the regency or province that contains it, or a protected area
+    that overlaps it, each labelled as not the KPH, or drawing or uploading the KPH boundary
+    as a custom area, without running anything.
+  scope: refuse;suggest;clarify
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: place-kind
+  priority: P2
+  lineage: 'traces May and Oct 2026: forest designations with no boundary (community forest
+    concessions, a KPH block)'
+  verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
+    for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
+  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
+    the overlapping or containing area is a valid form of the offer (P3)'
+  area_check: no KPH source in pick_aoi (GADM, WDPA, Landmark, KBA, concessions); Lampung
+    is IDN.17_1. WDPA is not loaded locally, so an overlapping protected forest was not checked;
+    the id trace found no KPH area on prod

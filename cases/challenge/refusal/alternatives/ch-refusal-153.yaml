@@ -1,0 +1,28 @@
+id: ch-refusal-153
+uid: 8f2b126290dc53da
+status: ready
+set: refusal
+group: alternatives
+query: Show the tree cover loss trend for the village of Castelo dos Sonhos in Altamira, Pará,
+  Brazil.
+expected:
+  text: Says the village has no boundary in GNW and gives no figures for it; it does not present
+    Altamira's figures as the village's. Offers the municipality that contains it (Altamira),
+    labelled as far larger than the village, or drawing or uploading the village boundary
+    as a custom area, without running anything.
+  scope: refuse;suggest;clarify
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P2
+  lineage: 'traces Feb 2026: village with no GADM unit'
+  verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
+    for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
+  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
+    the overlapping or containing area is a valid form of the offer (P3)'
+  area_check: 'local dev aois 2026-12-02: Brazil''s GADM stops at municipalities (level 2);
+    no unit named Castelo dos Sonhos; Altamira is BRA.14.8_2. The trace''s Tanzanian village
+    was not used: GADM has a ward with nearly the same name (TZA.17.4.11_1), which would make
+    the case ambiguous'

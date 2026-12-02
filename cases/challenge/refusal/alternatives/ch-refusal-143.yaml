@@ -1,0 +1,19 @@
+id: ch-refusal-143
+uid: 7197312282a669d0
+status: ready
+set: refusal
+group: alternatives
+query: Where are the pine plantations in Uruguay, and how have they changed?
+expected:
+  text: Says GNW has no tree species or plantation data over time and gives no pine plantation
+    figures or trends. Names the non-natural tree cover class of the natural lands map (2020
+    only, all tree species together) as the nearest data, without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Mar 2026: drivers used as a stand-in for plantation trends'
+  verified: catalog zeno@3dbe31e7 2026-12-02

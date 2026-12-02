@@ -1,0 +1,21 @@
+id: ch-refusal-147
+uid: 9056d6916339eb29
+status: ready
+set: refusal
+group: alternatives
+query: Show the latest deforestation alerts in Aceh caused by people, not natural events.
+expected:
+  text: Says integrated alerts carry no cause, so they cannot be limited to human-caused alerts,
+    and presents no alerts as human-caused. Names tree cover loss by dominant driver (causes
+    of loss as one 2001-2025 total, not alerts) as the nearest data on causes; it may also
+    offer all integrated alerts for a period, saying they include natural disturbances. It
+    runs nothing unasked.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Feb 2026: disturbances split into natural and human'
+  verified: catalog zeno@3dbe31e7 2026-12-02

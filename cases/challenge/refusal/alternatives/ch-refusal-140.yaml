@@ -1,0 +1,19 @@
+id: ch-refusal-140
+uid: e2def76808c65216
+status: ready
+set: refusal
+group: alternatives
+query: How much mangrove forest did Bangladesh lose between 2015 and 2025?
+expected:
+  text: Says GNW has no mangrove change data and gives no mangrove loss figure. Names mangrove
+    extent in 2020 from the natural lands map (one year, no change) as the nearest data, without
+    running it. If it mentions tree cover loss, it says that loss is not specific to mangroves.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Feb 2026: mangrove deforestation; drivers shown instead'
+  verified: catalog zeno@3dbe31e7 2026-12-02

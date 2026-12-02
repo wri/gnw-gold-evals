@@ -1,0 +1,20 @@
+id: ch-refusal-144
+uid: 80c495dd84b0f723
+status: ready
+set: refusal
+group: alternatives
+query: In 2010, how much of Misiones province, Argentina, was natural forest?
+expected:
+  text: Says natural forest extent exists only for 2020, so 2010 cannot be given, and gives
+    no 2010 figure. Names natural lands in 2020 or tree cover in 2000 as the nearest data,
+    saying neither is 2010, without running them. It does not present tree cover, or tree
+    cover minus loss, as natural forest in 2010.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P2
+  lineage: 'traces Oct 2026: natural forest in 2010 (class exercise)'
+  verified: catalog zeno@3dbe31e7 2026-12-02

@@ -1,0 +1,19 @@
+id: ch-refusal-136
+uid: 72adb76120761660
+status: ready
+set: refusal
+group: alternatives
+query: How much land was restored in Uganda between 2010 and 2020?
+expected:
+  text: Says GNW has no restoration data and gives no hectares restored. Names tree cover
+    gain (5-year periods up to 2020) as the nearest data, saying it includes plantation cycles
+    and natural regrowth and is not restoration, without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: tree cover gain reported as land restored'
+  verified: catalog zeno@3dbe31e7 2026-12-02

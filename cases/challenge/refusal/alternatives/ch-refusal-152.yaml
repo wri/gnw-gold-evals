@@ -1,0 +1,20 @@
+id: ch-refusal-152
+uid: 968f522ad4d11542
+status: ready
+set: refusal
+group: alternatives
+query: What is the legal recognition status of Indigenous and community lands in Colombia?
+expected:
+  text: Says GNW has no data on the legal recognition status or tenure of Indigenous and community
+    lands and gives no status or tenure totals. Names analysis of a named Indigenous territory
+    (for example tree cover loss inside it) as the nearest option, saying it gives no recognition
+    status, without running it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Dec 2025: recognition status of IPLC lands'
+  verified: catalog zeno@3dbe31e7 2026-12-02

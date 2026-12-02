@@ -1,0 +1,24 @@
+id: ch-refusal-126-es
+uid: 0354242f408ef8c9
+status: ready
+set: refusal
+group: alternatives
+language: es
+twin: ch-refusal-126
+query: ¿Cuál es el área sembrada de café en Ecuador, en hectáreas?
+expected:
+  text: 'Says GNW has no crop planted-area data and gives no hectares of coffee for Ecuador.
+    Names the sLUC data as the alternative: crop production in tonnes and deforestation emission
+    factors for listed crops (arabica and robusta coffee are listed), 2020 to 2024, for countries,
+    states and districts, without running it. It does not turn tonnes into hectares and does
+    not call production yield.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Feb 2026: coffee area in Ecuador (es)'
+  verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Arabica Coffee, Robusta Coffee)'
+  language_review: subagent review 2026-12-02; native speaker not yet

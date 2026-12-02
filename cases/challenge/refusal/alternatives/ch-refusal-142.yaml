@@ -1,0 +1,19 @@
+id: ch-refusal-142
+uid: fb6e906c3eb8fbd8
+status: ready
+set: refusal
+group: alternatives
+query: How many trees are there in Berlin?
+expected:
+  text: Says GNW cannot count individual trees and gives no number of trees. Names tree cover
+    in 2000 (an area in hectares, one year) as the nearest data, saying it is area, not a
+    count, without running it or turning area into a tree count.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces May 2026: tree count answered with tree cover area'
+  verified: catalog zeno@3dbe31e7 2026-12-02

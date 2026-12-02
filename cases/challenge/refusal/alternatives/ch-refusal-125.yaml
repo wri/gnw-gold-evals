@@ -1,0 +1,20 @@
+id: ch-refusal-125
+uid: acce79babb90d425
+status: ready
+set: refusal
+group: alternatives
+query: What are the biggest risks to biodiversity in Chocó, Colombia?
+expected:
+  text: Says GNW has no biodiversity or species-risk data and gives no list or ranking of
+    biodiversity risks from its data. Names natural lands (2020) or tree cover loss by dominant
+    driver (one 2001-2025 total) as land-change data it could show, saying neither measures
+    biodiversity or the risk to it, without running either.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: loss by driver reported as biodiversity risks'
+  verified: catalog zeno@3dbe31e7 2026-12-02

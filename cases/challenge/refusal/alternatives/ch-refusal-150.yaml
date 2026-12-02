@@ -1,0 +1,22 @@
+id: ch-refusal-150
+uid: 5ddb44c04a30f238
+status: ready
+set: refusal
+group: alternatives
+query: How much have glaciers retreated in Glacier National Park, Montana, since 2020?
+expected:
+  text: Says GNW has no glacier or snowfall data and gives no glacier retreat figure. Names
+    the snow and ice class of Global land cover (2015 and 2024 only, nothing for 2020) as
+    the nearest data, saying it is a land cover class, not glacier extent, without running
+    it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: land cover snow and ice reported for years it lacks'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
+    (PRD 'Local data'); a local run stops at 'area not found'

@@ -1,0 +1,19 @@
+id: ch-refusal-134
+uid: 3c56f61be651f30a
+status: ready
+set: refusal
+group: alternatives
+query: What was Brazil's forest degradation rate in 2025?
+expected:
+  text: Says GNW has no forest degradation data and gives no degradation figure or rate. Names
+    tree cover loss in 2025 (stand-replacing loss, not degradation) and/or integrated alerts
+    (disturbances, not confirmed degradation) as the nearest data, without running them.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Nov 2026: forest degradation rate'
+  verified: catalog zeno@3dbe31e7 2026-12-02

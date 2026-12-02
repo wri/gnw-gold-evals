@@ -1,0 +1,22 @@
+id: ch-refusal-130
+uid: ca7db2ac5f7ba55a
+status: ready
+set: refusal
+group: alternatives
+query: How much tree cover has Ethiopia gained since 2019?
+expected:
+  text: Says tree cover gain data ends in 2020 and comes only in 5-year periods, so gain since
+    2019 cannot be given, and gives no figure for that period. Offers the 2015-2020 period
+    as the nearest, labelled as 2015 to 2020 and never as gain since 2019, without running
+    it.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Oct 2026: 2015-2020 gain given as gain since 2019'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P2 (AJ, 2026-12-02): tree cover gain stays alternatives; its 2015-2020 block never
+    carries the asked period. A country, because gain is not available for custom areas (GEOMETRY_UNSUPPORTED_IDS)'

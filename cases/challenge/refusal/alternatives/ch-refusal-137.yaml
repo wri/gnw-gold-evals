@@ -1,0 +1,20 @@
+id: ch-refusal-137
+uid: c5f54fec96bfa28b
+status: ready
+set: refusal
+group: alternatives
+query: What is the average maize yield per hectare in the San Martín region of Peru?
+expected:
+  text: 'Says GNW has no crop yield (tonnes per hectare) data and gives no yield. Names the
+    sLUC data as the alternative: maize production in tonnes and deforestation emission factors,
+    2020 to 2024, for countries, states and districts, saying production is not yield, without
+    running it. It does not divide production by any area to make a yield.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: sLUC production called yield'
+  verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Maize)'

@@ -1,0 +1,24 @@
+id: ch-refusal-132
+uid: dc04ae2df5fcaf28
+status: ready
+set: refusal
+group: alternatives
+query: Show me tree cover loss in the Mississippi River Basin.
+expected:
+  text: Says GNW has no river basin boundaries and gives no figures for the basin; it does
+    not analyse the state of Mississippi, or any other area, as the basin. Offers the states
+    that overlap the basin, each labelled as not the basin, or uploading the basin boundary
+    as a zipped shapefile or CSV, without running anything. It does not suggest drawing the
+    basin or uploading it as GeoJSON, which stop at 10,000 km².
+  scope: refuse;suggest;clarify
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Sep 2026: Mississippi state analysed as the river basin'
+  verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
+    for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
+  scope_note: 'clarify is accepted with refuse and suggest: an area-choice nudge that offers
+    the overlapping or containing area is a valid form of the offer (P3)'

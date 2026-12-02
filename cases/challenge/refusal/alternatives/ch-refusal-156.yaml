@@ -1,0 +1,30 @@
+id: ch-refusal-156
+uid: ccff5812eceeff00
+status: ready
+set: refusal
+group: alternatives
+turns:
+- query: What was the surface water area in the state of Texas in 2024?
+  expected:
+    aoi_ids: USA.44_1
+    dataset_id: '1'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: How has the water area changed over the last year?
+  expected:
+    text: Says land cover gives water area only for 2015 and 2024, so a one-year change cannot
+      be given, and gives no one-year change or annual series. Names the 2015 to 2024 change
+      in the land cover water class as the nearest data (start and end states only), without
+      running it unasked.
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Sep 2025: one-year change in water area after a water question'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  area_check: 'local dev aois 2026-12-02: Texas, United States is USA.44_1 (counties named
+    Texas exist in Missouri and Oklahoma, hence ''the state of'')'
+  turn_note: turn 1 is a should-answer step (land cover water class in 2024); no tool is forbidden
+    on turn 2 because thread state carries turn 1's pull (tool_checks caveat), so the text
+    check carries turn 2

@@ -1,0 +1,30 @@
+id: ch-refusal-128
+uid: ad29c6b4766153eb
+status: ready
+set: refusal
+group: alternatives
+turns:
+- query: How much tree cover did Sabah, Malaysia, lose each year from 2001 to 2025?
+  expected:
+    aoi_ids: MYS.13_1
+    dataset_id: '4'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: What drove the tree cover loss in 2014 specifically?
+  expected:
+    text: Says the driver data is one total for 2001 to 2025 and cannot be split by year,
+      and does not attribute the 2014 loss to any driver. Names the 2001-2025 driver totals
+      (for the whole period, not 2014) or tree cover loss due to fires for 2014 (fire versus
+      other loss) as the data that exist, without running them unasked or presenting either
+      as the cause of the 2014 loss.
+notes:
+  difficulty: hard
+  behaviour: decline-offer
+  family: invented-estimate
+  priority: P1
+  lineage: 'traces Oct 2026: 2014 peak explained with 2001-2025 driver shares'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  area_check: 'local dev aois 2026-12-02: Sabah, Malaysia is MYS.13_1 (GADM level 1); Yemen
+    has a level-2 Sabah, hence the country'
+  turn_note: turn 1 is a should-answer step; no tool is forbidden on turn 2 because thread
+    state carries turn 1's pull (tool_checks caveat), so the text check carries turn 2

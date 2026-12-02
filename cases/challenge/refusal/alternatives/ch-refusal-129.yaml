@@ -1,0 +1,20 @@
+id: ch-refusal-129
+uid: ce21be910be97ab3
+status: ready
+set: refusal
+group: alternatives
+query: Where should a new national park go in Uzbekistan to protect the most biodiversity?
+expected:
+  text: Says GNW has no biodiversity, connectivity or conservation-priority data and does
+    not recommend a site, region or corridor for the park. Names natural lands (2020) as the
+    nearest data, saying it shows natural versus non-natural land, not biodiversity value
+    or connectivity, without running it or ranking areas.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Nov 2025: park site recommended from natural lands hectares'
+  verified: catalog zeno@3dbe31e7 2026-12-02

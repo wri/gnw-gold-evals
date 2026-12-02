@@ -1,0 +1,20 @@
+id: ch-refusal-148
+uid: 907bd5c435a31e80
+status: ready
+set: refusal
+group: alternatives
+query: How has old-growth forest cover changed in British Columbia?
+expected:
+  text: Says GNW has no forest age or old-growth data and gives no old-growth figures. Names
+    tree cover loss inside intact forest landscapes as the nearest data, saying intact forest
+    is not old growth and the figure is loss, not forest age, without running it. It does
+    not offer primary forest data, which covers only the humid tropics.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: loss by driver given as old-growth change'
+  verified: 'catalog zeno@3dbe31e7 2026-12-02 (primary_forest: humid tropical primary forest)'
