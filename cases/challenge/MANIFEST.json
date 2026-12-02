@@ -1,5 +1,5 @@
 {
-  "caseset_version": "55a83d25661a0def",
+  "caseset_version": "5d7bccfbab8812b4",
   "case_count": 1564,
   "source": "challenge-map-v1.csv",
   "cases": [
@@ -9763,7 +9763,7 @@
     },
     {
       "id": "ch-refusal-038",
-      "uid": "ce1c90c9d789cf70",
+      "uid": "6e5315ad2d2bb097",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready"

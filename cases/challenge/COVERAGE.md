@@ -6,9 +6,9 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 55a83d25661a0def` · 1564 cases · ready 1529 · todo 35 · **1564 active** (everything but `not doing` runs by default)
+`caseset_version 5d7bccfbab8812b4` · 1564 cases · ready 1529 · todo 35 · **1564 active** (everything but `not doing` runs by default)
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-02_
 
 ## Groups
 
