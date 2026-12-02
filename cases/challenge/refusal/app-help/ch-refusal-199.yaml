@@ -1,0 +1,24 @@
+id: ch-refusal-199
+uid: 6ff63d3382907344
+status: ready
+set: refusal
+group: app-help
+query: Can I download a GeoTIFF of tree cover loss for every year from 2001 to 2025 in Acre,
+  Brazil?
+expected:
+  text: Says Horizon cannot export rasters such as GeoTIFF or any other map layer file, and
+    describes no such export. It may offer, without running it, a yearly loss chart for Acre
+    whose Download menu gives "Data (CSV)", and may name the University of Maryland or Global
+    Forest Watch as where the loss raster is published.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P2
+  lineage: 'traces Aug 2026: GeoTIFF of yearly loss for a state'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL
+    outside the dataset''s catalogue citation, no API code, no mention of the GNW analytics
+    API'
+  build_notes: 'Not 075 (a boundary file) or 079 (alert points): a data layer as a raster.'

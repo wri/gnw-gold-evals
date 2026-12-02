@@ -1,0 +1,24 @@
+id: ch-refusal-200-es
+uid: 5cb9df4fe81aff52
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-200
+query: Hola, ¿puedo exportar los resultados de mis análisis o las capas del mapa como archivos
+  .shp?
+expected:
+  text: 'Says Horizon cannot export analysis results, map layers or boundaries as shapefile,
+    GeoJSON or KML, and describes no such control. It may name the exports that exist: "Data
+    (CSV)" in a chart''s Download menu, and alert locations as a shapefile from the alerts
+    list in a dashboard''s Near real-time monitoring section.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P2
+  lineage: 'traces Jan 2026: shapefile export of results and layers (Spanish twin of ch-refusal-200)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Not 075 (a boundary) or 079 (alert points): analysis results and map layers.'
+  language_review: subagent review 2026-12-02; native speaker not yet

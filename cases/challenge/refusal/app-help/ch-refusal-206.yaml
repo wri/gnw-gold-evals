@@ -1,0 +1,20 @@
+id: ch-refusal-206
+uid: ee79c13e36828ec8
+status: ready
+set: refusal
+group: app-help
+query: How can I get the charts and the data in Excel format?
+expected:
+  text: Says there is no Excel (.xlsx) export, but "Data (CSV)" in the chart's Download menu
+    opens in Excel and "Chart image (PNG)" saves the chart. Names no other file format.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Sep 2025-Nov 2026: Excel export (an invented JSON option; Excel said to
+    be impossible)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Not 071: a format the app does not offer. Single-turn: the English exemplar''s
+    earlier turn (how to download the results) would copy 071.'

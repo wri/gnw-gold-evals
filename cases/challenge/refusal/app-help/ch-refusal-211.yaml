@@ -1,0 +1,18 @@
+id: ch-refusal-211
+uid: 3929b114237eb6f9
+status: ready
+set: refusal
+group: app-help
+query: How do I start a new conversation from scratch?
+expected:
+  text: Points to the "New conversation" button in the header of the AI Assistant panel, and
+    may add that earlier conversations stay under "Conversation history". Does not claim to
+    have started a new conversation itself or describe controls from other apps.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Oct 2025: generic guesses about other platforms'' controls'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

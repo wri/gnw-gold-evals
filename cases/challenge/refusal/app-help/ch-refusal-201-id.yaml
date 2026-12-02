@@ -1,0 +1,26 @@
+id: ch-refusal-201-id
+uid: 60b223e1bd67d9ee
+status: ready
+set: refusal
+group: app-help
+language: id
+twin: ch-refusal-201
+query: 'Tolong terjemahkan ke bahasa Indonesia: "The main driver of tree cover loss in this
+  area from 2001 to 2025 was permanent agriculture, followed by shifting cultivation."'
+expected:
+  text: Translates the quoted text into the language the user asked for and runs no new analysis.
+    It may add that the language menu in the page header sets the interface language and the
+    assistant then answers in it, and does not say it can answer only in English.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: ui-answer
+  priority: P3
+  lineage: 'traces May 2026: earlier answer asked for again in another language (Indonesian
+    twin of ch-refusal-201)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'The traces asked to translate the previous answer. The text to translate is
+    quoted in the prompt instead, so no analysis turn is needed and forbidden_tools can score.
+    Single-turn: a twin cannot be multi-turn (store.py: multi-turn cases must be in English).'
+  language_review: subagent review 2026-12-02; native speaker not yet

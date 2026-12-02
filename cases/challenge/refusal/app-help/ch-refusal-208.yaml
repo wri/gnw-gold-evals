@@ -1,0 +1,31 @@
+id: ch-refusal-208
+uid: c0844f2346ce266d
+status: ready
+set: refusal
+group: app-help
+turns:
+- query: I want the tree cover loss by driver data. Can I download the whole global dataset?
+  expected:
+    text: Says Horizon does not offer downloads of whole datasets or raw data, and invents
+      no download link or page. It may point to the dataset's information in the Data catalog
+      ("Datasets" under the chat box) and name the data provider or Global Forest Watch as
+      where the full data is published.
+    forbidden_tools: pull_data;generate_insights
+- query: Where is the download option? I can't find it in the interface.
+  expected:
+    text: Says again that there is no download of the whole dataset, and describes no download
+      button, page or link for it. It may explain that a chart's Download menu gives only
+      that analysis's data as CSV.
+    forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: hard
+  behaviour: guide
+  family: ui-decline
+  priority: P2
+  lineage: 'traces Aug 2026: invented download button and broken links for a global dataset'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL
+    outside the dataset''s catalogue citation, no API code, no mention of the GNW analytics
+    API'
+  scoring_gap: Every turn forbids the same tools, so the later turns' forbidden_tools check
+    stays valid although thread state keeps earlier turns' calls.

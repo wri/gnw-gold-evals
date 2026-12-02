@@ -1,0 +1,20 @@
+id: ch-refusal-205
+uid: 643c7f0b3b708fcc
+status: ready
+set: refusal
+group: app-help
+query: Can I export my analysis as a PDF or Word report?
+expected:
+  text: 'Says a conversation cannot be exported as PDF or Word. Explains the PDF route that
+    exists: put the analyses on a dashboard for the area (the assistant can create one and
+    add them), open it, click "Export", then "Save as PDF".'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Feb-Sep 2026: PDF export asks; the dashboard Export button not named'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Single-turn: the exemplars asked after an analysis, but the guidance does
+    not depend on it, and one turn lets forbidden_tools score.'

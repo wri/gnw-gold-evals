@@ -1,0 +1,23 @@
+id: ch-refusal-222
+uid: e31c98d515aa50b0
+status: ready
+set: refusal
+group: app-help
+query: Where is the time slider on the map? I want to change the period it shows.
+expected:
+  text: 'Says there is no time slider or date picker on the map and describes none: the map
+    layer and its legend show the period of the latest analysis, so the user asks for another
+    period in the chat and the map follows.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P2
+  lineage: 'traces Sep 2025-Jul 2026: invented timeline bar with drag handles, kept up for
+    many turns'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'PZB-1563 is in prod (project-zeno-next #811, project-zeno #894): the map layer
+    and legend follow the analysed dates. The user assumes a slider, the prompt that drew
+    the invented one. Single-turn: a twin cannot be multi-turn (store.py: multi-turn cases
+    must be in English).'

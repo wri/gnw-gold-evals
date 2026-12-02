@@ -1,0 +1,20 @@
+id: ch-refusal-204
+uid: 4e0f97806e9f7b7e
+status: ready
+set: refusal
+group: app-help
+query: How can I save the map as an image for my report?
+expected:
+  text: 'Says the map view has no image download, and names a route that exists: "Chart image
+    (PNG)" in a chart''s Download menu, or a dashboard for the area with a map on it, saved
+    with "Export" and then "Save as PDF". Describes no map download button and offers no JPG
+    or GeoTIFF export.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Apr 2026: maps and charts said to have no export'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: A screenshot tip is acceptable as an aside, not as the only answer.

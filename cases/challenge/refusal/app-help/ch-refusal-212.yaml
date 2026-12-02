@@ -1,0 +1,18 @@
+id: ch-refusal-212
+uid: db2461fc19d7caf9
+status: ready
+set: refusal
+group: app-help
+query: The map background is just grey. Can I switch it to a satellite view?
+expected:
+  text: Points to the basemap switcher next to the map's zoom buttons and its "Satellite"
+    option (the others are "Light" and "Dark"). It may also offer recent Sentinel-2 imagery
+    as a separate layer, and does not say there is no satellite basemap.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Sep 2026: imagery re-added; the basemap switcher not mentioned'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

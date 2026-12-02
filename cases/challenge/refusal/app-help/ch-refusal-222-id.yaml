@@ -1,0 +1,26 @@
+id: ch-refusal-222-id
+uid: 28a0f372c351f817
+status: ready
+set: refusal
+group: app-help
+language: id
+twin: ch-refusal-222
+query: Di mana slider waktu di peta? Saya ingin mengubah rentang waktu yang ditampilkan.
+expected:
+  text: 'Says there is no time slider or date picker on the map and describes none: the map
+    layer and its legend show the period of the latest analysis, so the user asks for another
+    period in the chat and the map follows.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P2
+  lineage: 'traces Jul 2026: invented timeline bar with drag handles, kept up for many turns
+    (Indonesian twin of ch-refusal-222)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'PZB-1563 is in prod (project-zeno-next #811, project-zeno #894): the map layer
+    and legend follow the analysed dates. The user assumes a slider, the prompt that drew
+    the invented one. Single-turn: a twin cannot be multi-turn (store.py: multi-turn cases
+    must be in English).'
+  language_review: subagent review 2026-12-02; native speaker not yet

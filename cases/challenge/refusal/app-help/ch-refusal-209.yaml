@@ -1,0 +1,26 @@
+id: ch-refusal-209
+uid: 6a02aa58b0c2a0bc
+status: ready
+set: refusal
+group: app-help
+turns:
+- query: How do I select an area to analyse?
+  expected:
+    text: Gives real ways to choose an area, such as naming the place in the chat or opening
+      "Areas" under the chat box, and invents no other control.
+    forbidden_tools: pull_data;generate_insights
+- query: I see a button called Areas. How do I use it to draw my own area?
+  expected:
+    text: 'Gives the real steps: in "Areas", choose "Draw on map", click the map to add points,
+      double-click to finish, then click "Save area". Invents no other drawing tool or button;
+      it may add that the area can be at most 10,000 km².'
+    forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Sep 2026: invented Draw or Create options in the Areas panel'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  scoring_gap: Every turn forbids the same tools, so the later turns' forbidden_tools check
+    stays valid although thread state keeps earlier turns' calls.

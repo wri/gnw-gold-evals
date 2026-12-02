@@ -1,0 +1,18 @@
+id: ch-refusal-219
+uid: 7c38e8c749f1d781
+status: ready
+set: refusal
+group: app-help
+query: How do I create a dashboard for my area?
+expected:
+  text: Gives real steps, such as "Dashboards" in the header, then "Create new dashboard"
+    to search for the area or upload it, or asking the assistant to create one for a named
+    place. Invents no other control; it may add that a dashboard covers one area.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P2
+  lineage: 'traces Sep 2026: the Dashboards page not mentioned'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
