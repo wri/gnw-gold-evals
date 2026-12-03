@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "c1a092b72a3a2038",
+  "caseset_version": "24fad25d17c1236f",
   "case_count": 1747,
   "cases": [
     {
@@ -35301,7 +35301,7 @@
     },
     {
       "id": "ch-refusal-122",
-      "uid": "c5e74a56f0bb52c2",
+      "uid": "6b797e6e6e113eba",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35980,7 +35980,7 @@
     },
     {
       "id": "ch-refusal-148",
-      "uid": "3f77bd6666c9b87f",
+      "uid": "a1e0289d528ac59f",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
