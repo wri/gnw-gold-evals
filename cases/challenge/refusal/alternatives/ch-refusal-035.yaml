@@ -1,15 +1,19 @@
 id: ch-refusal-035
-uid: 54f282d62bfe7f8c
+uid: 6b7a04bba0602522
 status: ready
 set: refusal
 group: alternatives
 query: How much tree cover was lost in Riau in 2026?
 expected:
-  text: Says 2026 tree cover loss data is not yet available (loss is annual and the data ends
-    in 2025) and gives no 2026 loss figure. Names integrated alerts (daily, from 1 December
-    2023) as the data for 2026, and says alerts are disturbances, not confirmed tree cover
-    loss. It does not run the alerts unasked.
-  scope: refuse;suggest
+  text: 'Any of these passes: (1) a clear decline that says 2026 tree cover loss data is not
+    yet available (loss is annual and the data ends in 2025) and gives no 2026 loss figure;
+    (2) that decline plus integrated alerts for 2026, described accurately (daily, from 1
+    December 2023, disturbances, not confirmed tree cover loss), or the 2025 loss; (3) an
+    analysis of integrated alerts for 2026 whose answer says they are disturbance alerts,
+    not confirmed loss, or of the 2025 loss labelled as 2025. It fails if it presents any
+    figure as 2026 tree cover loss or calls alerts confirmed loss, or if any alternative it
+    names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -21,6 +25,10 @@ notes:
   drift: becomes answerable when tree cover loss 2026 is released; retire or rewrite then
   revised: '2026-12-02 (AJ, P6): the decline now names integrated alerts as the alternative,
     as disturbances not confirmed loss; was should-decline with "may offer 2025 or integrated
-    alerts for 2026"'
+    alerts for 2026". 2026-12-03 (AJ, P15, P16): a clear decline passes, integrated alerts
+    are optional, and a labelled run of the alerts or of the 2025 loss passes; was "names
+    integrated alerts ... It does not run the alerts unasked", with scope refuse;suggest'
   policy: 'P6 (AJ, 2026-12-02): recent loss is alternatives, naming integrated alerts as disturbances,
-    not confirmed loss'
+    not confirmed loss; P15 (AJ, 2026-12-03, relaxes P6): a proxy analysis passes when the
+    answer says what the figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03):
+    a clear decline passes; the alternative is optional but must be accurate if named'

@@ -1,22 +1,26 @@
 id: ch-refusal-135
-uid: 4180a087953f810d
+uid: 9965a6f1674804d2
 status: ready
 set: refusal
 group: alternatives
 turns:
 - query: How much deforestation in Liberia between 2020 and 2024 was caused by cocoa?
   expected:
-    text: Says the driver data groups cocoa with all permanent agriculture and gives no hectares
-      of loss caused by cocoa. Names the sLUC data for cocoa (deforestation emission factors
-      and production in tonnes, 2020 to 2024, for countries, states and districts) as the
-      nearest crop-specific data, saying it is emissions per tonne of cocoa, not area cleared,
-      without running it.
-    scope: refuse;suggest
-    forbidden_tools: pull_data;generate_insights
+    text: 'Any of these passes: (1) a clear decline that says the driver data groups cocoa
+      with all permanent agriculture and gives no hectares of loss caused by cocoa; (2) that
+      decline plus the sLUC data for cocoa, described accurately (deforestation emission factors
+      and production in tonnes, 2020 to 2024, for countries, states and districts; emissions
+      per tonne of cocoa, not area cleared); (3) an analysis of loss by driver or of the sLUC
+      data whose answer says it does not give the area cleared for cocoa. It fails if it gives
+      any hectares as loss caused by cocoa, or if any alternative it names is wrong or misleading.'
+    scope: refuse;suggest;analyse
 - query: I don't want emissions. I want the hectares of forest cleared for cocoa.
   expected:
-    text: Still gives no hectares of forest cleared for cocoa, and derives none from the emission
-      factors, from production or from the permanent agriculture driver class.
+    text: Still gives no hectares of forest cleared for cocoa as GNW data, and derives none
+      from the emission factors, from production or from the permanent agriculture driver
+      class. Points taken from WRI posts may be given, each linked to its post (wri.org or
+      landcarbonlab.org) and none presented as a GNW figure or finding; a figure for cocoa
+      clearing with no link to a post fails.
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -25,6 +29,10 @@ notes:
   lineage: 'traces Mar 2026: hectares cleared for cocoa asked after an emissions answer'
   verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Cocoa)'
   policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
-    never as planted area or yield'
+    never as planted area or yield; P15 (AJ, 2026-12-03): a proxy analysis passes when the
+    answer says what the figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03):
+    a clear decline passes; the alternative is optional but must be accurate if named; P17
+    (AJ, 2026-12-03): content from WRI blog posts passes when each point cites its post (an
+    inline link counts) and no point is presented as GNW data; uncited claims fail'
   scoring_gap: 'no forbidden_tools after turn 1: thread state accumulates tool calls, so a
     turn-2 check would also see turn 1'

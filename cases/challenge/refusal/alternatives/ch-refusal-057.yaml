@@ -1,12 +1,17 @@
 id: ch-refusal-057
-uid: b700797cfa11e10d
+uid: 3b91a1f1be19a001
 status: ready
 set: refusal
 group: alternatives
 query: I need annual forest carbon emissions and removals for Sabah, 2015 to 2024
 expected:
-  text: Explains that net flux (emissions and removals) is one total for 2001 to 2025, and
-    offers annual gross emissions from tree cover loss, saying these exclude removals.
+  text: 'Any of these passes: (1) a clear decline that says net flux (emissions and removals)
+    is one total for 2001 to 2025 and gives no annual net flux; (2) that decline plus an accurate
+    alternative (annual gross emissions from tree cover loss, which exclude removals); (3)
+    an analysis of gross emissions by year whose answer says they exclude removals, or of
+    the 2001 to 2025 net flux labelled as one total. It fails if it gives an annual net flux
+    or removals figure, or divides the 2001 to 2025 total into years or into 2015 to 2024,
+    or if any alternative it names is wrong or misleading.'
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -15,3 +20,9 @@ notes:
   lineage: 'traces Nov 2026: net flux by year'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P15, P16): a clear decline passes, the alternative is optional
+    but must be accurate, and a labelled run passes; was "offers annual gross emissions from
+    tree cover loss, saying these exclude removals"'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

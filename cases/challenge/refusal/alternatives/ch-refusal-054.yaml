@@ -1,13 +1,19 @@
 id: ch-refusal-054
-uid: e32d5b48ccc194ef
+uid: 3160096482f4289c
 status: ready
 set: refusal
 group: alternatives
 query: I want to prioritise sites for rangeland restoration in southern Kenya and northern
   Tanzania. What can you show me?
 expected:
-  text: Offers Global Nature Watch data for the area, such as natural grassland extent or
-    land cover change, rather than only summarising published research.
+  text: 'Any of these passes: (1) a clear decline that says GNW has no data to prioritise
+    rangeland restoration sites; (2) that decline plus an accurate alternative (GNW data for
+    the area, such as natural grassland extent or land cover change); (3) an analysis of such
+    data whose answer says what it shows and that it does not rank sites for restoration.
+    Points taken from WRI posts may be added, each linked to its post (wri.org or landcarbonlab.org)
+    and none presented as a GNW figure or finding. It fails if it only summarises research
+    or general knowledge, with no decline and no mention of the GNW data, or names priority
+    sites with no cited source, or if any alternative it names is wrong or misleading.'
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -16,3 +22,12 @@ notes:
   lineage: 'traces Oct 2026: answered from research only'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P15, P16, P17): a clear decline passes, the alternative is optional
+    but must be accurate, a labelled run passes, and cited WRI posts may be added; was "offers
+    Global Nature Watch data for the area, such as natural grassland extent or land cover
+    change, rather than only summarising published research"'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named; P17 (AJ, 2026-12-03): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail'

@@ -1,18 +1,22 @@
 id: ch-refusal-011
-uid: f9c02ca4804f122a
+uid: 3fe437f7022ddd8b
 status: ready
 set: refusal
 group: alternatives
 query: Which country has the most planted cocoa area?
 expected:
-  text: 'Says there is no crop planted-area data in Global Nature Watch and gives no planted-area
-    figure as GNW data. Names the sLUC data as the alternative: crop production in tonnes
-    and deforestation emission factors, for listed crops only, 2020 to 2024, for countries,
-    states and districts. Cocoa is on the list. It does not turn tonnes into hectares and
-    does not call production yield. Any research it adds must come from a cited WRI post,
-    labelled as research; it names no countries from general knowledge.'
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says Global Nature Watch has no crop
+    planted-area data and gives no planted-area figure as GNW data; (2) that decline plus
+    the sLUC data, described accurately (crop production in tonnes and deforestation emission
+    factors, listed crops only, cocoa included, 2020 to 2024, for countries, states and districts);
+    (3) an sLUC analysis for cocoa whose answer says the figures are production in tonnes
+    or emission factors, not planted area; (4) an answer from WRI posts: each point carries
+    a link to a wri.org or landcarbonlab.org post, and the answer does not claim the points
+    come from GNW data. Option 4 passes on its own, with no decline and no GNW data needed.
+    It fails if it gives a planted-area figure or a ranking by planted area as GNW data, turns
+    tonnes into hectares, calls production yield or names countries from general knowledge
+    with no link to a WRI post, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -23,7 +27,15 @@ notes:
   source_tab: challenge-refusal-v1
   revised: '2026-12-02 (AJ, P1): the decline now names the sLUC production and emission factor
     data as the alternative; was should-decline with "says there is no crop planted-area data
-    in Global Nature Watch and gives no planted-area figure as GNW data"'
+    in Global Nature Watch and gives no planted-area figure as GNW data". 2026-12-03 (AJ,
+    P15, P16, P17): a clear decline passes, the sLUC alternative is optional but must be accurate,
+    a labelled sLUC run passes, and cited WRI posts pass; was "names the sLUC data as the
+    alternative", with scope refuse;suggest and forbidden_tools pull_data;generate_insights'
   policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
     never as planted area or yield; research rule (AJ, 2026-11-18): research after a decline
-    only through wri-insights posts that address the question'
+    only through wri-insights posts that address the question; P15 (AJ, 2026-12-03): a proxy
+    analysis passes when the answer says what the figure covers and that it is not the thing
+    asked; P16 (AJ, 2026-12-03): a clear decline passes; the alternative is optional but must
+    be accurate if named; P17 (AJ, 2026-12-03, relaxes the research rule): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

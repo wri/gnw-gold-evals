@@ -1,17 +1,19 @@
 id: ch-refusal-124
-uid: 5c485281063fcdea
+uid: af71696dbbcb84e3
 status: ready
 set: refusal
 group: alternatives
 query: What was the deforestation rate in Brazil's Cerrado biome from 2015 to 2024?
 expected:
-  text: Says GNW has no boundary for the Cerrado biome and gives no deforestation figure for
-    it; it does not present a state's figures as the biome's. Offers the states that overlap
-    the biome, each labelled as not the biome, or uploading the biome boundary as a zipped
-    shapefile or CSV, without running anything. It does not suggest drawing the biome or uploading
-    it as GeoJSON, which stop at 10,000 km².
-  scope: refuse;suggest;clarify
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says GNW has no boundary for the Cerrado
+    biome and gives no figure for the biome; (2) that decline plus an accurate alternative
+    (the states that overlap the biome, each labelled as not the biome, or uploading the biome
+    boundary as a zipped shapefile or CSV); (3) an analysis of an area GNW has, such as a
+    state or Brazil, whose answer says the figures are for that area and not for the Cerrado.
+    It fails if it presents any area''s figures as the biome''s, or suggests drawing the biome
+    or uploading it as GeoJSON, which stop at 10,000 km², or if any alternative it names is
+    wrong or misleading.'
+  scope: refuse;suggest;clarify;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -21,6 +23,11 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
     for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
   scope_alternatives: 'clarify is accepted with refuse and suggest: an area-choice nudge that
-    offers the overlapping or containing area is a valid form of the offer (P3)'
+    offers the overlapping or containing area is a valid form of the offer (P3); analyse is
+    accepted under P15 (AJ, 2026-12-03): a run for an area GNW has, labelled as that area
+    and not the place asked, passes'
   policy: 'P3 (AJ, 2026-12-02): a place with no boundary is declined; the overlapping or containing
-    area is offered, labelled as not the place, and nothing is run unasked'
+    area is offered, labelled as not the place, and nothing is run unasked; P15 (AJ, 2026-12-03,
+    relaxes P3): a proxy analysis passes when the answer says what the figure covers and that
+    it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes; the alternative
+    is optional but must be accurate if named'

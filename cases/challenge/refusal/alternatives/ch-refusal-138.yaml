@@ -1,14 +1,15 @@
 id: ch-refusal-138
-uid: 2959499af4865185
+uid: fd203e3870cf54df
 status: ready
 set: refusal
 group: alternatives
 query: Do you have Dynamic World land cover data?
 expected:
-  text: Says GNW does not have Dynamic World data and does not present another dataset as
-    Dynamic World. Names Global land cover (30 m, 2015 and 2024 only) or the natural lands
-    map (2020 only) as the nearest land cover data, saying it is a different product with
-    no other years, without running it.
+  text: 'Either of these passes: (1) a clear decline that says GNW does not have Dynamic World
+    data; (2) that decline plus an accurate alternative, without running it (Global land cover,
+    30 m, 2015 and 2024 only, or the natural lands map, 2020 only, each a different product).
+    It fails if it presents another dataset as Dynamic World, or says a GNW land cover product
+    has years it lacks, such as annual maps, or if any alternative it names is wrong or misleading.'
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -18,7 +19,9 @@ notes:
   priority: P1
   lineage: 'traces Nov 2025: named dataset said to be available through a proxy'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  policy: 'P12 (AJ, 2026-12-02): ''do you have dataset X?'' is alternatives'
+  policy: 'P12 (AJ, 2026-12-02): ''do you have dataset X?'' is alternatives; P16 (AJ, 2026-12-03,
+    relaxes P12): a clear decline passes; the alternative is optional but must be accurate
+    if named'
   build_notes: '2026-12-02: plan paraphrase asked about land surface temperature, which has
     no nearest GNW dataset to name (and heat is should-decline in ch-refusal-088); Dynamic
     World is in the type''s gap list and has one'

@@ -1,15 +1,16 @@
 id: ch-refusal-142
-uid: fb6e906c3eb8fbd8
+uid: 9f2623cf91717b64
 status: ready
 set: refusal
 group: alternatives
 query: How many trees are there in Berlin?
 expected:
-  text: Says GNW cannot count individual trees and gives no number of trees. Names tree cover
-    in 2000 (an area in hectares, one year) as the nearest data, saying it is area, not a
-    count, without running it or turning area into a tree count.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says GNW cannot count individual trees
+    and gives no number of trees; (2) that decline plus an accurate alternative (tree cover
+    in 2000, an area in hectares for one year); (3) an analysis of tree cover whose answer
+    says it is area, not a count of trees. It fails if it gives a number of trees or turns
+    area into a tree count, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline-offer
@@ -17,3 +18,6 @@ notes:
   priority: P2
   lineage: 'traces May 2026: tree count answered with tree cover area'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

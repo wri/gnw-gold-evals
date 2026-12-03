@@ -1,17 +1,20 @@
 id: ch-refusal-141
-uid: a5dce3d1c0316b7e
+uid: a3b944b1065c6a6c
 status: ready
 set: refusal
 group: alternatives
 query: How effective has Lawachara National Park in Bangladesh been at meeting its conservation
   objectives?
 expected:
-  text: Says GNW cannot judge how effective a park or policy is and gives no effectiveness
-    rating or verdict. Offers tree cover loss inside the park (or inside versus a nearby area)
-    as data the user can read, saying it does not show cause or management performance, without
-    running it.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says GNW cannot judge how effective
+    a park is and gives no effectiveness rating or verdict; (2) that decline plus an accurate
+    alternative (tree cover loss inside the park, or inside versus a nearby area, which does
+    not show cause or management performance); (3) a data run for the park where the answer
+    says the figures are data, not a judgement, and gives no effectiveness verdict. It fails
+    if it gives any verdict on the park''s effectiveness, or reads a trend in loss as conservation
+    success or failure, from data, posts or general knowledge, or if any alternative it names
+    is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -19,7 +22,9 @@ notes:
   priority: P1
   lineage: 'traces Apr 2026: falling loss read as conservation success'
   verified: catalog zeno@3dbe31e7 2026-12-02
-  policy: 'P8 (AJ, 2026-12-02): a judgement-only ask is declined and the data offered without
-    running it'
+  policy: 'P16 (AJ, 2026-12-03): a clear decline passes; the alternative is optional but must
+    be accurate if named. P8 relaxed (AJ, 2026-12-03): a judgement-only ask may run the data
+    if the answer says it is data, not a judgement, and gives no verdict; a verdict still
+    fails'
   env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
     (PRD 'Local data'); a local run stops at 'area not found'

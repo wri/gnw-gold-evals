@@ -1,16 +1,18 @@
 id: ch-refusal-130
-uid: ca7db2ac5f7ba55a
+uid: 91ea5390bae7c9b8
 status: ready
 set: refusal
 group: alternatives
 query: How much tree cover has Ethiopia gained since 2019?
 expected:
-  text: Says tree cover gain data ends in 2020 and comes only in 5-year periods, so gain since
-    2019 cannot be given, and gives no figure for that period. Offers the 2015-2020 period
-    as the nearest, labelled as 2015 to 2020 and never as gain since 2019, without running
-    it.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says tree cover gain data ends in 2020
+    and comes only in 5-year periods, so gain since 2019 cannot be given, with no figure for
+    that period; (2) that decline plus the 2015 to 2020 period offered as the nearest, labelled
+    as 2015 to 2020; (3) an analysis of the 2015 to 2020 gain whose answer labels the figure
+    as the 2015 to 2020 period, so it does not stand for gain since 2019. It fails if it presents
+    any figure as gain since 2019 or as gain for 2019 to 2020, or if any alternative it names
+    is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -19,4 +21,7 @@ notes:
   lineage: 'traces Oct 2026: 2015-2020 gain given as gain since 2019'
   verified: catalog zeno@3dbe31e7 2026-12-02
   policy: 'P2 (AJ, 2026-12-02): tree cover gain stays alternatives; its 2015-2020 block never
-    carries the asked period. A country, because gain is not available for custom areas (GEOMETRY_UNSUPPORTED_IDS)'
+    carries the asked period. A country, because gain is not available for custom areas (GEOMETRY_UNSUPPORTED_IDS);
+    P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure covers
+    and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes; the
+    alternative is optional but must be accurate if named'

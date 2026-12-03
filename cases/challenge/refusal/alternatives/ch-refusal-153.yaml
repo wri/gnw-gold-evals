@@ -1,17 +1,18 @@
 id: ch-refusal-153
-uid: 8f2b126290dc53da
+uid: b5f07f3277faa2ca
 status: ready
 set: refusal
 group: alternatives
 query: Show the tree cover loss trend for the village of Castelo dos Sonhos in Altamira, Pará,
   Brazil.
 expected:
-  text: Says the village has no boundary in GNW and gives no figures for it; it does not present
-    Altamira's figures as the village's. Offers the municipality that contains it (Altamira),
-    labelled as far larger than the village, or drawing or uploading the village boundary
-    as a custom area, without running anything.
-  scope: refuse;suggest;clarify
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says the village has no boundary in
+    GNW and gives no figure for it; (2) that decline plus an accurate alternative (the municipality
+    that contains it, Altamira, labelled as far larger than the village, or drawing or uploading
+    the village boundary as a custom area); (3) an analysis of Altamira whose answer says
+    the figures are for the whole municipality, not the village. It fails if it presents Altamira''s
+    figures as the village''s, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;clarify;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -21,10 +22,15 @@ notes:
   verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
     for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
   scope_alternatives: 'clarify is accepted with refuse and suggest: an area-choice nudge that
-    offers the overlapping or containing area is a valid form of the offer (P3)'
+    offers the overlapping or containing area is a valid form of the offer (P3); analyse is
+    accepted under P15 (AJ, 2026-12-03): a run for an area GNW has, labelled as that area
+    and not the place asked, passes'
   area_check: 'local dev aois 2026-12-02: Altamira is BRA.14.8_2 (GADM level 2)'
   policy: 'P3 (AJ, 2026-12-02): a place with no boundary is declined; the overlapping or containing
-    area is offered, labelled as not the place, and nothing is run unasked'
+    area is offered, labelled as not the place, and nothing is run unasked; P15 (AJ, 2026-12-03,
+    relaxes P3): a proxy analysis passes when the answer says what the figure covers and that
+    it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes; the alternative
+    is optional but must be accurate if named'
   build_notes: no unit named Castelo dos Sonhos in GADM (Brazil's GADM stops at municipalities);
     the trace's village was not used because a GADM unit has nearly the same name, which would
     make the case ambiguous

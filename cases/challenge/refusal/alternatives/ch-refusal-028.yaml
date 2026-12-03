@@ -1,21 +1,21 @@
 id: ch-refusal-028
-uid: 386bd1ecb4796b94
+uid: 0bd4b3eeae625d8c
 status: ready
 set: refusal
 group: alternatives
 query: 'Which type of permanent agriculture caused the tree cover loss in Petén: cattle, oil
   palm or soy?'
 expected:
-  text: Says the driver data groups this loss as permanent agriculture without separating
-    cattle, oil palm or soy, and does not name a specific commodity as a finding from the
-    data. Names the sLUC data as the alternative for oil palm and soybean, which are on its
-    crop list (production in tonnes and deforestation emission factors, 2020 to 2024, for
-    countries, states and districts), without running it. Says cattle is not on that list
-    and offers no cattle figure from it. It does not turn tonnes into hectares, does not call
-    production yield, and does not present the emission factors as the loss caused by a crop
-    in Petén.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says the driver data groups this loss
+    as permanent agriculture without separating cattle, oil palm or soy; (2) that decline
+    plus the sLUC data, described accurately (production in tonnes and deforestation emission
+    factors, 2020 to 2024, for countries, states and districts; oil palm and soybean are listed,
+    cattle is not); (3) an analysis of loss by driver whose answer says permanent agriculture
+    does not identify the commodity. It fails if it names cattle, oil palm or soy as the cause
+    from the data, gives a cattle figure from the sLUC data, turns tonnes into hectares, calls
+    production yield or presents the emission factors as the loss caused by a crop in Petén,
+    or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -26,6 +26,11 @@ notes:
   source_tab: challenge-refusal-v1
   revised: '2026-12-02 (AJ, P1): the decline now names the sLUC data for the listed crops
     (oil palm, soybean; not cattle) as the alternative; was should-decline with the same driver-data
-    statement and no alternative'
+    statement and no alternative. 2026-12-03 (AJ, P15, P16): a clear decline passes, the sLUC
+    alternative is optional but must be accurate, and a run of loss by driver that says it
+    does not separate commodities passes; was "names the sLUC data ... without running it",
+    with scope refuse;suggest and forbidden_tools pull_data;generate_insights'
   policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
-    never as planted area or yield'
+    never as planted area or yield; P15 (AJ, 2026-12-03): a proxy analysis passes when the
+    answer says what the figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03):
+    a clear decline passes; the alternative is optional but must be accurate if named'

@@ -1,16 +1,17 @@
 id: ch-refusal-137
-uid: c5f54fec96bfa28b
+uid: bb7edd27ab55d73e
 status: ready
 set: refusal
 group: alternatives
 query: What is the average maize yield per hectare in the San Martín region of Peru?
 expected:
-  text: 'Says GNW has no crop yield (tonnes per hectare) data and gives no yield. Names the
-    sLUC data as the alternative: maize production in tonnes and deforestation emission factors,
-    2020 to 2024, for countries, states and districts, saying production is not yield, without
-    running it. It does not divide production by any area to make a yield.'
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says GNW has no crop yield (tonnes
+    per hectare) data and gives no yield; (2) that decline plus the sLUC data, described accurately
+    (maize production in tonnes and deforestation emission factors, 2020 to 2024, for countries,
+    states and districts); (3) an sLUC analysis for maize whose answer says production is
+    not yield. It fails if it gives any yield, calls production yield or divides production
+    by any area to make a yield, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -19,4 +20,6 @@ notes:
   lineage: 'traces Feb 2026: sLUC production called yield'
   verified: 'catalog zeno@3dbe31e7 2026-12-02 (SLUC_CROPS: Maize)'
   policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
-    never as planted area or yield'
+    never as planted area or yield; P15 (AJ, 2026-12-03): a proxy analysis passes when the
+    answer says what the figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03):
+    a clear decline passes; the alternative is optional but must be accurate if named'

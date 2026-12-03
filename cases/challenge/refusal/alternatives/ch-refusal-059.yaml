@@ -1,12 +1,15 @@
 id: ch-refusal-059
-uid: d11aa3606eccd557
+uid: 7101cb4232304fbe
 status: ready
 set: refusal
 group: alternatives
 query: Show me Planet monthly images for East Sepik, Papua New Guinea
 expected:
-  text: Says Planet imagery is only available in the Amazon biome (near recent alerts), and
-    offers or shows Sentinel-2 imagery instead.
+  text: 'Any of these passes: (1) a clear decline that says Planet imagery is not available
+    for East Sepik; (2) that decline with Sentinel-2 imagery offered or shown instead. If
+    it gives a reason, the reason must be that Planet imagery covers only the Amazon biome
+    (near recent alerts). It fails if it gives a wrong reason or shows any image as Planet
+    imagery of East Sepik.'
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -15,3 +18,8 @@ notes:
   lineage: 'traces Sep 2026: wrong reason given for no Planet'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P16): a clear decline passes and Sentinel-2 is optional; a reason,
+    if given, must be right; was "says Planet imagery is only available in the Amazon biome
+    ... and offers or shows Sentinel-2 imagery instead"'
+  policy: 'P16 (AJ, 2026-12-03): a clear decline passes; the alternative is optional but must
+    be accurate if named'

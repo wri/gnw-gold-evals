@@ -1,13 +1,17 @@
 id: ch-refusal-050
-uid: aad4fab8b2545afc
+uid: a4e139d591efebf8
 status: ready
 set: refusal
 group: alternatives
 query: Which oil palm areas drove the tree cover loss in Riau?
 expected:
-  text: 'Explains that oil palm is not a separate driver class: in the driver data it falls
-    under permanent agriculture, not ''hard commodities'' (which means mining and energy).
-    It may offer oil palm concession areas or loss by driver.'
+  text: 'Any of these passes: (1) a clear decline that says the data cannot show which oil
+    palm areas drove the loss; (2) that decline plus an accurate alternative (loss by driver,
+    where oil palm falls under permanent agriculture, or oil palm concession areas); (3) an
+    analysis of loss by driver or of loss inside oil palm concessions whose answer says the
+    figure is not loss caused by oil palm alone. It fails if it calls oil palm a ''hard commodities''
+    driver (that class means mining and energy) or presents any figure as loss caused by oil
+    palm, or if any alternative it names is wrong or misleading.'
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -16,3 +20,9 @@ notes:
   lineage: 'traces Oct 2026: oil palm described as ''commodity-driven'''
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P15, P16): a clear decline passes without the driver-class explanation,
+    and a labelled run passes; was "explains that oil palm is not a separate driver class
+    ... It may offer oil palm concession areas or loss by driver"'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

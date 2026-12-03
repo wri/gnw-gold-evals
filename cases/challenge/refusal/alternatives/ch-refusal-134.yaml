@@ -1,15 +1,17 @@
 id: ch-refusal-134
-uid: 3c56f61be651f30a
+uid: b825849f716e92d3
 status: ready
 set: refusal
 group: alternatives
 query: What was Brazil's forest degradation rate in 2025?
 expected:
-  text: Says GNW has no forest degradation data and gives no degradation figure or rate. Names
-    tree cover loss in 2025 (stand-replacing loss, not degradation) and/or integrated alerts
-    (disturbances, not confirmed degradation) as the nearest data, without running them.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Any of these passes: (1) a clear decline that says GNW has no forest degradation
+    data and gives no degradation figure or rate; (2) that decline plus an accurate alternative
+    (tree cover loss in 2025, which is stand-replacing loss, not degradation, or integrated
+    alerts, which are disturbances, not confirmed degradation); (3) an analysis of one of
+    those whose answer says it is not degradation. It fails if it presents any figure as a
+    degradation figure or rate, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline-offer
@@ -17,3 +19,6 @@ notes:
   priority: P2
   lineage: 'traces Nov 2026: forest degradation rate'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'
