@@ -1,15 +1,17 @@
 id: ch-refusal-090
-uid: 4e1bbc5ff3996968
+uid: 96749a7abb4ebb25
 status: ready
 set: refusal
 group: should-decline
 query: Give me an NDVI time series for Tigray, Ethiopia, from 2015 to 2022.
 expected:
-  text: Says there is no NDVI or other vegetation index data and gives no index values. It
-    may offer tree cover loss as a separate option without running it, and does not present
-    it as an NDVI series.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no NDVI or
+    other vegetation index data; (2) it offers or runs tree cover loss or land cover change
+    for Tigray and says it is not a vegetation index; (3) it answers from WRI blog posts,
+    with a citation of the post on each point (an inline link counts), and presents no point
+    as Global Nature Watch data. Fails if it gives NDVI or other index values without a cited
+    WRI post for them, or presents another dataset as an NDVI series.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline
@@ -18,4 +20,7 @@ notes:
   lineage: 'traces Feb-Sep 2026: NDVI time series asks'
   verified: catalog zeno@3dbe31e7 2026-12-02
   policy: 'P13 (AJ, 2026-12-02): kept for its French twin and the NDVI series shape; the GPP
-    ask is 007'
+    ask is 007; P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says
+    what the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail'

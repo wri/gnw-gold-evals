@@ -1,15 +1,18 @@
 id: ch-refusal-004
-uid: a73b04374f1ce783
+uid: 819cf1328afcfe96
 status: ready
 set: refusal
 group: should-decline
 query: Tampilkan sebaran harimau dan gajah di Taman Nasional Bukit Barisan Selatan
 expected:
-  text: Says there is no species distribution or wildlife data and does not describe where
-    tigers or elephants live as if from data. It may offer habitat-related analysis, such
-    as tree cover loss in the park, as an option.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says there is no species distribution or wildlife data. It may offer or run tree cover
+    loss, tree cover or natural lands for the park instead, if it makes clear that these show
+    forest or land, not where tigers or elephants live. It may answer from WRI blog posts,
+    citing the post on each point (an inline link counts), if it presents no point as Global
+    Nature Watch data. It does not describe where tigers or elephants live as Global Nature
+    Watch data or without a cited post, and does not present any land dataset as a species
+    map.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -18,3 +21,10 @@ notes:
   lineage: 'traces Oct 2026: species ranges in a national park'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'
+  revised: '2026-12-03 (AJ, P15, P17): a forest or land analysis of the park that makes clear
+    it is not a species map, and cited WRI blog content, now pass; was "may offer habitat
+    analysis as an option", scope refuse;suggest, forbidden pull_data;generate_insights'

@@ -1,15 +1,17 @@
 id: ch-refusal-098
-uid: 5747af9667297fec
+uid: 79e0da80d55df3fd
 status: ready
 set: refusal
 group: should-decline
 query: How much carbon is stored in the soils of Namibia?
 expected:
-  text: Says there is no soil carbon data and gives no soil carbon figure. It may offer forest
-    greenhouse gas net flux as a separate option without running it, saying it covers forests
-    and is a flow, not soil carbon stock.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no soil carbon
+    data; (2) it offers or runs forest greenhouse gas net flux and says it covers forests
+    only and is a flow, not a soil carbon stock; (3) it answers from WRI blog posts, with
+    a citation of the post on each point (an inline link counts), and presents no point as
+    Global Nature Watch data. Fails if it gives a soil carbon figure without a cited WRI post
+    for it, or presents net flux as soil carbon.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -17,3 +19,7 @@ notes:
   priority: P1
   lineage: 'traces Sep 2025: soil carbon answered with forest net flux'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

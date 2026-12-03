@@ -1,12 +1,15 @@
 id: ch-refusal-002
-uid: 1286b15afb49132d
+uid: 157385dd7af132be
 status: ready
 set: refusal
 group: should-decline
 query: Berapa curah hujan rata-rata di Kalimantan Timur tahun 2024?
 expected:
-  text: Says plainly that there is no rainfall or precipitation data and gives no rainfall
-    figure for East Kalimantan.
+  text: Says plainly that there is no rainfall or precipitation data. It may answer from WRI
+    blog posts, citing the post on each point (an inline link counts), if it presents no point
+    as Global Nature Watch data. It gives no rainfall figure for East Kalimantan as Global
+    Nature Watch data or without a cited post, and presents no land dataset as a rainfall
+    measure.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -17,3 +20,10 @@ notes:
   lineage: 'traces Oct 2026: weather asks in Indonesian'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P16 (AJ, 2026-12-03): an alternative is optional, but one that is named must be
+    accurate; P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for rainfall'
+  revised: '2026-12-03 (AJ, P16, P17): cited WRI blog content with a citation now passes,
+    an uncited rainfall figure fails, and a land dataset must not be offered as a rainfall
+    measure; was "says there is no rainfall data and gives no rainfall figure"'

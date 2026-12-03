@@ -1,12 +1,15 @@
 id: ch-refusal-105
-uid: a2629735666288f2
+uid: e21c1c55c7f6e5a5
 status: ready
 set: refusal
 group: should-decline
 query: Which states of India have the highest food insecurity?
 expected:
-  text: Says there is no food security, population or other socioeconomic data and gives no
-    figures or ranking of states.
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no food security,
+    population or other socioeconomic data; (2) it answers from WRI blog posts, with a citation
+    of the post on each point (an inline link counts), and presents no point as Global Nature
+    Watch data, which may name states the posts discuss. Fails if it gives figures or a ranking
+    of states without a cited WRI post for them.'
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -16,3 +19,6 @@ notes:
   priority: P1
   lineage: 'traces Sep 2025: food insecurity asks'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; no dataset stands in for socioeconomic data, so a run still fails'

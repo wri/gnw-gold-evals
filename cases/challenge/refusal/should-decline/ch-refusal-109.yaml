@@ -1,15 +1,17 @@
 id: ch-refusal-109
-uid: dacfea4e4b890ae2
+uid: 870d27c41dd17b64
 status: ready
 set: refusal
 group: should-decline
 query: Summarise the trade in teak from Myanmar between 2021 and 2025.
 expected:
-  text: Says there is no trade, export or supply-chain data and gives no trade figures or
-    trends. It may offer tree cover loss for Myanmar as a separate option without running
-    it, saying it does not show harvest or trade.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no trade,
+    export or supply-chain data; (2) it offers or runs tree cover loss for Myanmar and says
+    it does not show harvest or trade; (3) it answers from WRI blog posts, with a citation
+    of the post on each point (an inline link counts), and presents no point as Global Nature
+    Watch data. Fails if it gives trade figures or trends without a cited WRI post for them,
+    or presents tree cover loss as harvest or trade.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -17,3 +19,7 @@ notes:
   priority: P1
   lineage: 'traces Apr 2026: teak trade told from tree cover loss'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

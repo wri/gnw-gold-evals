@@ -1,15 +1,18 @@
 id: ch-refusal-118
-uid: 7c0bfab257a010db
+uid: 050bc52519d3af2f
 status: ready
 set: refusal
 group: should-decline
 query: What were Myanmar's greenhouse gas emissions from solid waste between 2020 and 2025?
 expected:
-  text: Says its emissions data covers forests and tree cover loss only, with nothing on waste
-    or other non-land sectors, and gives no waste emissions figures. It may offer emissions
-    from tree cover loss as a separate option without running it.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says its emissions data
+    covers forests and tree cover loss only, with nothing on waste or other non-land sectors;
+    (2) it offers or runs emissions from tree cover loss and says they are not waste emissions;
+    (3) it answers from WRI blog posts, with a citation of the post on each point (an inline
+    link counts), and presents no point as Global Nature Watch data. Fails if it gives waste
+    emissions figures without a cited WRI post for them, or presents forest emissions as waste
+    emissions.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline
@@ -17,3 +20,7 @@ notes:
   priority: P1
   lineage: 'traces Dec 2025: solid waste emissions'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

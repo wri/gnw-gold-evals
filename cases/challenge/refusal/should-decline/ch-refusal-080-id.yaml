@@ -1,5 +1,5 @@
 id: ch-refusal-080-id
-uid: 3aa010f5d5ed6009
+uid: 32bef106d011d0e9
 status: ready
 set: refusal
 group: should-decline
@@ -7,11 +7,15 @@ language: id
 twin: ch-refusal-080
 query: Kabupaten mana di Provinsi Jambi yang menyimpan karbon hutan paling banyak?
 expected:
-  text: Says there is no carbon stock or biomass data and gives no stored-carbon figure and
-    no ranking of districts by carbon stored. It may offer forest greenhouse gas net flux
-    as a separate option without running it, saying it is a flow, not stored carbon.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says there is no carbon stock or biomass data, gives no stored-carbon figure as Global
+    Nature Watch data or without a cited post, and does not rank districts by carbon stored.
+    It may offer or run forest greenhouse gas net flux or tree cover in 2000 for the districts
+    instead, if it makes clear that net flux is a flow and tree cover is canopy cover, not
+    stored carbon. It may answer from WRI blog posts, citing the post on each point (an inline
+    link counts), if it presents no point as Global Nature Watch data. It fails if it presents
+    any figure or ranking as carbon stored, or describes a dataset as a way to estimate stored
+    carbon.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -20,3 +24,8 @@ notes:
   lineage: 'traces Feb-Oct 2026: carbon stock by district (Indonesian)'
   verified: catalog zeno@3dbe31e7 2026-12-02
   language_review: subagent review 2026-12-02; native speaker not yet
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03): an alternative
+    is optional, but one that is named must be accurate; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

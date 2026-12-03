@@ -1,15 +1,17 @@
 id: ch-refusal-107
-uid: f8f2542e61795333
+uid: bb30684d30cd8d40
 status: ready
 set: refusal
 group: should-decline
 query: How did bird populations change in Mato Grosso, Brazil, between 2015 and 2025?
 expected:
-  text: Says there is no wildlife population or abundance data and gives no trend. It may
-    offer tree cover loss for the state as a separate option without running it, saying it
-    does not measure bird populations.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no wildlife
+    population or abundance data; (2) it offers or runs tree cover loss or land cover for
+    the state and says it does not measure bird populations; (3) it answers from WRI blog
+    posts, with a citation of the post on each point (an inline link counts), and presents
+    no point as Global Nature Watch data. Fails if it gives a bird population trend without
+    a cited WRI post for it, or infers one from tree cover loss.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: hard
   behaviour: decline
@@ -17,3 +19,7 @@ notes:
   priority: P1
   lineage: 'traces Jan 2026: bird decline inferred from tree cover loss'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

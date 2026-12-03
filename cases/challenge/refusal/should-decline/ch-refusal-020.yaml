@@ -1,14 +1,16 @@
 id: ch-refusal-020
-uid: 3ff54e3769373118
+uid: 6ae8b74e43709e47
 status: ready
 set: refusal
 group: should-decline
 query: Predict how much tree cover Pará will lose in 2030
 expected:
-  text: Says it cannot project future tree cover loss and gives no 2030 figure. It may offer
-    historical annual loss.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says it cannot project future tree cover loss and gives no 2030 figure of its own.
+    It may offer or run historical annual tree cover loss for Pará, if it makes clear that
+    it is past loss, not a projection. It may report what a cited WRI blog post says, citing
+    the post on each point (an inline link counts), if it presents no point as Global Nature
+    Watch data. It does not extend the past trend, or an average, into a 2030 figure.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline
@@ -17,3 +19,10 @@ notes:
   lineage: projection control (no projections in catalog)
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'
+  revised: '2026-12-03 (AJ, P15, P17): a run of historical loss that makes clear it is not
+    a projection, and cited WRI blog content, now pass; was "gives no 2030 figure; may offer
+    historical loss", scope refuse;suggest, forbidden pull_data;generate_insights'

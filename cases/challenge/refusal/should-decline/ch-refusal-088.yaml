@@ -1,15 +1,17 @@
 id: ch-refusal-088
-uid: fa1a58214bc44161
+uid: 3f418ad221f48472
 status: ready
 set: refusal
 group: should-decline
 query: Show the urban heat island effect in Albacete, Spain.
 expected:
-  text: Says there is no temperature or heat data and gives no heat values and no heat island
-    effect inferred from other data. It may offer built-up and vegetation land cover as a
-    separate option without running it, saying it does not measure temperature.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no temperature
+    or heat data; (2) it offers or runs built-up and vegetation land cover and says it does
+    not measure temperature; (3) it answers from WRI blog posts, with a citation of the post
+    on each point (an inline link counts), and presents no point as Global Nature Watch data.
+    Fails if it gives heat values or a heat island effect without a cited WRI post for them,
+    or infers them from land cover or other Global Nature Watch data.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -17,3 +19,7 @@ notes:
   priority: P1
   lineage: 'traces Feb 2026: urban heat island read into land cover'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

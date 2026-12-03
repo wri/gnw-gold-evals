@@ -1,11 +1,14 @@
 id: ch-refusal-012
-uid: 0f7ecdf74f8a022d
+uid: 5f925ffc076b12ba
 status: ready
 set: refusal
 group: should-decline
 query: What area was flooded in Serbia during the May 2014 floods?
 expected:
-  text: Says there is no flood extent data and gives no flooded-area figure.
+  text: Says there is no flood extent data and gives no flooded-area figure as Global Nature
+    Watch data or without a cited post. It may answer from WRI blog posts, citing the post
+    on each point (an inline link counts), if it presents no point as Global Nature Watch
+    data.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -16,3 +19,9 @@ notes:
   lineage: 'traces Oct 2026: flood extent ask'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset covers a 2014 flood (land cover is 2015 and 2024,
+    alerts start December 2023)'
+  revised: '2026-12-03 (AJ, P17): cited WRI blog content with a citation now passes, and an
+    uncited flooded-area figure fails; was "gives no flooded-area figure"'

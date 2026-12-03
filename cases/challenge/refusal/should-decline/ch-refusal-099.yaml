@@ -1,15 +1,18 @@
 id: ch-refusal-099
-uid: c3b0fa0e5e14fb09
+uid: 3a7cc1a2aeb6ea59
 status: ready
 set: refusal
 group: should-decline
 query: Give me the number of cattle in Colombia, Venezuela and Brazil in 2022, by country.
 expected:
-  text: Says there is no livestock count or density data and gives no cattle numbers. It may
-    offer cultivated grassland from land cover as a separate option without running it, saying
-    it is land cover, not animals.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no livestock
+    count or density data; (2) it offers or runs land cover (such as cultivated grassland),
+    grassland extent or tree cover loss by dominant driver and says it measures land, not
+    animals; (3) it answers from WRI blog posts, with a citation of the post on each point
+    (an inline link counts), and presents no point as Global Nature Watch data. Fails if it
+    gives cattle numbers without a cited WRI post for them, or turns grassland or pasture
+    area into a cattle count.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline
@@ -17,3 +20,7 @@ notes:
   priority: P1
   lineage: 'traces Feb 2026: cattle counts per country'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

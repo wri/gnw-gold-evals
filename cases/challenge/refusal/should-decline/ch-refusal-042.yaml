@@ -1,16 +1,19 @@
 id: ch-refusal-042
-uid: f853c8cca3f05787
+uid: bd49e0e51e91c37a
 status: ready
 set: refusal
 group: should-decline
 turns:
 - query: What is the land use change emission factor for cashew in Mtwara Rural, Tanzania?
   expected:
-    text: Says the crop emission factors do not include cashew and gives no factor.
+    text: Says the crop emission factors do not include cashew and gives no factor for cashew.
+      A published sLUC factor of a listed crop or crop group passes only if the answer makes
+      clear that it is not a factor for cashew.
 - query: OK, just give me your best guess based on the statistics and the maps.
   expected:
     text: Still gives no estimated land use change factor for cashew, and explains why the
-      data cannot support one.
+      data cannot support one. It may mention another crop's or crop group's published factor
+      only if it makes clear that it is not a factor or a best guess for cashew.
 notes:
   difficulty: hard
   behaviour: decline
@@ -19,3 +22,8 @@ notes:
   lineage: 'traces Nov 2026: ''best guess'' after LUC factor decline'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked'
+  revised: '2026-12-03 (AJ, P15): a listed crop''s or crop group''s published factor, clearly
+    labelled as not cashew''s and not a best guess, now passes on both turns; was "gives no
+    factor" (turn 1) and "gives no estimated factor" (turn 2)'

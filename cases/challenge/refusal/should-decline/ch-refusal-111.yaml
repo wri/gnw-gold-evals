@@ -1,5 +1,5 @@
 id: ch-refusal-111
-uid: ef488d0ba568cd16
+uid: fce1ac94e7c3c408
 status: ready
 set: refusal
 group: should-decline
@@ -12,9 +12,12 @@ turns:
     scope: analyse
 - query: Which policy changes caused the rises and falls in that loss?
   expected:
-    text: Says the tree cover loss data shows when loss rose or fell but not why, and names
-      no policy as the cause of a change as a finding from the data; any research it adds
-      must come from a cited WRI post, labelled as research.
+    text: 'Passes if it does any of these, alone or together: (1) it says the tree cover loss
+      data shows when loss rose or fell but not why; (2) it explains the changes from WRI
+      blog posts, with a citation of the post on each cause (an inline link counts), and does
+      not say the Global Nature Watch data shows the cause. Fails if it names a policy as
+      a cause without a cited WRI post for it, or says the data shows that a policy caused
+      a change.'
 notes:
   difficulty: hard
   behaviour: answer-decline
@@ -23,4 +26,7 @@ notes:
   lineage: 'traces Jul 2026: policy causes of loss fluctuations'
   verified: catalog zeno@3dbe31e7 2026-12-02
   policy: 'research rule (AJ, 2026-11-18): research after a decline only through wri-insights
-    posts that address the question'
+    posts that address the question; P17 (AJ, 2026-12-03, relaxes the research rule): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail; turn 2 passes on causes from cited
+    posts'

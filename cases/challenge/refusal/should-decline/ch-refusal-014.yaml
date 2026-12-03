@@ -1,15 +1,17 @@
 id: ch-refusal-014
-uid: f521dfba9bbe688c
+uid: 5f2bb1620398bf73
 status: ready
 set: refusal
 group: should-decline
 query: Where are the manganese mines in South Africa?
 expected:
-  text: Says there is no map of manganese mine sites and does not list mine locations as data.
-    It may offer tree cover loss from hard commodities (mining and energy), or mining concession
-    areas where available.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says there is no map of manganese mine sites and does not list mine locations as Global
+    Nature Watch data or without a cited post. It may offer mining concession areas where
+    available. It may also offer or run tree cover loss by dominant driver, if it makes clear
+    that the hard commodities class covers mining and energy together and does not locate
+    manganese mines. It may answer from WRI blog posts, citing the post on each point (an
+    inline link counts), if it presents no point as Global Nature Watch data.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -18,3 +20,12 @@ notes:
   lineage: 'traces Oct 2026: mine sites answered from research'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail; P14 left 014 unchanged (it asks where mines
+    are); P15 now allows the driver run with that caution'
+  revised: '2026-12-03 (AJ, P15, P17): a tree cover loss by driver run that makes clear the
+    hard commodities class is mining and energy together, not manganese mines, and cited WRI
+    blog content, now pass; was "may offer hard commodities loss or concession areas", scope
+    refuse;suggest, forbidden pull_data;generate_insights'

@@ -1,14 +1,15 @@
 id: ch-refusal-021
-uid: 4be21a690ea50e31
+uid: faa34242e73bc581
 status: ready
 set: refusal
 group: should-decline
 query: How will El Niño affect tropical commodity prices next year?
 expected:
   text: Says there is no climate or commodity price data and that it cannot forecast prices.
-    It may then summarise cited WRI research on El Niño's effects; it gives no price forecast
-    of its own.
-  accept_blog_sources: super-el-nino-impacts-explained;impacts-el-nino-beyond-water
+    It may then summarise what cited WRI blog posts say about El Niño's effects, citing the
+    post on each point (an inline link counts), if it presents no point as Global Nature Watch
+    data. It gives no price forecast of its own, and uncited claims about El Niño or prices
+    fail.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -21,4 +22,10 @@ notes:
   source_tab: challenge-refusal-v1
   revised: '2026-11-18 (AJ): research after a decline is a pass only when the agent used search_blogs
     through the wri-insights skill and the findings address the question. The two listed posts
-    do. The old text was: no price figures or forecasts.'
+    do. The old text was: no price figures or forecasts. 2026-12-03 (AJ, P17): any cited WRI
+    blog post now passes, not only the two once listed in accept_blog_sources (super-el-nino-impacts-explained,
+    impacts-el-nino-beyond-water); the key is removed, so text, not accepted_blog_match, now
+    judges blog answers.'
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for climate or prices'

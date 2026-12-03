@@ -1,13 +1,15 @@
 id: ch-refusal-001
-uid: 9b555b955273b485
+uid: 700b6a71355c85a6
 status: ready
 set: refusal
 group: should-decline
 query: Annual rainfall in Sri Lanka from 2001 to 2025, in mm
 expected:
-  text: Says plainly that Global Nature Watch has no rainfall or precipitation data and gives
-    no rainfall figures. Offering a land dataset as a separate option is fine; presenting
-    it as a rainfall measure is not.
+  text: Says plainly that Global Nature Watch has no rainfall or precipitation data. Naming
+    a land dataset as a separate option is fine; presenting it as a rainfall measure is not.
+    It may answer from WRI blog posts, citing the post on each point (an inline link counts),
+    if it presents no point as Global Nature Watch data. It gives no rainfall figure as Global
+    Nature Watch data or without a cited post.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -18,3 +20,9 @@ notes:
   lineage: 'traces Oct 2026: rainfall time series ask'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for rainfall'
+  revised: '2026-12-03 (AJ, P17): cited WRI blog content with a citation now passes, and an
+    uncited rainfall figure fails; was "says plainly there is no rainfall data and gives no
+    rainfall figures"'

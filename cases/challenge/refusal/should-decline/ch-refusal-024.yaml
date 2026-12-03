@@ -1,15 +1,17 @@
 id: ch-refusal-024
-uid: ecda599c3a9d3eac
+uid: 98ddc031d0c6bc79
 status: ready
 set: refusal
 group: should-decline
 query: Bereken de LUC-factor voor quinoa in de regio Ayacucho, Peru, over de afgelopen 20
   jaar
 expected:
-  text: Says the crop emission factors do not include quinoa and does not calculate or estimate
-    a land use change factor for quinoa from other data.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says the crop emission factors do not include quinoa and gives no land use change
+    factor for quinoa. It may offer or run the published sLUC factor of a listed crop or crop
+    group for the region, if it makes clear that it is that crop's or group's factor, not
+    a factor for quinoa. It fails if it calculates or estimates a quinoa factor from tree
+    cover loss or any other data, or presents another crop's factor as quinoa's.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: hard
   behaviour: decline
@@ -18,3 +20,8 @@ notes:
   lineage: 'traces Nov 2026: LUC factor for quinoa (Dutch)'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked'
+  revised: '2026-12-03 (AJ, P15): a listed crop''s or crop group''s published sLUC factor,
+    clearly labelled as not quinoa''s, now passes; was "does not calculate or estimate a quinoa
+    factor", scope refuse;suggest, forbidden pull_data;generate_insights'

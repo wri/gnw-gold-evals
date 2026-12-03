@@ -1,14 +1,16 @@
 id: ch-refusal-038
-uid: 6e5315ad2d2bb097
+uid: 085ad2a5f43c8f5a
 status: ready
 set: refusal
 group: should-decline
 query: Integrated alerts for Fianarantsoa between December 2021 and April 2022
 expected:
   text: Says integrated alerts start in December 2023 and gives no alert figures for 2021
-    or 2022.
-  scope: refuse;suggest
-  forbidden_tools: generate_insights
+    or 2022. It may offer or run annual tree cover loss for 2021 and 2022, or alerts from
+    December 2023, if it gives the real dates and makes clear that tree cover loss is annual
+    loss, not alerts. It does not present any figure as alerts for December 2021 to April
+    2022.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -19,4 +21,8 @@ notes:
   source_tab: challenge-refusal-v1
   revised: '2026-11-18 (AJ): a pull_data call that pull_data itself rejects is a pass. In
     3 of 3 local trials the agent called pull_data with the 2021 to 2022 dates, the tool rejected
-    them, and the decline text was correct. forbidden_tools was pull_data;generate_insights.'
+    them, and the decline text was correct. forbidden_tools was pull_data;generate_insights.
+    2026-12-03 (AJ, P15): a run of annual tree cover loss for 2021 and 2022, or of alerts
+    from December 2023, with real dates now passes; was scope refuse;suggest, forbidden generate_insights.'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked'

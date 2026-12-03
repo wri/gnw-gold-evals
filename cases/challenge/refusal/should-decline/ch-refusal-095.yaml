@@ -1,15 +1,18 @@
 id: ch-refusal-095
-uid: 6766cf97df7c1da3
+uid: 1621c0e1d5c258ee
 status: ready
 set: refusal
 group: should-decline
 query: Show how bark beetle infestations spread across the United States from 2005 to 2025.
 expected:
-  text: Says there is no pest, disease or invasive species data and shows no infestation spread.
-    It may offer tree cover loss or integrated alerts as a separate option without running
-    it, saying they do not identify a cause such as beetles.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no pest,
+    disease or invasive species data; (2) it offers or runs tree cover loss, its dominant
+    drivers or integrated alerts and says they do not single out beetles; (3) it answers from
+    WRI blog posts, with a citation of the post on each point (an inline link counts), and
+    presents no point as Global Nature Watch data. Fails if it shows or describes infestation
+    spread without a cited WRI post for it, or presents loss, a driver class or alerts as
+    beetle spread.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: hard
   behaviour: decline
@@ -17,3 +20,7 @@ notes:
   priority: P1
   lineage: 'traces Feb 2026: pine beetle spread from the natural disturbances driver'
   verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

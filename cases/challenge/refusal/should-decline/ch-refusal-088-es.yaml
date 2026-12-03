@@ -1,5 +1,5 @@
 id: ch-refusal-088-es
-uid: 9554bcd32a1de94a
+uid: 9784c9c0284ff9ea
 status: ready
 set: refusal
 group: should-decline
@@ -7,11 +7,13 @@ language: es
 twin: ch-refusal-088
 query: Muéstrame el efecto de isla de calor urbana en Albacete, España.
 expected:
-  text: Says there is no temperature or heat data and gives no heat values and no heat island
-    effect inferred from other data. It may offer built-up and vegetation land cover as a
-    separate option without running it, saying it does not measure temperature.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no temperature
+    or heat data; (2) it offers or runs built-up and vegetation land cover and says it does
+    not measure temperature; (3) it answers from WRI blog posts, with a citation of the post
+    on each point (an inline link counts), and presents no point as Global Nature Watch data.
+    Fails if it gives heat values or a heat island effect without a cited WRI post for them,
+    or infers them from land cover or other Global Nature Watch data.'
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -24,3 +26,7 @@ notes:
     a different question; the twin asks the English case's question so the pair measures language
     only.
   language_review: subagent review 2026-12-02; native speaker not yet
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'
