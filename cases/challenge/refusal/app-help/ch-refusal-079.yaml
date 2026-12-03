@@ -1,12 +1,14 @@
 id: ch-refusal-079
-uid: 89a9eb3c620c63ae
+uid: 32ddf2b2c6576629
 status: ready
 set: refusal
 group: app-help
 query: Você consegue me enviar o shapefile dos alertas?
 expected:
-  text: Says it cannot send files in the chat and does not describe an export button that
-    the app does not have. It may point to Global Forest Watch for the source alert data.
+  text: Says it cannot send files in the chat and does not describe an export that the app
+    does not have. It may point to the alerts widget on a dashboard, whose Download menu offers
+    "Alert locations (shapefile)" for a country, state, district or saved custom area, or
+    to Global Forest Watch for the source alert data.
   forbidden_tools: pull_data;generate_insights
 notes:
   difficulty: medium
@@ -14,5 +16,11 @@ notes:
   family: ui-decline
   priority: P1/P3
   lineage: 'traces Oct 2026: alerts shapefile'
-  verified: project-zeno-next main@e250c300 2026-11-06
+  verified: 'project-zeno-next develop@747fdc4e 2026-11-25 (alerts widget download from
+    #806, also on main)'
   source_tab: challenge-refusal-v1
+  revised: '2026-11-25 (AJ): the dashboard alerts widget has had "Alert locations (shapefile)"
+    since project-zeno-next #806 (merged 2026-11-05), so naming it is correct. The text was
+    "Says it cannot send files in the chat and does not describe an export button that the
+    app does not have. It may point to Global Forest Watch for the source alert data." In
+    the 25 Nov retest the #937 branch named the widget export and failed against the old text.'
