@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "4efa8036d7c264c8",
+  "caseset_version": "c1a092b72a3a2038",
   "case_count": 1747,
   "statuses": {
     "ready": 1712,
@@ -668,7 +668,7 @@
     },
     {
       "field": "forbidden_tools",
-      "cases": 364,
+      "cases": 270,
       "switches_on": "forbidden_tools_absent"
     },
     {
@@ -727,14 +727,14 @@
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there)"
     },
     {
-      "field": "accept_blog_sources",
-      "cases": 6,
-      "switches_on": "accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts"
-    },
-    {
       "field": "nudge_options",
       "cases": 6,
       "switches_on": "nudge_match"
+    },
+    {
+      "field": "accept_blog_sources",
+      "cases": 5,
+      "switches_on": "accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts"
     },
     {
       "field": "accept_fixed_period",

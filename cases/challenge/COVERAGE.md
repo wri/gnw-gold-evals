@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 4efa8036d7c264c8` · 1747 cases · ready 1712 · todo 35 · **1747 active** (everything but `not doing` runs by default)
+`caseset_version c1a092b72a3a2038` · 1747 cases · ready 1712 · todo 35 · **1747 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-03_
 
@@ -121,7 +121,7 @@ exists.
 | start_date | 507 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | end_date | 504 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | figure | 481 | figure_match (computed from the agent's own pulled table) |
-| forbidden_tools | 364 | forbidden_tools_absent |
+| forbidden_tools | 270 | forbidden_tools_absent |
 | context_layer | 241 | context_layer_match |
 | scope | 187 | scope_match |
 | figure_claim | 121 | figure_claim_match (the conclusion the pulled data supports) |
@@ -133,8 +133,8 @@ exists.
 | clarification | 15 | clarification_requested |
 | nudge_type | 12 | nudge_match |
 | accept_aoi_nudge_offering | 8 | accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there) |
-| accept_blog_sources | 6 | accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts |
 | nudge_options | 6 | nudge_match |
+| accept_blog_sources | 5 | accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts |
 | accept_fixed_period | 2 | answer_period_match (the data only come as this YYYY-YYYY period; a reply that says so passes) |
 | accept_dashboard | 1 | dashboard_created (a dashboard is allowed, not required: an unsolicited one is not scored) |
 | answer | 0 ← unused | agent_answer, chart_produced, data_pull_exists, answered_without_data (+ charts_answer when a chart exists) |

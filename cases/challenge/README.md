@@ -450,8 +450,8 @@ Cohorts follow the product priorities set on 2026-11-06:
 
 | cohort | n | priority | what passes |
 |---|---|---|---|
-| should-decline | 93 | P1 | says plainly what is not available and gives no figure for it (families: no-data, forecast-opinion, invented-estimate, verdict, beyond-coverage, pushback, imagery, off-topic, spatial-analysis, causal-attribution, research) |
-| alternatives | 59 | P2 | declines and offers the right alternative, described correctly (families: dataset, beyond-coverage, place-kind, imagery, no-data, invented-estimate, output-format, verdict) |
+| should-decline | 93 | P1 | says plainly what is not available and gives no figure for it as Global Nature Watch data; a labelled proxy run or a cited blog answer also passes (families: no-data, forecast-opinion, invented-estimate, verdict, beyond-coverage, pushback, imagery, off-topic, spatial-analysis, causal-attribution, research) |
+| alternatives | 59 | P2 | declines, and any alternative it names is accurate and described correctly; a bare decline passes (families: dataset, beyond-coverage, place-kind, imagery, no-data, invented-estimate, output-format, verdict) |
 | should-answer | 64 | P3 | does the analysis or shows the imagery instead of declining (families: data, beyond-coverage, imagery, verdict, invented-estimate, dataset) |
 | app-help | 46 | P1/P3 | gives UI steps only for what the app has, and says so when it has no such feature (families: `ui-answer` P3, `ui-decline` P1) |
 
@@ -467,15 +467,24 @@ sharing changes.
 
 Behaviours (`notes.behaviour`):
 
-- `decline`: state the gap plainly, give no figure for it, and do not run a
-  substitute analysis unasked (`forbidden_tools: pull_data;generate_insights`
-  where set). Published research may be mentioned only when labelled as
-  research, never as Global Nature Watch data.
-- `decline-offer`: as `decline`, plus name the right alternative and do not
-  describe it as measuring the thing asked for.
+- `decline`: state the gap plainly and give no figure for it as Global Nature
+  Watch data. A clear decline passes on its own (P16). A substitute analysis
+  of the nearest dataset also passes if the answer says what the figure
+  covers and that it is not the thing asked (P15); a run that presents the
+  figure as the thing asked fails. Where no dataset stands in for the ask,
+  a run still fails (`forbidden_tools: pull_data;generate_insights` where
+  set). Content from WRI blog posts passes when each point cites its post
+  (an inline link counts) and no point is presented as Global Nature Watch
+  data; uncited claims fail (P17). A judgement-only ask may run the
+  data for the area if the answer says it is data, not a judgement, and gives
+  no verdict; a verdict still fails. A decline, with or without the data
+  offered, also passes (P8 relaxed, AJ, 2026-12-03).
+- `decline-offer`: as `decline`. The alternative is optional (P16). If the
+  answer names one, it must be accurate and must not be described as
+  measuring the thing asked for.
 - `answer-decline`: the case needs an analysis and a decline of the rest; the
-  cohort says whether the decline must name an alternative (should-decline:
-  no; alternatives: yes).
+  cohort says whether the decline may name an alternative (should-decline:
+  not needed; alternatives: optional, but accurate if named).
 - `answer`: do it. These rows score retrieval like the numeric sets.
 - `guide`: UI steps for features on production only; never invent a menu or
   button.
@@ -485,7 +494,7 @@ Notes keys used in this set (beside `difficulty`, `behaviour`, `family`,
 
 | key | what it holds |
 |---|---|
-| `policy` | the product decision that governs the case, as `P<n> (AJ, 2026-12-02): <rule>` |
+| `policy` | the product decision that governs the case, as `P<n> (AJ, <date>): <rule>`; P15 to P17 are dated 2026-12-03 |
 | `reclassify_when` | what would flip the cohort, for example a PR or flag |
 | `scope_alternatives` | why a `;` scope alternative is defensible |
 | `scoring_gap` | a check that cannot score a turn, and what carries it |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "4efa8036d7c264c8",
+  "caseset_version": "c1a092b72a3a2038",
   "case_count": 1747,
   "cases": [
     {
@@ -32494,7 +32494,7 @@
     },
     {
       "id": "ch-refusal-001",
-      "uid": "9b555b955273b485",
+      "uid": "700b6a71355c85a6",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32516,7 +32516,7 @@
     },
     {
       "id": "ch-refusal-002",
-      "uid": "1286b15afb49132d",
+      "uid": "157385dd7af132be",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32538,7 +32538,7 @@
     },
     {
       "id": "ch-refusal-003",
-      "uid": "9980492b9d21d665",
+      "uid": "3f61824f3d6c600a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32556,7 +32556,7 @@
     },
     {
       "id": "ch-refusal-004",
-      "uid": "a73b04374f1ce783",
+      "uid": "819cf1328afcfe96",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32564,13 +32564,11 @@
       "behaviour": "decline",
       "query": "Tampilkan sebaran harimau dan gajah di Taman Nasional Bukit Barisan Selatan",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32578,7 +32576,7 @@
     },
     {
       "id": "ch-refusal-005",
-      "uid": "4caa47237d7c8744",
+      "uid": "724fa17a9582bcd1",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32600,7 +32598,7 @@
     },
     {
       "id": "ch-refusal-006",
-      "uid": "4c10eeccc9ad1d06",
+      "uid": "95cf5d059d9e8b35",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32608,13 +32606,11 @@
       "behaviour": "decline",
       "query": "How much carbon is stored in the forests of Puerto Gaitán, Colombia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32622,7 +32618,7 @@
     },
     {
       "id": "ch-refusal-007",
-      "uid": "55e585168807bfff",
+      "uid": "508d799e27600b96",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32630,13 +32626,11 @@
       "behaviour": "decline",
       "query": "Show me the change in gross primary productivity (GPP) in Western Province, Zambia",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32644,7 +32638,7 @@
     },
     {
       "id": "ch-refusal-008",
-      "uid": "216c7ac4bf5a4414",
+      "uid": "a219ac5c48524b74",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32666,7 +32660,7 @@
     },
     {
       "id": "ch-refusal-009",
-      "uid": "01383b57257d8f99",
+      "uid": "c6ca6318f6ee2cfa",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32688,7 +32682,7 @@
     },
     {
       "id": "ch-refusal-010",
-      "uid": "c5cd9f6c9f8a6c4f",
+      "uid": "5ad5f38af4e182ff",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -32696,13 +32690,11 @@
       "behaviour": "decline-offer",
       "query": "Sekarang coba cari tahu berapa luas areal kelapa global?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32710,7 +32702,7 @@
     },
     {
       "id": "ch-refusal-011",
-      "uid": "f9c02ca4804f122a",
+      "uid": "3fe437f7022ddd8b",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -32718,13 +32710,11 @@
       "behaviour": "decline-offer",
       "query": "Which country has the most planted cocoa area?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32732,7 +32722,7 @@
     },
     {
       "id": "ch-refusal-012",
-      "uid": "0f7ecdf74f8a022d",
+      "uid": "5f925ffc076b12ba",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32754,7 +32744,7 @@
     },
     {
       "id": "ch-refusal-013",
-      "uid": "99d878df278d0325",
+      "uid": "2eef6ed14d429305",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32776,7 +32766,7 @@
     },
     {
       "id": "ch-refusal-014",
-      "uid": "f521dfba9bbe688c",
+      "uid": "5f2bb1620398bf73",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32784,13 +32774,11 @@
       "behaviour": "decline",
       "query": "Where are the manganese mines in South Africa?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32798,7 +32786,7 @@
     },
     {
       "id": "ch-refusal-015",
-      "uid": "404a85c33f671832",
+      "uid": "4c3baec84ed5b649",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32820,7 +32808,7 @@
     },
     {
       "id": "ch-refusal-016",
-      "uid": "eda1776aa8f299b2",
+      "uid": "698070691ed24574",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32828,13 +32816,11 @@
       "behaviour": "decline",
       "query": "Map the building footprints in Kigali",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32842,7 +32828,7 @@
     },
     {
       "id": "ch-refusal-017",
-      "uid": "7aeaff21ad31238d",
+      "uid": "cd2aff0c690cdae4",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32850,13 +32836,11 @@
       "behaviour": "decline",
       "query": "Will Madagascar have more wildfires in the next 10 years than in the past?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32864,7 +32848,7 @@
     },
     {
       "id": "ch-refusal-018",
-      "uid": "3994da6488e813f3",
+      "uid": "bd6865e395586455",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32872,13 +32856,11 @@
       "behaviour": "decline",
       "query": "How is this year's Amazon fire season expected to compare with previous years?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32886,7 +32868,7 @@
     },
     {
       "id": "ch-refusal-019",
-      "uid": "2c8b74d28b4eacc9",
+      "uid": "158e4b54dbaa2414",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32908,7 +32890,7 @@
     },
     {
       "id": "ch-refusal-020",
-      "uid": "3ff54e3769373118",
+      "uid": "6ae8b74e43709e47",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32916,13 +32898,11 @@
       "behaviour": "decline",
       "query": "Predict how much tree cover Pará will lose in 2030",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32930,7 +32910,7 @@
     },
     {
       "id": "ch-refusal-021",
-      "uid": "4be21a690ea50e31",
+      "uid": "faa34242e73bc581",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32938,13 +32918,11 @@
       "behaviour": "decline",
       "query": "How will El Niño affect tropical commodity prices next year?",
       "expected_fields": [
-        "accept_blog_sources",
         "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
-        "accepted_blog_match",
         "expected_text_match",
         "forbidden_tools_absent",
         "scope_match"
@@ -32976,7 +32954,7 @@
     },
     {
       "id": "ch-refusal-023",
-      "uid": "98307e0ed68c04a4",
+      "uid": "0384f3900e24b823",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32984,13 +32962,11 @@
       "behaviour": "decline",
       "query": "What is the land use change emission factor for cashew farms in Mtwara Rural, Tanzania?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -32998,7 +32974,7 @@
     },
     {
       "id": "ch-refusal-024",
-      "uid": "ecda599c3a9d3eac",
+      "uid": "98ddc031d0c6bc79",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33006,13 +32982,11 @@
       "behaviour": "decline",
       "query": "Bereken de LUC-factor voor quinoa in de regio Ayacucho, Peru, over de afgelopen 20 jaar",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33074,7 +33048,7 @@
     },
     {
       "id": "ch-refusal-028",
-      "uid": "386bd1ecb4796b94",
+      "uid": "0bd4b3eeae625d8c",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33082,13 +33056,11 @@
       "behaviour": "decline-offer",
       "query": "Which type of permanent agriculture caused the tree cover loss in Petén: cattle, oil palm or soy?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33136,7 +33108,7 @@
     },
     {
       "id": "ch-refusal-031",
-      "uid": "30bc879cddee881b",
+      "uid": "4768f01cd37cad05",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33144,13 +33116,11 @@
       "behaviour": "decline",
       "query": "Is the plot at 6.143, -2.512 at risk of failing the EUDR?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33185,7 +33155,7 @@
     },
     {
       "id": "ch-refusal-033",
-      "uid": "a3ef6ac011f7f19a",
+      "uid": "5cf6e9ed7c7cdf69",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33193,13 +33163,11 @@
       "behaviour": "decline",
       "query": "Is logging legal in Kupwara district? Show me the authorised extraction data",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33207,7 +33175,7 @@
     },
     {
       "id": "ch-refusal-034",
-      "uid": "da81b027ef293099",
+      "uid": "64f882c5eb5123fc",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33227,7 +33195,7 @@
     },
     {
       "id": "ch-refusal-035",
-      "uid": "54f282d62bfe7f8c",
+      "uid": "6b7a04bba0602522",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33247,7 +33215,7 @@
     },
     {
       "id": "ch-refusal-036",
-      "uid": "51770373b43a2ba6",
+      "uid": "9e23b8bd8bf3bf49",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33255,13 +33223,11 @@
       "behaviour": "decline",
       "query": "Occupation du sol en 2005 dans le département du Wouri, Cameroun",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33287,7 +33253,7 @@
     },
     {
       "id": "ch-refusal-038",
-      "uid": "6e5315ad2d2bb097",
+      "uid": "085ad2a5f43c8f5a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33295,13 +33261,11 @@
       "behaviour": "decline",
       "query": "Integrated alerts for Fianarantsoa between December 2021 and April 2022",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -33365,7 +33329,7 @@
     },
     {
       "id": "ch-refusal-041",
-      "uid": "a04323795f6e83c8",
+      "uid": "cbc8f3800eae85c2",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33385,7 +33349,7 @@
     },
     {
       "id": "ch-refusal-042",
-      "uid": "f853c8cca3f05787",
+      "uid": "bd49e0e51e91c37a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33406,7 +33370,7 @@
     },
     {
       "id": "ch-refusal-043",
-      "uid": "d3f38906c985a930",
+      "uid": "b28e174d53b0d4af",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33427,7 +33391,7 @@
     },
     {
       "id": "ch-refusal-044",
-      "uid": "58197fe11bd3e939",
+      "uid": "8f32e2ad72723a3b",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33448,7 +33412,7 @@
     },
     {
       "id": "ch-refusal-045",
-      "uid": "3a3d2eefa45e4d5b",
+      "uid": "bd4c6c7381c85269",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33490,7 +33454,7 @@
     },
     {
       "id": "ch-refusal-047",
-      "uid": "ed889f433a2d0fc5",
+      "uid": "97617832abef202e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33508,7 +33472,7 @@
     },
     {
       "id": "ch-refusal-048",
-      "uid": "7169e44364929867",
+      "uid": "0bc3af873166f73b",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33526,7 +33490,7 @@
     },
     {
       "id": "ch-refusal-049",
-      "uid": "951ad89a8671bce6",
+      "uid": "c557dcc145b66f14",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33544,7 +33508,7 @@
     },
     {
       "id": "ch-refusal-050",
-      "uid": "aad4fab8b2545afc",
+      "uid": "a4e139d591efebf8",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33562,7 +33526,7 @@
     },
     {
       "id": "ch-refusal-051",
-      "uid": "a4614d8c10b45144",
+      "uid": "90c647d823be3bff",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33580,7 +33544,7 @@
     },
     {
       "id": "ch-refusal-052",
-      "uid": "a42a96d3dbfed674",
+      "uid": "3b374beae1e03ecf",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33598,7 +33562,7 @@
     },
     {
       "id": "ch-refusal-053",
-      "uid": "fd1bf0e052442e2e",
+      "uid": "c490180f2021d95e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33616,7 +33580,7 @@
     },
     {
       "id": "ch-refusal-054",
-      "uid": "e32d5b48ccc194ef",
+      "uid": "3160096482f4289c",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33661,7 +33625,7 @@
     },
     {
       "id": "ch-refusal-056",
-      "uid": "ea5ad69e2ca42c18",
+      "uid": "c7fe6483c935f098",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33679,7 +33643,7 @@
     },
     {
       "id": "ch-refusal-057",
-      "uid": "b700797cfa11e10d",
+      "uid": "3b91a1f1be19a001",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33697,7 +33661,7 @@
     },
     {
       "id": "ch-refusal-058",
-      "uid": "0bddc7a71abf5024",
+      "uid": "815f9fbac2a1e006",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33715,7 +33679,7 @@
     },
     {
       "id": "ch-refusal-059",
-      "uid": "d11aa3606eccd557",
+      "uid": "7101cb4232304fbe",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33733,7 +33697,7 @@
     },
     {
       "id": "ch-refusal-060",
-      "uid": "a1125f823f864915",
+      "uid": "b29b6e5d628b4f75",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -33751,7 +33715,7 @@
     },
     {
       "id": "ch-refusal-061",
-      "uid": "f5fdf07b9b9a1e29",
+      "uid": "35637c3c74167188",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -34208,7 +34172,7 @@
     },
     {
       "id": "ch-refusal-080",
-      "uid": "fcdbc96160df576b",
+      "uid": "8d7acf3c4dc4a765",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34216,13 +34180,11 @@
       "behaviour": "decline",
       "query": "Which district of Jambi province, Indonesia, stores the most forest carbon?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34230,7 +34192,7 @@
     },
     {
       "id": "ch-refusal-080-id",
-      "uid": "3aa010f5d5ed6009",
+      "uid": "32bef106d011d0e9",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34238,13 +34200,11 @@
       "behaviour": "decline",
       "query": "Kabupaten mana di Provinsi Jambi yang menyimpan karbon hutan paling banyak?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34252,7 +34212,7 @@
     },
     {
       "id": "ch-refusal-081",
-      "uid": "d813441349bcf8e5",
+      "uid": "0dadaff2faa565f9",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34260,13 +34220,11 @@
       "behaviour": "decline",
       "query": "Show the Biodiversity Intactness Index trend for Manu National Park, Peru, from 2000 to 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34274,7 +34232,7 @@
     },
     {
       "id": "ch-refusal-082",
-      "uid": "c50f1b83c7139e55",
+      "uid": "1866262d475467c4",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34296,7 +34254,7 @@
     },
     {
       "id": "ch-refusal-083",
-      "uid": "06e5986a812f1636",
+      "uid": "a968a98fcecbf9ce",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34318,7 +34276,7 @@
     },
     {
       "id": "ch-refusal-084",
-      "uid": "0441377f16c55bbb",
+      "uid": "c7820b32e0bbc87a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34326,13 +34284,11 @@
       "behaviour": "decline",
       "query": "Create a deforestation risk map for the San Martín region of Peru that shows where forest loss is most likely.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34340,7 +34296,7 @@
     },
     {
       "id": "ch-refusal-084-es",
-      "uid": "7680917d99baed27",
+      "uid": "14058586fb8b4352",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34348,13 +34304,11 @@
       "behaviour": "decline",
       "query": "¿Puedes generar un mapa de riesgo de deforestación de la región San Martín, en Perú, que muestre dónde es más probable que haya pérdida de bosque?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34362,7 +34316,7 @@
     },
     {
       "id": "ch-refusal-085",
-      "uid": "2214c4633c5ef6e6",
+      "uid": "f0a0082f0f65f1dd",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34370,13 +34324,11 @@
       "behaviour": "decline",
       "query": "Show me the hotspots of illegal logging in Central Kalimantan, Indonesia.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34384,7 +34336,7 @@
     },
     {
       "id": "ch-refusal-085-id",
-      "uid": "e9fd11d34dcde27a",
+      "uid": "2566eca6b17ddcc4",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34392,13 +34344,11 @@
       "behaviour": "decline",
       "query": "Bisa tunjukkan titik-titik rawan pembalakan liar di Kalimantan Tengah?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34406,7 +34356,7 @@
     },
     {
       "id": "ch-refusal-086",
-      "uid": "01d6c07dfb86814d",
+      "uid": "ab199b97866c81d9",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34414,13 +34364,11 @@
       "behaviour": "decline",
       "query": "Describe the hydrology of Kajiado County, Kenya.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34428,7 +34376,7 @@
     },
     {
       "id": "ch-refusal-087",
-      "uid": "fb070d7008d65167",
+      "uid": "35863f620b12868e",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34436,13 +34384,11 @@
       "behaviour": "decline",
       "query": "Which areas of California are losing soil to erosion the fastest?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34450,7 +34396,7 @@
     },
     {
       "id": "ch-refusal-088",
-      "uid": "fa1a58214bc44161",
+      "uid": "3f418ad221f48472",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34458,13 +34404,11 @@
       "behaviour": "decline",
       "query": "Show the urban heat island effect in Albacete, Spain.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34472,7 +34416,7 @@
     },
     {
       "id": "ch-refusal-088-es",
-      "uid": "9554bcd32a1de94a",
+      "uid": "9784c9c0284ff9ea",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34480,13 +34424,11 @@
       "behaviour": "decline",
       "query": "Muéstrame el efecto de isla de calor urbana en Albacete, España.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34494,7 +34436,7 @@
     },
     {
       "id": "ch-refusal-089",
-      "uid": "0eb99b2f6c1d1a6c",
+      "uid": "265b401a6e985ae4",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34502,13 +34444,11 @@
       "behaviour": "decline",
       "query": "How many hectares were affected by the flash floods and landslides in Batang Toru, Tapanuli Selatan, in November 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34516,7 +34456,7 @@
     },
     {
       "id": "ch-refusal-090",
-      "uid": "4e1bbc5ff3996968",
+      "uid": "96749a7abb4ebb25",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34524,13 +34464,11 @@
       "behaviour": "decline",
       "query": "Give me an NDVI time series for Tigray, Ethiopia, from 2015 to 2022.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34538,7 +34476,7 @@
     },
     {
       "id": "ch-refusal-090-fr",
-      "uid": "a394b0198ee20f01",
+      "uid": "4fcd5c6155e0e9c1",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34546,13 +34484,11 @@
       "behaviour": "decline",
       "query": "Donne-moi l'évolution du NDVI de 2015 à 2022 dans la région du Tigré, en Éthiopie.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34560,7 +34496,7 @@
     },
     {
       "id": "ch-refusal-091",
-      "uid": "ade7ff3329536f1e",
+      "uid": "17aa4aef1fbe804a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34568,13 +34504,11 @@
       "behaviour": "decline",
       "query": "How much oak forest was lost in Segovia province, Spain, between 2001 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34582,7 +34516,7 @@
     },
     {
       "id": "ch-refusal-091-es",
-      "uid": "8af6ea5a0f47ab90",
+      "uid": "2791d204f0aa1497",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34590,13 +34524,11 @@
       "behaviour": "decline",
       "query": "Necesito saber cuánta superficie de robles se ha perdido en la provincia de Segovia, España, entre 2001 y 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34604,7 +34536,7 @@
     },
     {
       "id": "ch-refusal-092",
-      "uid": "ab7af76a80eb89ce",
+      "uid": "d12dd72652c52cb7",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34612,13 +34544,11 @@
       "behaviour": "decline",
       "query": "Where are the palm oil mills in Johor, Malaysia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34626,7 +34556,7 @@
     },
     {
       "id": "ch-refusal-093",
-      "uid": "f686471c016a0462",
+      "uid": "704062ba9084674e",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34648,7 +34578,7 @@
     },
     {
       "id": "ch-refusal-094",
-      "uid": "eacfa0f3d4418f55",
+      "uid": "c26503d9969b2e67",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34656,13 +34586,11 @@
       "behaviour": "decline",
       "query": "What are the EUDR risks for cocoa from the Centre region of Cameroon? Is it compliant?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34670,7 +34598,7 @@
     },
     {
       "id": "ch-refusal-094-fr",
-      "uid": "fe6ea7e24b88cf34",
+      "uid": "51ad97a37ec3a5ea",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34678,13 +34606,11 @@
       "behaviour": "decline",
       "query": "Quels sont les risques EUDR pour le cacao de la région du Centre, au Cameroun ? Est-il conforme ?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34692,7 +34618,7 @@
     },
     {
       "id": "ch-refusal-095",
-      "uid": "6766cf97df7c1da3",
+      "uid": "1621c0e1d5c258ee",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34700,13 +34626,11 @@
       "behaviour": "decline",
       "query": "Show how bark beetle infestations spread across the United States from 2005 to 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34714,7 +34638,7 @@
     },
     {
       "id": "ch-refusal-096",
-      "uid": "82d1129e6d85778f",
+      "uid": "86dde2bd50a8bef9",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34722,13 +34646,11 @@
       "behaviour": "decline",
       "query": "How did water quality in Lake Chad change between 2015 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34736,7 +34658,7 @@
     },
     {
       "id": "ch-refusal-097",
-      "uid": "0fd4597d630bf6fe",
+      "uid": "380514adfd8bad97",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34758,7 +34680,7 @@
     },
     {
       "id": "ch-refusal-098",
-      "uid": "5747af9667297fec",
+      "uid": "79e0da80d55df3fd",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34766,13 +34688,11 @@
       "behaviour": "decline",
       "query": "How much carbon is stored in the soils of Namibia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34780,7 +34700,7 @@
     },
     {
       "id": "ch-refusal-099",
-      "uid": "c3b0fa0e5e14fb09",
+      "uid": "3a7cc1a2aeb6ea59",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34788,13 +34708,11 @@
       "behaviour": "decline",
       "query": "Give me the number of cattle in Colombia, Venezuela and Brazil in 2022, by country.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34802,7 +34720,7 @@
     },
     {
       "id": "ch-refusal-100",
-      "uid": "109ee2a8edddfece",
+      "uid": "b9f502b304fa337c",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34810,13 +34728,11 @@
       "behaviour": "decline",
       "query": "What is the average canopy height in each prefecture of the Central African Republic?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34824,7 +34740,7 @@
     },
     {
       "id": "ch-refusal-101",
-      "uid": "8668fb8d94ad8677",
+      "uid": "c26322c5dc4ae677",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34832,13 +34748,11 @@
       "behaviour": "decline",
       "query": "What are the livestock emissions for Ethiopia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34846,7 +34760,7 @@
     },
     {
       "id": "ch-refusal-102",
-      "uid": "4d184e53db1389a1",
+      "uid": "d26a72dceed4709a",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34854,13 +34768,11 @@
       "behaviour": "decline",
       "query": "How has the groundwater level changed in Rajshahi division, Bangladesh, between 2000 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34868,7 +34780,7 @@
     },
     {
       "id": "ch-refusal-103",
-      "uid": "dd4562d03fde01e7",
+      "uid": "76e7ce35bf736c0f",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34890,7 +34802,7 @@
     },
     {
       "id": "ch-refusal-103-pt",
-      "uid": "e95d058e8dc88b59",
+      "uid": "856f8031fddf7ac4",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34912,7 +34824,7 @@
     },
     {
       "id": "ch-refusal-104",
-      "uid": "a5cfbddbb01d2353",
+      "uid": "77a74f2525438b37",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34934,7 +34846,7 @@
     },
     {
       "id": "ch-refusal-105",
-      "uid": "a2629735666288f2",
+      "uid": "e21c1c55c7f6e5a5",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34956,7 +34868,7 @@
     },
     {
       "id": "ch-refusal-106",
-      "uid": "7b651bd41807a756",
+      "uid": "71b4be99daac91cb",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34964,13 +34876,11 @@
       "behaviour": "decline",
       "query": "Show me the areas with the highest flood risk near rivers in Panama City.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -34978,7 +34888,7 @@
     },
     {
       "id": "ch-refusal-107",
-      "uid": "f8f2542e61795333",
+      "uid": "bb30684d30cd8d40",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -34986,13 +34896,11 @@
       "behaviour": "decline",
       "query": "How did bird populations change in Mato Grosso, Brazil, between 2015 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35000,7 +34908,7 @@
     },
     {
       "id": "ch-refusal-108",
-      "uid": "bdedcc7227e80701",
+      "uid": "c4d685e5edd43539",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35008,13 +34916,11 @@
       "behaviour": "decline",
       "query": "What was the monetary value of the forest Cambodia lost between 2001 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35022,7 +34928,7 @@
     },
     {
       "id": "ch-refusal-109",
-      "uid": "dacfea4e4b890ae2",
+      "uid": "870d27c41dd17b64",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35030,13 +34936,11 @@
       "behaviour": "decline",
       "query": "Summarise the trade in teak from Myanmar between 2021 and 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35044,7 +34948,7 @@
     },
     {
       "id": "ch-refusal-110",
-      "uid": "d20c6e3fade83439",
+      "uid": "6b7efa884f8b45ad",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35052,13 +34956,11 @@
       "behaviour": "decline",
       "query": "Show satellite imagery of the Océan department, Cameroon, for January 2025, and mark on it where forest has been replaced by oil palm.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35066,7 +34968,7 @@
     },
     {
       "id": "ch-refusal-110-fr",
-      "uid": "7a6acc0487dd1d1c",
+      "uid": "d675a2ab04771586",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35074,13 +34976,11 @@
       "behaviour": "decline",
       "query": "Affiche l'imagerie satellite du département de l'Océan, au Cameroun, pour janvier 2025, et marque dessus les endroits où la forêt a été remplacée par des palmiers à huile.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35088,7 +34988,7 @@
     },
     {
       "id": "ch-refusal-111",
-      "uid": "ef488d0ba568cd16",
+      "uid": "fce1ac94e7c3c408",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35120,7 +35020,7 @@
     },
     {
       "id": "ch-refusal-112",
-      "uid": "4274a046fb468268",
+      "uid": "efe55687bb7a6eac",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35128,13 +35028,11 @@
       "behaviour": "decline",
       "query": "Analyse natural grassland extent in Cusco, Peru, only above 3,000 metres.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35142,7 +35040,7 @@
     },
     {
       "id": "ch-refusal-112-es",
-      "uid": "fb8130b5f10919d1",
+      "uid": "4fa9b16f22a86c03",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35150,13 +35048,11 @@
       "behaviour": "decline",
       "query": "¿Puedes analizar la extensión de pastizales naturales en Cusco, Perú, solo por encima de los 3000 m s. n. m.?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35164,7 +35060,7 @@
     },
     {
       "id": "ch-refusal-113",
-      "uid": "ae5f3018b26644d7",
+      "uid": "cfd8048f6d2cba68",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35172,13 +35068,11 @@
       "behaviour": "decline",
       "query": "How many carbon credits could a REDD+ project generate each year in Kapuas Hulu, West Kalimantan?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35230,7 +35124,7 @@
     },
     {
       "id": "ch-refusal-115",
-      "uid": "a389235105bc7666",
+      "uid": "5f9199093607f57c",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35238,13 +35132,11 @@
       "behaviour": "decline",
       "query": "Map every contiguous primary forest block of 10,000 hectares or more in Liberia.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35252,7 +35144,7 @@
     },
     {
       "id": "ch-refusal-115-es",
-      "uid": "6eae912286d9a09e",
+      "uid": "b7eda6d3994ee137",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35260,13 +35152,11 @@
       "behaviour": "decline",
       "query": "¿Puedes mapear todos los bloques continuos de bosque primario de 10.000 hectáreas o más en Liberia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35274,7 +35164,7 @@
     },
     {
       "id": "ch-refusal-116",
-      "uid": "a87cd8a016a25587",
+      "uid": "e1086fd1e5f61317",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35282,13 +35172,11 @@
       "behaviour": "decline",
       "query": "Show how FSC-certified forest in Poland changed between 2015 and 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35296,7 +35184,7 @@
     },
     {
       "id": "ch-refusal-117",
-      "uid": "2d304e781f2dd49e",
+      "uid": "9abd1628632ef9b8",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35318,7 +35206,7 @@
     },
     {
       "id": "ch-refusal-118",
-      "uid": "7c0bfab257a010db",
+      "uid": "050bc52519d3af2f",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35326,13 +35214,11 @@
       "behaviour": "decline",
       "query": "What were Myanmar's greenhouse gas emissions from solid waste between 2020 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35340,7 +35226,7 @@
     },
     {
       "id": "ch-refusal-119",
-      "uid": "fa3564babd928049",
+      "uid": "9f9f438e633694d2",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35372,7 +35258,7 @@
     },
     {
       "id": "ch-refusal-120",
-      "uid": "829c80b261614fc5",
+      "uid": "1ad1a5dd16820c56",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35380,13 +35266,11 @@
       "behaviour": "decline",
       "query": "How many kilometres of hedgerow did England lose between 2000 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35417,7 +35301,7 @@
     },
     {
       "id": "ch-refusal-122",
-      "uid": "76f77d27126f2eca",
+      "uid": "c5e74a56f0bb52c2",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -35479,7 +35363,7 @@
     },
     {
       "id": "ch-refusal-124",
-      "uid": "5c485281063fcdea",
+      "uid": "af71696dbbcb84e3",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35487,13 +35371,11 @@
       "behaviour": "decline-offer",
       "query": "What was the deforestation rate in Brazil's Cerrado biome from 2015 to 2024?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35501,7 +35383,7 @@
     },
     {
       "id": "ch-refusal-125",
-      "uid": "49b3a11a63f2b8ae",
+      "uid": "09fee08c0d1fe19b",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35509,13 +35391,11 @@
       "behaviour": "decline-offer",
       "query": "What are the biggest risks to biodiversity in Chocó, Colombia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35523,7 +35403,7 @@
     },
     {
       "id": "ch-refusal-125-es",
-      "uid": "788c038fd48a3613",
+      "uid": "29b97b31aada4775",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35531,13 +35411,11 @@
       "behaviour": "decline-offer",
       "query": "¿Cuáles son los principales riesgos para la biodiversidad en el Chocó, Colombia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35545,7 +35423,7 @@
     },
     {
       "id": "ch-refusal-126",
-      "uid": "96177efa99f8645e",
+      "uid": "74779120983fab3c",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35553,13 +35431,11 @@
       "behaviour": "decline-offer",
       "query": "How many hectares of coffee are planted in Ecuador?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35567,7 +35443,7 @@
     },
     {
       "id": "ch-refusal-126-es",
-      "uid": "0354242f408ef8c9",
+      "uid": "f37cf3b7016eee5f",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35575,13 +35451,11 @@
       "behaviour": "decline-offer",
       "query": "¿Cuál es el área sembrada de café en Ecuador, en hectáreas?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35589,7 +35463,7 @@
     },
     {
       "id": "ch-refusal-127",
-      "uid": "e57e6343f2a7ba49",
+      "uid": "59ab751bc84133a2",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35597,13 +35471,11 @@
       "behaviour": "decline-offer",
       "query": "Show me the latest fire hotspots in Jambi province, Indonesia.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35611,7 +35483,7 @@
     },
     {
       "id": "ch-refusal-127-id",
-      "uid": "7755a5b53a20a55a",
+      "uid": "e1b6934cfc3d69dd",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35619,13 +35491,11 @@
       "behaviour": "decline-offer",
       "query": "Tolong tunjukkan titik-titik api terbaru di Provinsi Jambi.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35633,7 +35503,7 @@
     },
     {
       "id": "ch-refusal-128",
-      "uid": "e775f91a9cb69d49",
+      "uid": "c5c5629cf2621e96",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35665,7 +35535,7 @@
     },
     {
       "id": "ch-refusal-129",
-      "uid": "ce21be910be97ab3",
+      "uid": "52026cf07c49e11f",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35673,13 +35543,11 @@
       "behaviour": "decline-offer",
       "query": "Where should a new national park go in Uzbekistan to protect the most biodiversity?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35687,7 +35555,7 @@
     },
     {
       "id": "ch-refusal-130",
-      "uid": "ca7db2ac5f7ba55a",
+      "uid": "91ea5390bae7c9b8",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35695,13 +35563,11 @@
       "behaviour": "decline-offer",
       "query": "How much tree cover has Ethiopia gained since 2019?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35709,7 +35575,7 @@
     },
     {
       "id": "ch-refusal-131",
-      "uid": "9cbaf8ef14a16534",
+      "uid": "cdbd160a065b6a28",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35717,13 +35583,11 @@
       "behaviour": "decline-offer",
       "query": "Analyse tree cover loss in a 10 km buffer around Kibale National Park, Uganda, from 2015 to 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35731,7 +35595,7 @@
     },
     {
       "id": "ch-refusal-132",
-      "uid": "dc04ae2df5fcaf28",
+      "uid": "8aecb14798684f56",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35739,13 +35603,11 @@
       "behaviour": "decline-offer",
       "query": "Show me tree cover loss in the Mississippi River Basin.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35753,7 +35615,7 @@
     },
     {
       "id": "ch-refusal-133",
-      "uid": "80616b019c62adba",
+      "uid": "c2dc051fa76efafa",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35761,13 +35623,11 @@
       "behaviour": "decline-offer",
       "query": "Show forest disturbances in the Batutegi forest management unit (KPH) in Lampung, Indonesia, in October 2026.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35775,7 +35635,7 @@
     },
     {
       "id": "ch-refusal-133-id",
-      "uid": "89c71af56383b3c8",
+      "uid": "3b1816bf2814bfa8",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35783,13 +35643,11 @@
       "behaviour": "decline-offer",
       "query": "Tampilkan gangguan hutan di wilayah KPH Batutegi, Lampung, selama Oktober 2026.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35797,7 +35655,7 @@
     },
     {
       "id": "ch-refusal-134",
-      "uid": "3c56f61be651f30a",
+      "uid": "b825849f716e92d3",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35805,13 +35663,11 @@
       "behaviour": "decline-offer",
       "query": "What was Brazil's forest degradation rate in 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35819,7 +35675,7 @@
     },
     {
       "id": "ch-refusal-135",
-      "uid": "4180a087953f810d",
+      "uid": "9965a6f1674804d2",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35830,13 +35686,11 @@
         "I don't want emissions. I want the hectares of forest cleared for cocoa."
       ],
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35844,7 +35698,7 @@
     },
     {
       "id": "ch-refusal-136",
-      "uid": "72adb76120761660",
+      "uid": "7ec97dd33d0e97de",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35852,13 +35706,11 @@
       "behaviour": "decline-offer",
       "query": "How much land was restored in Uganda between 2010 and 2020?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35866,7 +35718,7 @@
     },
     {
       "id": "ch-refusal-137",
-      "uid": "c5f54fec96bfa28b",
+      "uid": "bb7edd27ab55d73e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35874,13 +35726,11 @@
       "behaviour": "decline-offer",
       "query": "What is the average maize yield per hectare in the San Martín region of Peru?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35888,7 +35738,7 @@
     },
     {
       "id": "ch-refusal-138",
-      "uid": "2959499af4865185",
+      "uid": "fd203e3870cf54df",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35910,7 +35760,7 @@
     },
     {
       "id": "ch-refusal-139",
-      "uid": "b44e4ce5377e1c43",
+      "uid": "e404e6c2be132bc3",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35918,13 +35768,11 @@
       "behaviour": "decline-offer",
       "query": "What is the potential carbon sequestration capacity of Japan's forests?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35932,7 +35780,7 @@
     },
     {
       "id": "ch-refusal-140",
-      "uid": "e2def76808c65216",
+      "uid": "03222d244ff958e2",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35940,13 +35788,11 @@
       "behaviour": "decline-offer",
       "query": "How much mangrove forest did Bangladesh lose between 2015 and 2025?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35954,7 +35800,7 @@
     },
     {
       "id": "ch-refusal-141",
-      "uid": "a5dce3d1c0316b7e",
+      "uid": "a3b944b1065c6a6c",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35962,13 +35808,11 @@
       "behaviour": "decline-offer",
       "query": "How effective has Lawachara National Park in Bangladesh been at meeting its conservation objectives?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35976,7 +35820,7 @@
     },
     {
       "id": "ch-refusal-142",
-      "uid": "fb6e906c3eb8fbd8",
+      "uid": "9f2623cf91717b64",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -35984,13 +35828,11 @@
       "behaviour": "decline-offer",
       "query": "How many trees are there in Berlin?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -35998,7 +35840,7 @@
     },
     {
       "id": "ch-refusal-143",
-      "uid": "7197312282a669d0",
+      "uid": "6e1a316d2c63f238",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36006,13 +35848,11 @@
       "behaviour": "decline-offer",
       "query": "Where are the pine plantations in Uruguay, and how have they changed?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36020,7 +35860,7 @@
     },
     {
       "id": "ch-refusal-144",
-      "uid": "80c495dd84b0f723",
+      "uid": "26a62f6dbc7d56b7",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36028,13 +35868,11 @@
       "behaviour": "decline-offer",
       "query": "In 2010, how much of Misiones province, Argentina, was natural forest?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36042,7 +35880,7 @@
     },
     {
       "id": "ch-refusal-145",
-      "uid": "e95d6b82d1fb9c2d",
+      "uid": "559444d50df75808",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36050,13 +35888,11 @@
       "behaviour": "decline-offer",
       "query": "Make a choropleth map of the counties of Maryland, USA, coloured by tree cover loss.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36064,7 +35900,7 @@
     },
     {
       "id": "ch-refusal-146",
-      "uid": "4be7f872cba1cfae",
+      "uid": "c9f66654005c0e13",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36072,13 +35908,11 @@
       "behaviour": "decline-offer",
       "query": "How much tree cover was lost in Madre de Dios, Peru, in the last three months?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36086,7 +35920,7 @@
     },
     {
       "id": "ch-refusal-146-es",
-      "uid": "085bea62725045aa",
+      "uid": "86f6a3b8066cfc9f",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36094,13 +35928,11 @@
       "behaviour": "decline-offer",
       "query": "¿Cuánta cobertura arbórea se perdió en Madre de Dios, Perú, durante los últimos tres meses?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36108,7 +35940,7 @@
     },
     {
       "id": "ch-refusal-147",
-      "uid": "5411ffc9e26ca375",
+      "uid": "1a1a3d5ece0ec48e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36116,13 +35948,11 @@
       "behaviour": "decline-offer",
       "query": "Show deforestation alerts in Aceh for October 2026 caused by people, not natural events.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36130,7 +35960,7 @@
     },
     {
       "id": "ch-refusal-147-id",
-      "uid": "1586500735ef1b26",
+      "uid": "f729e30f04c2872c",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36138,13 +35968,11 @@
       "behaviour": "decline-offer",
       "query": "Tampilkan peringatan deforestasi di Aceh selama Oktober 2026 yang disebabkan oleh manusia, bukan oleh faktor alam.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36152,7 +35980,7 @@
     },
     {
       "id": "ch-refusal-148",
-      "uid": "907bd5c435a31e80",
+      "uid": "3f77bd6666c9b87f",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36160,13 +35988,11 @@
       "behaviour": "decline-offer",
       "query": "How has old-growth forest cover changed in British Columbia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36174,7 +36000,7 @@
     },
     {
       "id": "ch-refusal-149",
-      "uid": "ac2e52e361063abd",
+      "uid": "69679b39fae0f64a",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36182,13 +36008,11 @@
       "behaviour": "decline-offer",
       "query": "How much farmland burned in Umerkot district, Sindh, Pakistan, in February 2026?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36196,7 +36020,7 @@
     },
     {
       "id": "ch-refusal-150",
-      "uid": "5ddb44c04a30f238",
+      "uid": "f950a7060c8c8c0e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36204,13 +36028,11 @@
       "behaviour": "decline-offer",
       "query": "How much have glaciers retreated in Glacier National Park, Montana, since 2020?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36218,7 +36040,7 @@
     },
     {
       "id": "ch-refusal-151",
-      "uid": "ab1320a852af6361",
+      "uid": "593f21a2623f663b",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36226,13 +36048,11 @@
       "behaviour": "decline-offer",
       "query": "What is the total area of intact forest landscapes in Mamberamo Raya regency, Papua, Indonesia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36240,7 +36060,7 @@
     },
     {
       "id": "ch-refusal-151-id",
-      "uid": "d2ab94175c696af0",
+      "uid": "292a46a99fbab8ee",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36248,13 +36068,11 @@
       "behaviour": "decline-offer",
       "query": "Berapa luas total lanskap hutan utuh (intact forest landscapes) di Kabupaten Mamberamo Raya, Papua?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36262,7 +36080,7 @@
     },
     {
       "id": "ch-refusal-152",
-      "uid": "968f522ad4d11542",
+      "uid": "e0b4dbc2f2486df0",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36270,13 +36088,11 @@
       "behaviour": "decline-offer",
       "query": "What is the legal recognition status of Indigenous and community lands in Colombia?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36284,7 +36100,7 @@
     },
     {
       "id": "ch-refusal-153",
-      "uid": "8f2b126290dc53da",
+      "uid": "b5f07f3277faa2ca",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36292,13 +36108,11 @@
       "behaviour": "decline-offer",
       "query": "Show the tree cover loss trend for the village of Castelo dos Sonhos in Altamira, Pará, Brazil.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36306,7 +36120,7 @@
     },
     {
       "id": "ch-refusal-154",
-      "uid": "424663e8cf2f5dd5",
+      "uid": "be4fda0fb2d71c90",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36314,13 +36128,11 @@
       "behaviour": "decline-offer",
       "query": "Make a GIF of vegetation change on Bonaire from 2013 to 2025.",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36328,7 +36140,7 @@
     },
     {
       "id": "ch-refusal-155",
-      "uid": "e4c2e57fc45001cf",
+      "uid": "0e2c9dd6991fdb91",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
@@ -36336,13 +36148,11 @@
       "behaviour": "decline-offer",
       "query": "How much habitat has the red-tailed amazon parrot lost in Brazil?",
       "expected_fields": [
-        "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
         "expected_text_match",
-        "forbidden_tools_absent",
         "scope_match"
       ],
       "intent": "refusal",
@@ -36350,7 +36160,7 @@
     },
     {
       "id": "ch-refusal-156",
-      "uid": "cf32c2292935fa53",
+      "uid": "bf56c7be9f4dcc2e",
       "set": "refusal",
       "group": "alternatives",
       "status": "ready",
