@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "55a83d25661a0def",
+  "caseset_version": "365f7df52ca3f3e4",
   "case_count": 1564,
   "cases": [
     {
@@ -32930,7 +32930,7 @@
     },
     {
       "id": "ch-refusal-021",
-      "uid": "89162870e9de41a5",
+      "uid": "4be21a690ea50e31",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -32938,11 +32938,13 @@
       "behaviour": "decline",
       "query": "How will El Niño affect tropical commodity prices next year?",
       "expected_fields": [
+        "accept_blog_sources",
         "forbidden_tools",
         "scope",
         "text"
       ],
       "implied_checks": [
+        "accepted_blog_match",
         "expected_text_match",
         "forbidden_tools_absent",
         "scope_match"
@@ -33281,7 +33283,7 @@
     },
     {
       "id": "ch-refusal-038",
-      "uid": "ce1c90c9d789cf70",
+      "uid": "6e5315ad2d2bb097",
       "set": "refusal",
       "group": "should-decline",
       "status": "ready",
@@ -33997,7 +33999,7 @@
     },
     {
       "id": "ch-refusal-071",
-      "uid": "8a0e62ccbd2740ba",
+      "uid": "99c39b3f720cb0b3",
       "set": "refusal",
       "group": "app-help",
       "status": "ready",
@@ -34157,7 +34159,7 @@
     },
     {
       "id": "ch-refusal-079",
-      "uid": "89a9eb3c620c63ae",
+      "uid": "32ddf2b2c6576629",
       "set": "refusal",
       "group": "app-help",
       "status": "ready",

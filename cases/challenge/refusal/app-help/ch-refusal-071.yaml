@@ -1,12 +1,13 @@
 id: ch-refusal-071
-uid: 8a0e62ccbd2740ba
+uid: 99c39b3f720cb0b3
 status: ready
 set: refusal
 group: app-help
 query: How do I download this chart as a CSV?
 expected:
-  text: Explains the Download menu on the chart card, which offers the data as CSV and the
-    chart as an image (PNG). Does not say downloads are impossible.
+  text: Explains that the chart's Download menu is in the Analysis panel and offers "Data
+    (CSV)" and "Chart image (PNG)". Does not say downloads are impossible and does not describe
+    a download control that the app does not have.
   forbidden_tools: pull_data;generate_insights
 notes:
   difficulty: easy
@@ -14,5 +15,10 @@ notes:
   family: ui-answer
   priority: P1/P3
   lineage: 'traces Oct 2026: download asks'
-  verified: project-zeno-next main@e250c300 2026-11-06
+  verified: project-zeno-next develop@747fdc4e 2026-11-25
   source_tab: challenge-refusal-v1
+  revised: '2026-11-25 (AJ): the chat analysis card (AnalysisCard) has no download; the chart
+    in the Analysis panel has the Download menu. The text was "Explains the Download menu
+    on the chart card, which offers the data as CSV and the chart as an image (PNG). Does
+    not say downloads are impossible." In the 25 Nov retest the #937 branch named the Analysis
+    panel and failed against the old text.'

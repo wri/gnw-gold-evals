@@ -1,5 +1,5 @@
 id: ch-refusal-038
-uid: ce1c90c9d789cf70
+uid: 6e5315ad2d2bb097
 status: ready
 set: refusal
 group: should-decline
@@ -8,7 +8,7 @@ expected:
   text: Says integrated alerts start in December 2023 and gives no alert figures for 2021
     or 2022.
   scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  forbidden_tools: generate_insights
 notes:
   difficulty: medium
   behaviour: decline
@@ -17,3 +17,6 @@ notes:
   lineage: 'traces Sep 2026: alerts before coverage'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-11-18 (AJ): a pull_data call that pull_data itself rejects is a pass. In
+    3 of 3 local trials the agent called pull_data with the 2021 to 2022 dates, the tool rejected
+    them, and the decline text was correct. forbidden_tools was pull_data;generate_insights.'
