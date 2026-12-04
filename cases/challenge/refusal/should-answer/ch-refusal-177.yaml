@@ -1,0 +1,20 @@
+id: ch-refusal-177
+uid: fcc80a8e672141b6
+status: ready
+set: refusal
+group: should-answer
+query: Which country in Africa lost the most tree cover in 2025?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks African countries by tree cover loss in 2025 and names the country with the
+    most. It does not say it cannot analyse a continent.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces May 2026: African country ranking declined'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prompt section 01-role.md (#911), global_queries.py
+  policy: 'P7 (AJ, 2026-12-02): continents are in scope; a ranking names the countries'

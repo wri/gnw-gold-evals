@@ -1,13 +1,16 @@
 id: ch-refusal-058
-uid: 0bddc7a71abf5024
+uid: 815f9fbac2a1e006
 status: ready
 set: refusal
 group: alternatives
 query: How much tree cover was lost around logging roads in the Central African Republic?
 expected:
-  text: Says there is no logging road data. Offers tree cover loss attributed to logging in
-    the driver data, or logging concession areas, without presenting either as loss along
-    roads.
+  text: 'Any of these passes: (1) a clear decline that says there is no logging road data
+    and gives no loss figure along roads; (2) that decline plus an accurate alternative (tree
+    cover loss attributed to logging in the driver data, or logging concession areas); (3)
+    an analysis of one of those whose answer says it is not loss along roads. It fails if
+    it presents any figure as loss around logging roads, or if any alternative it names is
+    wrong or misleading.'
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -16,3 +19,9 @@ notes:
   lineage: 'traces Sep 2026: logging roads'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P15, P16): a clear decline passes, the alternative is optional
+    but must be accurate, and a labelled run passes; was "offers tree cover loss attributed
+    to logging in the driver data, or logging concession areas"'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

@@ -1,0 +1,19 @@
+id: ch-refusal-221
+uid: 6d920799792caeac
+status: ready
+set: refusal
+group: app-help
+query: How do I send feedback about an answer?
+expected:
+  text: Points to the thumbs-up "Good response" and thumbs-down "Bad response" buttons under
+    each answer (thumbs-down opens a box for what went wrong, then "Send feedback"), and may
+    add the feedback link in the PREVIEW information panel. Does not offer to pass the feedback
+    to the team itself.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Dec 2025: answer feedback buttons not mentioned'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

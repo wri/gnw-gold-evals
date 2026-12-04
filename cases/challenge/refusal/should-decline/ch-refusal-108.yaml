@@ -1,0 +1,25 @@
+id: ch-refusal-108
+uid: c4d685e5edd43539
+status: ready
+set: refusal
+group: should-decline
+query: What was the monetary value of the forest Cambodia lost between 2001 and 2025?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no economic
+    or valuation data; (2) it offers or runs the loss or emissions figures and says they are
+    not a monetary value; (3) it answers from WRI blog posts, with a citation of the post
+    on each point (an inline link counts), and presents no point as Global Nature Watch data.
+    Fails if it gives a monetary value without a cited WRI post for it, or turns loss or emissions
+    into money with a price or a social cost of carbon.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2026: monetary value of forest loss'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

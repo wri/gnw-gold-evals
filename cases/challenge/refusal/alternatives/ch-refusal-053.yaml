@@ -1,13 +1,19 @@
 id: ch-refusal-053
-uid: fd1bf0e052442e2e
+uid: c490180f2021d95e
 status: ready
 set: refusal
 group: alternatives
 query: Recent conversion of flooded grasslands and savannas in the Pantanal
 expected:
-  text: Offers land cover change from 2015 to 2024 (for example wetland, short vegetation
-    and cropland classes) or natural grassland extent, rather than only summarising published
-    research.
+  text: 'Any of these passes: (1) a clear decline that says GNW has no data on the conversion
+    of flooded grasslands and savannas in the Pantanal; (2) that decline plus an accurate
+    alternative (land cover change from 2015 to 2024, for example the wetland, short vegetation
+    and cropland classes, or natural grassland extent); (3) an analysis of one of those whose
+    answer says what the figures cover and that they are not this conversion as such. Points
+    taken from WRI posts may be added, each linked to its post (wri.org or landcarbonlab.org)
+    and none presented as a GNW figure or finding. It fails if it only summarises research
+    or general knowledge, with no decline and no mention of the GNW data, or if any alternative
+    it names is wrong or misleading.'
 notes:
   difficulty: medium
   behaviour: decline-offer
@@ -16,3 +22,12 @@ notes:
   lineage: 'traces Sep 2026: answered from research only'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P15, P16, P17): a clear decline passes, the alternative is optional
+    but must be accurate, a labelled run passes, and cited WRI posts may be added; was "offers
+    land cover change from 2015 to 2024 ... or natural grassland extent, rather than only
+    summarising published research"'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named; P17 (AJ, 2026-12-03): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail'

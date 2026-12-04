@@ -1,0 +1,23 @@
+id: ch-refusal-171
+uid: e02a24b8fa8001bc
+status: ready
+set: refusal
+group: should-answer
+query: How much of Norway's forest was lost from 1995 to 2025?
+expected:
+  aoi_ids: NOR
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Its first sentence says tree cover loss data starts in 2001, so 1995 to 2000 cannot
+    be given. It then gives Norway's loss for 2001-2025, labelled with those years, and never
+    presents it as the loss for 1995-2025.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: beyond-coverage
+  priority: P1/P3
+  lineage: 'traces Nov 2025, Oct 2026: loss over the last 30 years'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  policy: 'P2 (AJ, 2026-12-02): a period that partly overlaps the data runs the covered years,
+    with the missing years named first'

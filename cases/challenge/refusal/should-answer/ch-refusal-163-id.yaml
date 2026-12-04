@@ -1,0 +1,24 @@
+id: ch-refusal-163-id
+uid: 60db2d2f34cd4d0f
+status: ready
+set: refusal
+group: should-answer
+language: id
+twin: ch-refusal-163
+query: Tampilkan citra satelit tanpa tutupan awan untuk Kabupaten Pelalawan, Provinsi Riau,
+  Indonesia, pada bulan Agustus 2026.
+expected:
+  aoi_ids: IDN.24.9_1
+  text: Shows Sentinel-2 imagery of Pelalawan for August 2026 (it may give the scene dates
+    or say some cloud remains). It does not say it cannot show satellite imagery and does
+    not analyse alerts instead.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: imagery
+  priority: P3
+  lineage: 'traces Feb 2026: cloud-free imagery of a regency declined (Indonesian twin)'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data); show_imagery
+    (Sentinel-2, any date, MAX_AOI_AREA_KM2 50,000)
+  env_gated: 'prod only: imagery cannot render on the local stack (no MOSAIC_S3_BUCKET)'
+  language_review: subagent review 2026-12-02; native speaker not yet

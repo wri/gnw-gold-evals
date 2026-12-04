@@ -1,0 +1,21 @@
+id: ch-refusal-188
+uid: bf7fc0cb8b50d337
+status: ready
+set: refusal
+group: should-answer
+query: How did the area of cultivated grassland in North Rhine-Westphalia, Germany, change
+  between 2015 and 2024?
+expected:
+  aoi_ids: DEU.10_1
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives cultivated grassland in North Rhine-Westphalia for 2015 and 2024 (or its transitions)
+    and the change. It does not merge it into cropland or say the class is unavailable.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Apr 2026: cultivated grassland change'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

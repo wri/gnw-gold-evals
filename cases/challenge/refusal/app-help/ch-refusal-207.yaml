@@ -1,0 +1,17 @@
+id: ch-refusal-207
+uid: 9b71d1f0110a4e54
+status: ready
+set: refusal
+group: app-help
+query: Can you make the land cover layer more transparent so I can see the map under it?
+expected:
+  text: Says it cannot change how a layer is drawn and does not claim to have done it. Points
+    to the opacity control on the layer's entry in the map legend, a slider from 0% to 100%.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Sep 2026: layer said to be made more transparent by the assistant'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

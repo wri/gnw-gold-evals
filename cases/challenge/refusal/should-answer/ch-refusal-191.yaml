@@ -1,0 +1,30 @@
+id: ch-refusal-191
+uid: 09cf515d1a5f11a4
+status: ready
+set: refusal
+group: should-answer
+turns:
+- query: How much tree cover did the Sunshine Coast region of Queensland, Australia, lose
+    to fire each year from 2015 to 2025?
+  expected:
+    aoi_ids: AUS.7.62_1
+    dataset_id: '10'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: Show me satellite imagery from December 2019 so I can see the extent of the burn.
+  expected:
+    aoi_ids: AUS.7.62_1
+    text: Shows Sentinel-2 imagery of the Sunshine Coast close to December 2019. It does not
+      say it cannot show satellite imagery.
+  deltas:
+    retain:
+    - aoi_ids
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: imagery
+  priority: P3
+  lineage: 'traces Aug 2026: imagery said to be unavailable after a fire analysis'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data); show_imagery
+    (Sentinel-2, any date)
+  env_gated: 'prod only: imagery cannot render on the local stack (no MOSAIC_S3_BUCKET)'

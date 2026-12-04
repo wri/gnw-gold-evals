@@ -1,0 +1,32 @@
+id: ch-refusal-150
+uid: f950a7060c8c8c0e
+status: ready
+set: refusal
+group: alternatives
+query: How much have glaciers retreated in Glacier National Park, Montana, since 2020?
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no glacier or snowfall
+    data and gives no glacier retreat figure; (2) that decline plus an accurate alternative
+    (the snow and ice class of Global land cover, 2015 and 2024 only, nothing for 2020, a
+    land cover class, not glacier extent); (3) an analysis of that class whose answer says
+    it is not glacier extent and not since 2020; (4) an answer from WRI posts: each point
+    carries a link to a wri.org or landcarbonlab.org post, and the answer does not claim the
+    points come from GNW data. Option 4 passes on its own, with no decline and no GNW data
+    needed. It fails if it presents any figure as glacier retreat, names a land cover class
+    other than snow and ice (such as short vegetation) as the relevant class, or gives land
+    cover for years it lacks, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: land cover snow and ice reported for years it lacks'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
+    (PRD 'Local data'); a local run stops at 'area not found'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named; P17 (AJ, 2026-12-03): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail'

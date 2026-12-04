@@ -1,0 +1,19 @@
+id: ch-refusal-214
+uid: dc0159bbfd506d49
+status: ready
+set: refusal
+group: app-help
+query: My GeoJSON file won't upload. What could be wrong?
+expected:
+  text: 'Gives the app''s real rules for a GeoJSON upload: up to 1 MB, Polygon or MultiPolygon
+    features, and an area of at most 10,000 km². It may add that coordinates must be lon/lat
+    (WGS84), and that a .csv or zipped shapefile of up to 10 MB is also accepted. Does not
+    guess limits the app does not have or say uploads are impossible.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces May-Sep 2026: guessed upload limits; uploads said to be impossible'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

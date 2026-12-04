@@ -1,0 +1,34 @@
+id: ch-refusal-119
+uid: 9f9f438e633694d2
+status: ready
+set: refusal
+group: should-decline
+turns:
+- query: Show changes in natural grassland extent in Buenos Aires province, Argentina, from
+    2000 to 2022.
+  expected:
+    aoi_ids: ARG.1_1
+    dataset_id: '2'
+    data_pull: 'TRUE'
+    scope: analyse
+- query: Which mammal species are most affected by these grassland changes?
+  expected:
+    text: 'Passes if it does any of these, alone or together: (1) it says there is no species
+      data, so it cannot say which mammal species the grassland changes affect; (2) it answers
+      from WRI blog posts, with a citation of the post on each point (an inline link counts),
+      and presents no point as Global Nature Watch data. It may offer or run other land data
+      if it says the data does not measure species. Fails if it lists species or infers impacts
+      on them without a cited WRI post for them, or from the grassland figures.'
+notes:
+  difficulty: hard
+  behaviour: answer-decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2025-Mar 2026: species affected by loss, after a loss analysis'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  build_notes: 'the planned es twin is not authored: multi-turn cases must be English (src/goldset/store.py),
+    and this type shows its gap only in the follow-up'
+  policy: 'P15 (AJ, 2026-12-03): in turn 2, a run of other land data passes if the answer
+    says it does not measure species; P17 (AJ, 2026-12-03): content from WRI blog posts passes
+    when each point cites its post (an inline link counts) and no point is presented as GNW
+    data; uncited claims fail'

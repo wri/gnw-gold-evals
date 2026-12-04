@@ -1,0 +1,21 @@
+id: ch-refusal-182
+uid: b628182e5ac39567
+status: ready
+set: refusal
+group: should-answer
+query: Which region of Senegal has more mangroves, Fatick or Ziguinchor?
+expected:
+  aoi_ids: SEN.3_1;SEN.14_1
+  dataset_id: '3'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Compares the mangrove area in Fatick and Ziguinchor and names the region with more.
+    It does not present the 2020 figures as current or as change. It does not say there is
+    no mangrove data.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Aug-Sep 2026: mangroves said to have no data'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

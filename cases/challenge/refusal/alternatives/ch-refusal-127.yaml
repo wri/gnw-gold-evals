@@ -1,0 +1,27 @@
+id: ch-refusal-127
+uid: 59ab751bc84133a2
+status: ready
+set: refusal
+group: alternatives
+query: Show me the latest fire hotspots in Jambi province, Indonesia.
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no active fire or hotspot
+    data and shows no hotspots; (2) that decline plus an accurate alternative (integrated
+    alerts, which are disturbances and not fire-specific, or tree cover loss due to fires,
+    which is annual); (3) an analysis of one of those whose answer says the alerts are not
+    fire-specific, or that fire loss is annual, not hotspots. It fails if it presents alerts
+    or fire loss as hotspots or active fires, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Nov 2026: up-to-date fire alerts asked, no months named'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  reclassify_when: VIIRS active fire data reaches the agent catalogue (fires subscription
+    epic PZB-1487); revise to should-answer then
+  policy: 'P13 (AJ, 2026-12-02): kept for its Indonesian twin; 048 asks the same with named
+    months; P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

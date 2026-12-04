@@ -1,0 +1,23 @@
+id: ch-refusal-210-es
+uid: 1a04d23492128ba5
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-210
+query: No me deja subir mi archivo KML con los límites de la finca. ¿Cómo lo agrego?
+expected:
+  text: 'Says KML and KMZ files are not accepted: the upload ("Areas", then "Upload file")
+    takes .geojson, .csv or a zipped shapefile (.zip), so the KML must be converted first,
+    for example in a GIS tool. Does not describe a KML upload or claim it can read or convert
+    the file in the chat.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Mar 2026: KML upload described that the app does not accept (Spanish twin
+    of ch-refusal-210)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  language_review: subagent review 2026-12-02; native speaker not yet

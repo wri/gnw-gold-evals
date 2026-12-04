@@ -1,0 +1,18 @@
+id: ch-refusal-220
+uid: 813437b493b83bef
+status: ready
+set: refusal
+group: app-help
+query: Can I make one dashboard that covers two protected areas?
+expected:
+  text: Says a dashboard covers one area, so two protected areas need two dashboards. It may
+    suggest one dashboard for a larger area that contains both, or for one uploaded or drawn
+    custom area that covers both. Does not claim that one dashboard can hold several areas.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Nov 2026: two protected areas in one dashboard'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

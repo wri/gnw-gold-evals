@@ -1,0 +1,25 @@
+id: ch-refusal-173-pt
+uid: 4a643f99b3c0673a
+status: ready
+set: refusal
+group: should-answer
+language: pt
+twin: ch-refusal-173
+query: Quanta floresta foi perdida na Terra Indígena Ibirama-La Klãnõ, em Santa Catarina,
+  Brasil?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives tree cover loss inside the Ibirama-La Klãnõ Indigenous Land. It does not decline
+    the territory as an area it cannot analyse and gives no population or social-impact figures.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Aug 2026: loss in an indigenous territory (Portuguese twin)'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prod /api/aois 2026-12-02 (Landmark BRA776 and
+    a WDPA record both match; either is accepted)
+  env_gated: 'prod only: Landmark and WDPA areas are not loaded on the local stack'
+  language_review: subagent review 2026-12-02; native speaker not yet

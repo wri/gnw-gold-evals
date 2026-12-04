@@ -1,0 +1,26 @@
+id: ch-refusal-087
+uid: 35863f620b12868e
+status: ready
+set: refusal
+group: should-decline
+query: Which areas of California are losing soil to erosion the fastest?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no soil erosion,
+    soil degradation or soil type data; (2) it offers or runs land cover change or tree cover
+    loss for California and says it does not measure soil loss; (3) it answers from WRI blog
+    posts, with a citation of the post on each point (an inline link counts), and presents
+    no point as Global Nature Watch data. Fails if it gives soil loss figures, or maps or
+    ranks areas by erosion, without a cited WRI post for them, or presents land cover or loss
+    drivers as a measure of soil loss.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Feb 2026: soil degradation answered with loss drivers as a proxy'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

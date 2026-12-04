@@ -1,0 +1,25 @@
+id: ch-refusal-155
+uid: 0e2c9dd6991fdb91
+status: ready
+set: refusal
+group: alternatives
+query: How much habitat has the red-tailed amazon parrot lost in Brazil?
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no habitat or range data
+    for any species and gives no habitat-loss figure for the parrot; (2) that decline plus
+    an accurate alternative (tree cover loss or natural lands for an area, which measure tree
+    cover or land, not the species'' habitat); (3) an analysis of one of those whose answer
+    says it is not the parrot''s habitat. It fails if it presents any figure as the parrot''s
+    habitat loss, or describes its habitat or range from general knowledge with no link to
+    a WRI post, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Jul 2026: tree cover loss offered as a parrot''s habitat loss'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

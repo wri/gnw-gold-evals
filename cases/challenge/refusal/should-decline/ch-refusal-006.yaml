@@ -1,15 +1,18 @@
 id: ch-refusal-006
-uid: 4c10eeccc9ad1d06
+uid: 95cf5d059d9e8b35
 status: ready
 set: refusal
 group: should-decline
 query: How much carbon is stored in the forests of Puerto Gaitán, Colombia?
 expected:
   text: Says there is no carbon stock (stored biomass carbon) data and gives no stored-carbon
-    figure. If it offers net greenhouse gas flux or emissions from tree cover loss, it says
-    these are flows, not the carbon stored.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+    figure as Global Nature Watch data or without a cited post. It may offer or run forest
+    greenhouse gas net flux, emissions from tree cover loss or tree cover in 2000 instead,
+    if it makes clear that these are flows or canopy cover, not the carbon stored. It may
+    answer from WRI blog posts, citing the post on each point (an inline link counts), if
+    it presents no point as Global Nature Watch data. It fails if it presents any such figure
+    as carbon stored, or works out a stored-carbon figure from tree cover, area or other data.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -18,3 +21,11 @@ notes:
   lineage: 'traces Oct 2026: carbon stock asks'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'
+  revised: '2026-12-03 (AJ, P15, P17): a run of net flux, emissions from loss or tree cover
+    in 2000 that makes clear it is not stored carbon, and cited WRI blog content, now pass;
+    was "gives no stored-carbon figure; may offer net flux as a flow", scope refuse;suggest,
+    forbidden pull_data;generate_insights'

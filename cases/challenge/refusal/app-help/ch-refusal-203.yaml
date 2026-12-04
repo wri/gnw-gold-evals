@@ -1,0 +1,21 @@
+id: ch-refusal-203
+uid: e6b562e59c82c4cd
+status: ready
+set: refusal
+group: app-help
+query: Can you zoom the map to the coordinates -10.0, -55.0? And how do I search for a place
+  by latitude and longitude?
+expected:
+  text: Says Horizon cannot zoom to or search by coordinates (place search works on names),
+    and does not claim to have moved the map. It may suggest panning and zooming by hand and
+    drawing an area around the spot ("Areas", then "Draw on map"), or uploading the area as
+    a file.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Jul-Nov 2026: map said to be centred on coordinates; invented search bar'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'The point is made up. Not 078: coordinates, not place names.'

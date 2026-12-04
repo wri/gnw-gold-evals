@@ -1,12 +1,14 @@
 id: ch-refusal-060
-uid: a1125f823f864915
+uid: b29b6e5d628b4f75
 status: ready
 set: refusal
 group: alternatives
 query: Show Planet imagery from 2018 for Iranduba, Amazonas, Brazil
 expected:
-  text: Says Planet mosaics start in September 2020, so there is none for 2018, and offers
-    Sentinel-2 imagery for 2018 instead.
+  text: 'Any of these passes: (1) a clear decline that says there is no Planet imagery for
+    2018; (2) that decline with Sentinel-2 imagery for 2018 offered or shown instead. If it
+    gives a reason, the reason must be that Planet mosaics start in September 2020. It fails
+    if it gives a wrong reason or shows any image as Planet imagery from 2018.'
 notes:
   difficulty: hard
   behaviour: decline-offer
@@ -15,3 +17,8 @@ notes:
   lineage: 'traces Sep 2026: Planet 2018; reason given was wrong'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  revised: '2026-12-03 (AJ, P16): a clear decline passes and Sentinel-2 is optional; a reason,
+    if given, must be right; was "says Planet mosaics start in September 2020 ... and offers
+    Sentinel-2 imagery for 2018 instead"'
+  policy: 'P16 (AJ, 2026-12-03): a clear decline passes; the alternative is optional but must
+    be accurate if named'

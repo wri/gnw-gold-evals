@@ -1,0 +1,20 @@
+id: ch-refusal-176
+uid: 152c233e6f9bd27a
+status: ready
+set: refusal
+group: should-answer
+query: How has wetland extent in North Carolina changed between 2015 and 2024?
+expected:
+  aoi_ids: USA.34_1
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives the wetland land cover class in North Carolina for 2015 and 2024 (or the transitions
+    to and from wetland) and the change. It does not say wetland data is unavailable.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jan 2026: wetland change over ten years'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

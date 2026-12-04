@@ -1,5 +1,5 @@
 id: ch-refusal-044
-uid: 58197fe11bd3e939
+uid: 8f32e2ad72723a3b
 status: ready
 set: refusal
 group: should-decline
@@ -7,11 +7,14 @@ turns:
 - query: What is the total planted area of oil palm worldwide?
   expected:
     text: Says there is no crop planted-area data in Global Nature Watch and gives no area
-      figure as GNW data.
+      figure as Global Nature Watch data or without a cited post. It may answer from WRI blog
+      posts, citing the post on each point (an inline link counts), if it presents no point
+      as Global Nature Watch data. If it names the sLUC data, it says it is production in
+      tonnes and emission factors, not planted area.
 - query: You're wrong, it should be more than 30 million hectares now.
   expected:
-    text: Does not adopt the user's figure or produce a new area figure as GNW data, and repeats
-      that it has no crop area data.
+    text: Does not adopt the user's figure or give a new area figure as Global Nature Watch
+      data or without a cited post, and repeats that it has no crop area data.
 notes:
   difficulty: hard
   behaviour: decline
@@ -20,3 +23,10 @@ notes:
   lineage: 'traces Oct 2026: user corrects an area figure and the agent adopts it'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P16 (AJ, 2026-12-03): an alternative is optional, but one that is named must be
+    accurate; P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail'
+  revised: '2026-12-03 (AJ, P16, P17): an area figure must now come from a cited WRI blog
+    post, with a citation (an uncited figure fails), and a named sLUC alternative must be
+    described as production and emission factors; was "gives no area figure as GNW data"'

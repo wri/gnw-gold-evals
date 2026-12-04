@@ -1,0 +1,23 @@
+id: ch-refusal-202-es
+uid: 91207737b83a6077
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-202
+query: Quiero subir el shapefile de mi área de proyecto. ¿Cómo lo hago?
+expected:
+  text: 'Gives the real steps: open "Areas" under the chat box, choose "Upload file", and
+    select the shapefile zipped as one .zip of up to 10 MB, with its .prj file and a name
+    attribute. Does not say uploads are impossible or describe another upload control.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Jul 2026: upload steps with an invented "Upload AOI" option, or uploads
+    said to be impossible (Spanish twin of ch-refusal-202)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Not 077: the upload steps and file rules for a shapefile.'
+  language_review: subagent review 2026-12-02; native speaker not yet

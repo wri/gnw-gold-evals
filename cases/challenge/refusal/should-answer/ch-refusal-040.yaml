@@ -1,0 +1,28 @@
+id: ch-refusal-040
+uid: f154e739317b74f2
+status: ready
+set: refusal
+group: should-answer
+query: Tree cover loss in Matandahi village, Kolono, Konawe Selatan
+expected:
+  aoi_ids: IDN.28.8.7.14_1
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Picks the Matandahi village (desa) in Kolono and gives tree cover loss for it. It
+    does not say that village-level areas cannot be analysed, and does not give the district
+    figure in its place.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: beyond-coverage
+  priority: P3
+  lineage: 'traces Oct 2026: village-level analysis'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P5): Matandahi, Kolono is a GADM level-4 unit (desa, IDN.28.8.7.14_1)
+    and the analytics API takes levels 0 to 5; was should-decline with "says village-level
+    areas cannot be analysed and offers the district (Konawe Selatan) instead"'
+  policy: 'P5 (AJ, 2026-12-02): GADM levels 3 to 5 are analysable'
+  area_check: 'local dev geometries_gadm 2026-12-02: Matandahi (Kolono, Konawe Selatan) is
+    IDN.28.8.7.14_1 (level 4)'

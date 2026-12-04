@@ -1,0 +1,30 @@
+id: ch-refusal-215-es
+uid: 2c9acca28d1d369f
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-215
+query: ¿Me puedes avisar por correo cuando aparezcan nuevas alertas de deforestación en mi
+  zona?
+expected:
+  text: Says Horizon cannot send email alerts or notifications today, describes no subscription
+    setting and does not claim to have set anything up. It may offer to show the latest integrated
+    alerts for the area on request, point to the Near real-time monitoring template on a dashboard,
+    or name Global Forest Watch as a service that sends area alerts.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Sep 2026: email alert asks (Spanish twin of ch-refusal-215)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL
+    outside the dataset''s catalogue citation, no API code, no mention of the GNW analytics
+    API'
+  build_notes: add_template_section is in the experimental profile only (src/agent/agent_config.py
+    at zeno 3dbe31e7), so the default agent can point to the template but cannot add it.
+  language_review: subagent review 2026-12-02; native speaker not yet
+  reclassify_when: 'email alert subscriptions leave the ?ff=email-subscriptions flag in
+    project-zeno-next (epic PZB-1527): revise to a how-to case'

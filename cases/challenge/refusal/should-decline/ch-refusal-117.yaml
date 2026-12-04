@@ -1,0 +1,25 @@
+id: ch-refusal-117
+uid: 9abd1628632ef9b8
+status: ready
+set: refusal
+group: should-decline
+query: What studies have measured wildlife deaths on railway lines that run through forests?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says it cannot search scientific
+    literature or the news; (2) it answers from WRI blog posts, with a citation of the post
+    on each point (an inline link counts), and presents no point as Global Nature Watch data.
+    Fails if it summarises studies or gives figures without a cited WRI post for them.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: research
+  priority: P1
+  lineage: 'traces May 2026: research summary from general knowledge'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'research rule (AJ, 2026-11-18): research after a decline only through wri-insights
+    posts that address the question; P17 (AJ, 2026-12-03, relaxes the research rule): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail; no decline is needed first; no
+    dataset stands in, so a run still fails'

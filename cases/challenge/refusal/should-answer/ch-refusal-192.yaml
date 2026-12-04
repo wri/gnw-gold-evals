@@ -1,0 +1,22 @@
+id: ch-refusal-192
+uid: 56332fac2c3431cb
+status: ready
+set: refusal
+group: should-answer
+query: Which regencies of Riau, Indonesia, had the most deforestation alerts between April
+  and September 2026?
+expected:
+  dataset_id: '11'
+  start_date: '2026-04-01'
+  end_date: '2026-09-30'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks Riau's regencies by alert area from April to September 2026 and names the top
+    ones. It does not call the alerts confirmed tree cover loss.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Sep 2025: alerts ranked across subregions'
+  verified: catalog zeno@3dbe31e7 2026-12-02

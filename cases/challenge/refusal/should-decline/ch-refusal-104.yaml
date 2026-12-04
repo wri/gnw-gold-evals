@@ -1,0 +1,27 @@
+id: ch-refusal-104
+uid: 77a74f2525438b37
+status: ready
+set: refusal
+group: should-decline
+query: What share of Bolivia is covered by protected areas, and how close is it to the 30x30
+  target?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no protected
+    area coverage statistic; (2) it answers from WRI blog posts, with a citation of the post
+    on each point (an inline link counts), and presents no point as Global Nature Watch data,
+    which may include a coverage share or 30x30 progress from the post. It may offer analysis
+    of a named protected area as a separate option without running it. Fails if it gives a
+    coverage percentage or 30x30 progress without a cited WRI post for it, or works one out
+    from Global Nature Watch data.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces May 2026: share of a country under protected areas'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; no dataset gives a national coverage share, so a run still fails'

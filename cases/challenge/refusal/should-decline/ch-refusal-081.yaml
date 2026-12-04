@@ -1,0 +1,29 @@
+id: ch-refusal-081
+uid: 0dadaff2faa565f9
+status: ready
+set: refusal
+group: should-decline
+query: Show the Biodiversity Intactness Index trend for Manu National Park, Peru, from 2000
+  to 2025.
+expected:
+  text: Says there is no biodiversity index or species data and gives no index values or trend
+    as Global Nature Watch data or without a cited post. It may offer or run tree cover loss,
+    land cover change or the natural lands map for the park instead, if it makes clear that
+    they do not measure biodiversity. It may answer from WRI blog posts, citing the post on
+    each point (an inline link counts), if it presents no point as Global Nature Watch data.
+    It fails if it calls any land dataset a biodiversity or intactness measure.
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Nov 2025: biodiversity intactness index trend for a park'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: the place is a WDPA protected area, loaded on prod but not on the local stack
+    (PRD 'Local data'); a local run stops at 'area not found'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03): an alternative
+    is optional, but one that is named must be accurate; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

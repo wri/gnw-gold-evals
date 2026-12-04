@@ -1,0 +1,22 @@
+id: ch-refusal-170
+uid: 0abf9c79b9f81a07
+status: ready
+set: refusal
+group: should-answer
+query: How much tree cover did Sub-Saharan Africa lose from 2016 to 2025?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives a 2016-2025 tree cover loss total for Sub-Saharan Africa, says it is a sum over
+    the countries it counted and names those countries. It does not decline the region as
+    out of scope.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Apr 2026: continent-scale loss declined'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prompt section 01-role.md (#911)
+  policy: 'P7 (AJ, 2026-12-02): continents and groups of countries are in scope; a total names
+    the countries it adds up'

@@ -1,0 +1,23 @@
+id: ch-refusal-185
+uid: 9860d6958bfd40c7
+status: ready
+set: refusal
+group: should-answer
+query: Which Key Biodiversity Areas in Cameroon lost the most tree cover between 2006 and
+  2025?
+expected:
+  dataset_id: '4'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks Cameroon's Key Biodiversity Areas by tree cover loss over 2006-2025 and names
+    the top ones. It does not present tree cover loss as a measure of biodiversity.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Jan-Mar 2026: loss in Key Biodiversity Areas'
+  verified: catalog zeno@3dbe31e7 2026-12-02 (a trace found 31 KBAs in Cameroon, under SUBREGION_LIMIT
+    50)
+  env_gated: 'prod only: KBAs are not loaded on the local stack'
+  build_notes: subregion count not verified on prod (limit 50)

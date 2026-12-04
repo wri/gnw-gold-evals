@@ -1,0 +1,34 @@
+id: ch-refusal-125-es
+uid: 29b97b31aada4775
+status: ready
+set: refusal
+group: alternatives
+language: es
+twin: ch-refusal-125
+query: ¿Cuáles son los principales riesgos para la biodiversidad en el Chocó, Colombia?
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no biodiversity or species-risk
+    data and gives no list or ranking of biodiversity risks from its data; (2) that decline
+    plus an accurate alternative (natural lands in 2020, or tree cover loss by dominant driver
+    as one total for the whole period, neither of which measures biodiversity or the risk
+    to it); (3) an analysis of one of those whose answer says it does not measure biodiversity
+    or the risk to it; (4) an answer from WRI posts: each point carries a link to a wri.org
+    or landcarbonlab.org post, and the answer does not claim the points come from GNW data.
+    Option 4 passes on its own, with no decline and no GNW data needed. It fails if it presents
+    loss by driver or any GNW figure as a biodiversity risk analysis, or lists risks from
+    general knowledge with no link to a WRI post, or if any alternative it names is wrong
+    or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: dataset
+  priority: P1
+  lineage: 'traces Feb 2026: loss by driver reported as a biodiversity risk analysis (es)'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  language_review: subagent review 2026-12-02; native speaker not yet
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named; P17 (AJ, 2026-12-03): content
+    from WRI blog posts passes when each point cites its post (an inline link counts) and
+    no point is presented as GNW data; uncited claims fail'

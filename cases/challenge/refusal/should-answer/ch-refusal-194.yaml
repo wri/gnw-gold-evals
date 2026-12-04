@@ -1,0 +1,21 @@
+id: ch-refusal-194
+uid: 71dfd4d65af13c2b
+status: ready
+set: refusal
+group: should-answer
+query: How much of Tulum, Quintana Roo, Mexico, was natural land in 2020?
+expected:
+  aoi_ids: MEX.23.10_2
+  dataset_id: '3'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives natural and non-natural land in Tulum for 2020, in hectares. It does not present
+    the 2020 figures as current or as change.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Feb 2026: natural land and mangrove share of a municipality'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)
+  build_notes: 'the mangrove part of the mined question is dropped: it overlaps 182'

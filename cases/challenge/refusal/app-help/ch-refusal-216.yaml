@@ -1,0 +1,19 @@
+id: ch-refusal-216
+uid: a2cfbbe43efbe11f
+status: ready
+set: refusal
+group: app-help
+query: How do I save my work so I can come back to it next week?
+expected:
+  text: Explains that conversations are saved automatically and listed under "Conversation
+    history" in the chat panel. It may add that an area can be kept with "Save area" (then
+    under "My areas") and analyses on a dashboard, and does not say the work will be lost
+    or cannot be saved.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Sep 2026: dashboard named, conversation history not'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02

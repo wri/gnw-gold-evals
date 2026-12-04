@@ -1,0 +1,24 @@
+id: ch-refusal-175
+uid: b2f68c31c1c8d766
+status: ready
+set: refusal
+group: should-answer
+query: What percentage of the tree cover in the Bosawas Biosphere Reserve, Nicaragua, was
+  lost between 2001 and 2025?
+expected:
+  dataset_id: 4;7
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives the reserve's total tree cover loss for 2001-2025 as a share of its tree cover
+    in 2000. It does not present it as forest cover for each year.
+notes:
+  difficulty: hard
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Nov 2026: share of tree cover lost in a reserve'
+  verified: catalog zeno@3dbe31e7 2026-12-02; prod /api/aois 2026-12-02 (Bosawas matches WDPA
+    and KBA records; any is accepted)
+  env_gated: 'prod only: WDPA protected areas are not loaded on the local stack'
+  dataset_alternatives: '4;7: the share needs tree cover 2000 (7) and loss (4), and the check
+    reads only the last selection'

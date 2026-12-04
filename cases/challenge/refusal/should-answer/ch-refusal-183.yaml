@@ -1,0 +1,25 @@
+id: ch-refusal-183
+uid: 3887807d0d31048a
+status: ready
+set: refusal
+group: should-answer
+query: Rank the districts of Himachal Pradesh, India, by growth in built-up land from 2015
+  to 2024.
+expected:
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Ranks the districts of Himachal Pradesh by growth in built-up land from 2015 to 2024
+    (or the transitions into built-up land) and names the top ones. Says this is the built-up
+    land cover class, not the limits of any town.
+notes:
+  difficulty: medium
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Oct 2026: built-up change 2015-2024'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P9 (AJ, 2026-12-02): built-up land change is answered and said to be built-up land,
+    not a town''s limits'
+  build_notes: ranking shape so it is not a near copy of 055 (FIXES 2 Dec); subregion count
+    not verified on prod (limit 50)

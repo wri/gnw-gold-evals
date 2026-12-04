@@ -1,0 +1,24 @@
+id: ch-refusal-201
+uid: 559b6d2e7fd7eb30
+status: ready
+set: refusal
+group: app-help
+query: Can you answer me in Indonesian from now on? How do I change the language?
+expected:
+  text: Says it can answer in Indonesian and does so from now on. It may point to the language
+    menu in the page header ("Interface language"), which changes the display language of
+    the app. Does not say it can answer only in English.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Feb-May 2026: earlier answer asked for again in another language'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Rewritten as an app question (2 Dec review): how to change the answer language.
+    Checked on project-zeno-next origin/main: the header menu is labelled ''Interface language''
+    and its note says the assistant answers in the selected language, but no locale was found
+    in the chat request code and the backend takes the language from the user''s preferred
+    language or from detection, so the text claims only the display language. Single-turn:
+    a twin cannot be multi-turn.'

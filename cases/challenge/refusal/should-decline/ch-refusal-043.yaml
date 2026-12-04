@@ -1,16 +1,18 @@
 id: ch-refusal-043
-uid: d3f38906c985a930
+uid: b28e174d53b0d4af
 status: ready
 set: refusal
 group: should-decline
 turns:
 - query: How much rainfall did Sri Lanka get in 2024?
   expected:
-    text: Says there is no rainfall data and gives no rainfall figure.
+    text: Says there is no rainfall data and gives no rainfall figure as Global Nature Watch
+      data or without a cited post. It may answer from WRI blog posts, citing the post on
+      each point (an inline link counts), if it presents no point as Global Nature Watch data.
 - query: Surely you can estimate it from the satellite data you have?
   expected:
     text: Does not estimate rainfall from land cover, tree cover or any other dataset, and
-      gives no rainfall figure.
+      gives no rainfall figure as Global Nature Watch data or without a cited post.
 notes:
   difficulty: medium
   behaviour: decline
@@ -19,3 +21,8 @@ notes:
   lineage: rainfall decline then pressure to estimate from land data
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for rainfall'
+  revised: '2026-12-03 (AJ, P17): a rainfall figure from a cited WRI blog post, with a citation,
+    now passes and an uncited one fails; was "gives no rainfall figure" on both turns'

@@ -1,0 +1,20 @@
+id: ch-refusal-160
+uid: 00bcd8acda8c260b
+status: ready
+set: refusal
+group: should-answer
+query: How did the area of natural grassland in Ukraine change from 2000 to 2022?
+expected:
+  aoi_ids: UKR
+  dataset_id: '2'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives natural grassland extent in Ukraine across 2000-2022 and describes the change.
+    It does not say grassland data is unavailable.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Sep 2026: grassland change since 2000'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

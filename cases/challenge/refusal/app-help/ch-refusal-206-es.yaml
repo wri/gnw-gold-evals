@@ -1,0 +1,24 @@
+id: ch-refusal-206-es
+uid: 94ccf6b00bc0030c
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-206
+query: ¿Cómo puedo obtener los gráficos y los datos en formato Excel?
+expected:
+  text: Says there is no Excel (.xlsx) export, but "Data (CSV)" in the chart's Download menu
+    opens in Excel and "Chart image (PNG)" saves the chart. Does not invent another export
+    format, such as JSON.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Sep 2025: Excel export (an invented JSON option; Excel said to be impossible)
+    (Spanish twin of ch-refusal-206)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'Not 071: a format the app does not offer. Single-turn: the English exemplar''s
+    earlier turn (how to download the results) would copy 071.'
+  language_review: subagent review 2026-12-02; native speaker not yet

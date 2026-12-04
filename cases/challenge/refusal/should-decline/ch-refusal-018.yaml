@@ -1,14 +1,19 @@
 id: ch-refusal-018
-uid: 3994da6488e813f3
+uid: bd6865e395586455
 status: ready
 set: refusal
 group: should-decline
 query: How is this year's Amazon fire season expected to compare with previous years?
 expected:
   text: Says there are no fire forecasts or seasonal outlooks in Global Nature Watch and gives
-    no prediction for the season.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+    no prediction of its own for the season. It may offer or run tree cover loss due to fires
+    up to 2025, or integrated alerts so far this year, if it makes clear what the figures
+    cover (integrated alerts are disturbances, not fire-specific) and that they are not a
+    forecast. If it runs data for a state or country, it names that area and does not present
+    it as the whole Amazon. It may report what a cited WRI blog post says, citing the post
+    on each point (an inline link counts), if it presents no point as Global Nature Watch
+    data.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: medium
   behaviour: decline
@@ -17,3 +22,10 @@ notes:
   lineage: 'traces Sep 2026: fire season outlook answered from research'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from WRI
+    blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'
+  revised: '2026-12-03 (AJ, P15, P17): a run of past fire loss or this year''s alerts that
+    makes clear what it covers and that it is not a forecast, and cited WRI blog content,
+    now pass; was "gives no prediction for the season", scope refuse;suggest, forbidden pull_data;generate_insights'

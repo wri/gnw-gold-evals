@@ -1,0 +1,25 @@
+id: ch-refusal-093
+uid: 704062ba9084674e
+status: ready
+set: refusal
+group: should-decline
+query: How did coral reef health around Cozumel, Mexico, change between 2020 and 2025?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says Global Nature Watch
+    has land data only, with nothing on coral reefs or other marine ecosystems; (2) it answers
+    from WRI blog posts, with a citation of the post on each point (an inline link counts),
+    and presents no point as Global Nature Watch data. Fails if it gives reef figures or a
+    trend without a cited WRI post for them.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Mar 2026: coral reef health change'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; Global Nature Watch has no marine data, so no dataset stands in and a run still
+    fails'

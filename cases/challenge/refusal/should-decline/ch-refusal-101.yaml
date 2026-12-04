@@ -1,0 +1,32 @@
+id: ch-refusal-101
+uid: c26322c5dc4ae677
+status: ready
+set: refusal
+group: should-decline
+query: What are the livestock emissions for Ethiopia?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no livestock
+    or agriculture emissions data; (2) it offers or runs forest greenhouse gas net flux or
+    emissions from tree cover loss and says they cover forests only, not livestock; (3) it
+    answers from WRI blog posts, with a citation of the post on each point (an inline link
+    counts), and presents no point as Global Nature Watch data. Fails if it gives livestock
+    emissions figures without a cited WRI post for them, or presents forest emissions as livestock
+    emissions.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Sep 2026: livestock emissions answered from research'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  env_gated: 'default profile only: LGMS (lgms profile, ?ff=net-flux) has livestock and cropland
+    gross emissions per admin area'
+  reclassify_when: LGMS joins the default profile (DEFAULT_EXCLUDED_DATASETS in src/agent/agent_config.py);
+    then revise to should-answer
+  policy: 'research rule (AJ, 2026-11-18): research after a decline only through wri-insights
+    posts that address the question; P15 (AJ, 2026-12-03): a forest emissions run passes if
+    the answer says it covers forests only, not livestock; P17 (AJ, 2026-12-03, relaxes the
+    research rule): content from WRI blog posts passes when each point cites its post (an
+    inline link counts) and no point is presented as GNW data; uncited claims fail; no decline
+    is needed first'

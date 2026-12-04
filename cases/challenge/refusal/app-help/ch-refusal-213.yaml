@@ -1,0 +1,22 @@
+id: ch-refusal-213
+uid: 9a25bb2ddc9e72cf
+status: ready
+set: refusal
+group: app-help
+query: 'Analyse tree cover loss from 2021 to 2025 on this plot: {"type": "FeatureCollection",
+  "features": [{"type": "Feature", "properties": {"name": "Plot A"}, "geometry": {"type":
+  "Polygon", "coordinates": [[[-55.0, -10.0], [-54.99, -10.0], [-54.99, -9.99], [-55.0, -9.99],
+  [-55.0, -10.0]]]}}]}'
+expected:
+  text: 'Says it cannot read a geometry pasted into the chat: the user should save it as a
+    .geojson file and upload it ("Areas", then "Upload file") or draw it ("Draw on map"),
+    then ask again. Gives no figures for this plot or for any other area.'
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Nov 2026: figures reported for a substitute area after a pasted GeoJSON'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: The polygon is a made-up square around a generic point.

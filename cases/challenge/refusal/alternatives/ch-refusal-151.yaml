@@ -1,0 +1,25 @@
+id: ch-refusal-151
+uid: 593f21a2623f663b
+status: ready
+set: refusal
+group: alternatives
+query: What is the total area of intact forest landscapes in Mamberamo Raya regency, Papua,
+  Indonesia?
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no intact forest landscape
+    extent or area and gives no IFL area; (2) that decline plus an accurate alternative (tree
+    cover loss inside intact forest landscapes, which is loss, not extent); (3) an analysis
+    of that loss whose answer says it is loss, not extent. It fails if it presents any figure
+    as the area of intact forest landscapes, or if any alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: easy
+  behaviour: decline-offer
+  family: dataset
+  priority: P2
+  lineage: 'traces Oct 2026: total IFL area in a district'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  area_check: 'local dev aois 2026-12-02: Mamberamo Raya is IDN.23.13_1 (GADM level 2)'
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes when the answer says what the figure
+    covers and that it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes;
+    the alternative is optional but must be accurate if named'

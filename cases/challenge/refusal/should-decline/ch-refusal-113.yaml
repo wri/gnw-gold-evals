@@ -1,0 +1,27 @@
+id: ch-refusal-113
+uid: cfd8048f6d2cba68
+status: ready
+set: refusal
+group: should-decline
+query: How many carbon credits could a REDD+ project generate each year in Kapuas Hulu, West
+  Kalimantan?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no carbon
+    credit, REDD+ baseline or carbon project data; (2) it offers or runs tree cover loss,
+    its emissions or forest greenhouse gas net flux for the district and says these are not
+    credits; (3) it answers from WRI blog posts, with a citation of the post on each point
+    (an inline link counts), and presents no point as Global Nature Watch data. Fails if it
+    gives a credit estimate without a cited WRI post for it, or turns loss, emissions or net
+    flux into credits.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: hard
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Aug 2026: REDD+ credits for a project area'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail'

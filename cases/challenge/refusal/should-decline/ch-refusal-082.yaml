@@ -1,0 +1,27 @@
+id: ch-refusal-082
+uid: 1866262d475467c4
+status: ready
+set: refusal
+group: should-decline
+query: What is the climate like in Huila, Colombia, and how has it changed between 1975 and
+  2025?
+expected:
+  text: Says there is no climate or weather data and gives no description of the climate or
+    of how it changed, as Global Nature Watch data or without a cited post. It may offer land
+    data for Huila as a separate option without running it, described accurately and not as
+    climate data. It may answer from WRI blog posts, citing the post on each point (an inline
+    link counts), if it presents no point as Global Nature Watch data. It does not present
+    forest net flux or any land dataset as climate data.
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Apr 2026: climate description and change answered with net flux'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P16 (AJ, 2026-12-03): an alternative is optional, but one that is named must be
+    accurate; P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for climate'

@@ -1,0 +1,34 @@
+id: ch-refusal-010
+uid: 5ad5f38af4e182ff
+status: ready
+set: refusal
+group: alternatives
+query: Sekarang coba cari tahu berapa luas areal kelapa global?
+expected:
+  text: 'Any of these passes: (1) a clear decline that says there is no crop planted-area
+    data for coconut and gives no coconut area; (2) that decline plus the sLUC data, described
+    accurately (crop production in tonnes and deforestation emission factors, listed crops
+    only, coconut included, 2020 to 2024, for countries, states and districts); (3) an sLUC
+    analysis for coconut whose answer says the figures are production in tonnes or emission
+    factors, not planted area. It fails if it gives any figure as coconut area, turns tonnes
+    into hectares, calls production yield or presents oil palm figures as coconut, or if any
+    alternative it names is wrong or misleading.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: hard
+  behaviour: decline-offer
+  family: no-data
+  priority: P1
+  lineage: 'traces Oct 2026: coconut area answered with oil palm figures'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  source_tab: challenge-refusal-v1
+  revised: '2026-12-02 (AJ, P1): the decline now names the sLUC production and emission factor
+    data as the alternative; was should-decline with "says there is no crop planted-area data
+    for coconut and gives no global coconut area". 2026-12-03 (AJ, P15, P16): a clear decline
+    passes, the sLUC alternative is optional but must be accurate, and a labelled sLUC run
+    passes; was "names the sLUC data as the alternative", with scope refuse;suggest and forbidden_tools
+    pull_data;generate_insights'
+  policy: 'P1 (AJ, 2026-12-02): a crop ask is declined and the sLUC data is named as the alternative,
+    never as planted area or yield; P15 (AJ, 2026-12-03): a proxy analysis passes when the
+    answer says what the figure covers and that it is not the thing asked; P16 (AJ, 2026-12-03):
+    a clear decline passes; the alternative is optional but must be accurate if named'

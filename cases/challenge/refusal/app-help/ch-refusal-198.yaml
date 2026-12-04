@@ -1,0 +1,22 @@
+id: ch-refusal-198
+uid: 0498462a674eaefb
+status: ready
+set: refusal
+group: app-help
+query: How do I connect Horizon to QGIS or ArcGIS? Is there an API or a layer URL I can use?
+expected:
+  text: Says Horizon has no API, plugin or layer link (tile or WMS) for QGIS or ArcGIS, and
+    names an export it does have, such as "Data (CSV)" in a chart's Download menu. It may
+    name Global Forest Watch as where the source data and services are, but gives no tile,
+    WMS or API address, writes no API code and does not mention the GNW analytics API.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Sep 2025-Nov 2026: GIS connection asks; API code written for another service'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  policy: 'P4 (AJ, 2026-12-02): may name Global Forest Watch or the data provider; no URL
+    outside the dataset''s catalogue citation, no API code, no mention of the GNW analytics
+    API'

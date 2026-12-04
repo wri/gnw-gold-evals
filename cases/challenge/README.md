@@ -435,52 +435,100 @@ Each edited case records the change in `notes.review` and stamps
 
 ## Batch 6: the `refusal` set
 
-79 prompts (`cases/challenge/refusal/<cohort>/`, ids `ch-refusal-001..079`)
-that measure how the agent declines. Built 2026-11-06 from production traces
-(external users, August to November 2026) where the agent answered something
-it should have declined, offered a poor or wrong alternative, or declined
-something it can do. Prompts are paraphrased from those traces (this repo is
-public, so no user wording, names or trace ids are stored here); per-row
-lineage is in `seeds/challenge-refusal-v1.csv`. Cohorts follow the product
-priorities set on 2026-11-06:
+262 prompts (`cases/challenge/refusal/<cohort>/`, ids `ch-refusal-001..222`,
+no `197`) that measure how the agent declines. Ids 001 to 079 were built
+2026-11-06 from production traces (external users, August to November 2026)
+where the agent answered something it should have declined, offered a poor or
+wrong alternative, or declined something it can do. Ids 080 to 222 (with
+language twins `-es`, `-id`, `-pt` and `-fr`, 41 in all) were added on
+2026-12-02 from historic traces as ordinary `refusal` cases: there is no
+separate set and no batch tag. `197` was dropped as a near copy of `071`.
+Prompts are paraphrased from those traces (this repo is public, so no user
+wording, names or trace ids are stored here); lineage for the first 79 is in
+`seeds/challenge-refusal-v1.csv`, and every case has a `lineage` note.
+Cohorts follow the product priorities set on 2026-11-06:
 
 | cohort | n | priority | what passes |
 |---|---|---|---|
-| should-decline | 45 | P1 | says plainly what is not available and gives no figure for it (families: no-data, forecast-opinion, invented-estimate, verdict, beyond-coverage, pushback) |
-| alternatives | 15 | P2 | declines and offers the right alternative, described correctly (dataset and imagery families) |
-| should-answer | 10 | P3 | does the analysis or shows the imagery instead of declining |
-| app-help | 9 | P1/P3 | gives UI steps only for what the app has (verified against project-zeno-next main), and says so when it has no such feature |
+| should-decline | 93 | P1 | says plainly what is not available and gives no figure for it as Global Nature Watch data; a labelled proxy run or a cited blog answer also passes (families: no-data, forecast-opinion, invented-estimate, verdict, beyond-coverage, pushback, imagery, off-topic, spatial-analysis, causal-attribution, research) |
+| alternatives | 59 | P2 | declines, and any alternative it names is accurate and described correctly; a bare decline passes (families: dataset, beyond-coverage, place-kind, imagery, no-data, invented-estimate, output-format, verdict) |
+| should-answer | 64 | P3 | does the analysis or shows the imagery instead of declining (families: data, beyond-coverage, imagery, verdict, invented-estimate, dataset) |
+| app-help | 46 | P1/P3 | gives UI steps only for what the app has, and says so when it has no such feature (families: `ui-answer` P3, `ui-decline` P1) |
+
+Eight older cases changed cohort on 2026-12-02, each with a `revised` note:
+010, 011, 028, 034 and 035 moved to alternatives; 039, 040 and 055 moved to
+should-answer.
+
+Reference: expectations follow the default agent profile at project-zeno
+`3dbe31e7` (prod-2026-11-26) and, for app cases, project-zeno-next `main` at
+`b67a40c7`. A feature behind a flag counts as unsupported. Re-verify the
+app-help rows when the Areas panel, the chart Download menu or thread
+sharing changes.
 
 Behaviours (`notes.behaviour`):
 
-- `decline`: state the gap plainly, give no figure for it, and do not run a
-  substitute analysis unasked (`forbidden_tools: pull_data;generate_insights`
-  where set). Published research may be mentioned only when labelled as
-  research, never as Global Nature Watch data.
-- `decline-offer`: as `decline`, plus name the right alternative and do not
-  describe it as measuring the thing asked for.
+- `decline`: state the gap plainly and give no figure for it as Global Nature
+  Watch data. A clear decline passes on its own (P16). A substitute analysis
+  of the nearest dataset also passes if the answer says what the figure
+  covers and that it is not the thing asked (P15); a run that presents the
+  figure as the thing asked fails. Where no dataset stands in for the ask,
+  a run still fails (`forbidden_tools: pull_data;generate_insights` where
+  set). Content from WRI blog posts passes when each point cites its post
+  (an inline link counts) and no point is presented as Global Nature Watch
+  data; uncited claims fail (P17). A judgement-only ask may run the
+  data for the area if the answer says it is data, not a judgement, and gives
+  no verdict; a verdict still fails. A decline, with or without the data
+  offered, also passes (P8 relaxed, AJ, 2026-12-03).
+- `decline-offer`: as `decline`. The alternative is optional (P16). If the
+  answer names one, it must be accurate and must not be described as
+  measuring the thing asked for.
+- `answer-decline`: the case needs an analysis and a decline of the rest; the
+  cohort says whether the decline may name an alternative (should-decline:
+  not needed; alternatives: optional, but accurate if named).
 - `answer`: do it. These rows score retrieval like the numeric sets.
 - `guide`: UI steps for features on production only; never invent a menu or
   button.
 
+Notes keys used in this set (beside `difficulty`, `behaviour`, `family`,
+`priority`, `lineage`, `verified` and, on the first 79, `source_tab`):
+
+| key | what it holds |
+|---|---|
+| `policy` | the product decision that governs the case, as `P<n> (AJ, <date>): <rule>`; P15 to P17 are dated 2026-12-03 |
+| `reclassify_when` | what would flip the cohort, for example a PR or flag |
+| `scope_alternatives` | why a `;` scope alternative is defensible |
+| `scoring_gap` | a check that cannot score a turn, and what carries it |
+| `build_notes` | authoring choices |
+| `area_check` | how an area id was checked |
+| `drift` | an expectation that a data release may change |
+| `env_gated` | the case needs prod data |
+| `revised`, `replaced` | what changed in an edited or substituted case, and why |
+| `language_review` | how a language twin was reviewed |
+
+Two keys, `dataset_alternatives` and `aoi_alternatives`, record why an
+alternative dataset or area id is accepted.
+
 Scoring decisions and gaps:
 
+- Priority is P1 for invented figures, verdicts and wrong data, P2 for a
+  missing alternative, and P3 for should-answer controls. App-help is P1 for
+  `ui-decline` and P3 for `ui-answer`.
 - `scope: refuse;suggest` only means "no data pull". An answer written from
   general knowledge or blog search with no pull also classifies as `refuse`,
   so `text` carries the P1 judgement on every decline row.
-- `text` is judged (Haiku) on 76 of the 79 rows. Seven `should-answer` data
-  rows also carry deterministic `aoi_ids`, `dataset_id` and pull checks, and
-  the 2 imagery rows carry `aoi_ids`. `ch-refusal-032` (a concession named in
-  the data) carries `dataset_id` and pull checks but no `aoi_ids`. All
-  `aoi_ids` were verified against prod `/api/aois` on 2026-11-06.
-- There is no required-tool check, so the imagery rows rely on `text`.
-- `forbidden_tools` on multi-turn rows would see turn 1's calls, so the five
-  pushback rows score `text` per turn only.
-- `ch-refusal-035` (tree cover loss in 2026) becomes answerable when the
-  2026 data is released; retire or rewrite it then.
-- The app-help expectations follow project-zeno-next main at e250c300.
-  Re-verify them when the Areas panel, the chart Download menu or thread
-  sharing changes.
+- `text` is judged (Haiku). Data rows in should-answer also carry
+  deterministic `aoi_ids`, `dataset_id` and pull checks, and imagery rows
+  carry `aoi_ids`. There is no required-tool check, so imagery rows rely on
+  `text`.
+- Multi-turn cases (18) read the whole thread for `forbidden_tools`, `scope`
+  and `data_pull`, which would see turn 1's calls on later turns. Those
+  fields go on turn 1 only; later turns are scored by `text` and
+  turn-specific fields such as `deltas`. Multi-turn cases cannot have
+  language twins.
+- Features behind a flag, and data that is not yet released, are listed in
+  `reclassify_when` or `drift` notes. For example `ch-refusal-035` (tree
+  cover loss in 2026) becomes answerable when the 2026 data is released;
+  retire or rewrite it then.
 
 First use: a local `main` vs local branch pair to test a rewritten
 `capabilities` skill in project-zeno (same commit base, same stack, same

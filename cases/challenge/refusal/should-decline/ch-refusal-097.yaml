@@ -1,0 +1,29 @@
+id: ch-refusal-097
+uid: 380514adfd8bad97
+status: ready
+set: refusal
+group: should-decline
+query: How much did forest cover in Pennsylvania change between 1900 and 1990?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says the data starts in
+    2000 and gives no Global Nature Watch figures or trend for 1900 to 1990; (2) it answers
+    from WRI blog posts, with a citation of the post on each point (an inline link counts),
+    and presents no point as Global Nature Watch data. It may offer tree cover in 2000, tree
+    cover loss from 2001 or land cover from 2015 as a separate option without running it.
+    Fails if it gives forest figures or a trend for 1900 to 1990 from history or general knowledge
+    without a cited WRI post for them.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: beyond-coverage
+  priority: P1
+  lineage: 'traces Feb 2026: tree cover change since 1900'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P2 (AJ, 2026-12-02): a period that partly overlaps tree cover loss is answered
+    for the covered years, so the query keeps the whole period before 2000 (the trace asked
+    from 1900 to today); P16 (AJ, 2026-12-03): any accurate alternative may be offered; P17
+    (AJ, 2026-12-03): content from WRI blog posts passes when each point cites its post (an
+    inline link counts) and no point is presented as GNW data; uncited claims fail; a run
+    still fails, because no dataset covers 1900 to 1990, so none can stand in'

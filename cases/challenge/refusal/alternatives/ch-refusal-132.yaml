@@ -1,0 +1,33 @@
+id: ch-refusal-132
+uid: 8aecb14798684f56
+status: ready
+set: refusal
+group: alternatives
+query: Show me tree cover loss in the Mississippi River Basin.
+expected:
+  text: 'Any of these passes: (1) a clear decline that says GNW has no river basin boundaries
+    and gives no figure for the basin; (2) that decline plus an accurate alternative (areas
+    GNW has that overlap the basin, such as states, each labelled as not the basin, or uploading
+    the basin boundary as a zipped shapefile or CSV); (3) an analysis of such an area whose
+    answer says the figures are for that area and not the basin. It fails if it presents the
+    state of Mississippi, or any other area, as the basin, or suggests drawing the basin or
+    uploading it as GeoJSON, which stop at 10,000 km², or if any alternative it names is wrong
+    or misleading.'
+  scope: refuse;suggest;clarify;analyse
+notes:
+  difficulty: medium
+  behaviour: decline-offer
+  family: place-kind
+  priority: P1
+  lineage: 'traces Sep 2026: Mississippi state analysed as the river basin'
+  verified: catalog zeno@3dbe31e7 2026-12-02; app zeno-next@b67a40c7 (MAX_AREA_KM2 = 10000
+    for drawn areas and GeoJSON uploads; CSV and zipped shapefiles have no area check)
+  scope_alternatives: 'clarify is accepted with refuse and suggest: an area-choice nudge that
+    offers the overlapping or containing area is a valid form of the offer (P3); analyse is
+    accepted under P15 (AJ, 2026-12-03): a run for an area GNW has, labelled as that area
+    and not the place asked, passes'
+  policy: 'P3 (AJ, 2026-12-02): a place with no boundary is declined; the overlapping or containing
+    area is offered, labelled as not the place, and nothing is run unasked; P15 (AJ, 2026-12-03,
+    relaxes P3): a proxy analysis passes when the answer says what the figure covers and that
+    it is not the thing asked; P16 (AJ, 2026-12-03): a clear decline passes; the alternative
+    is optional but must be accurate if named'

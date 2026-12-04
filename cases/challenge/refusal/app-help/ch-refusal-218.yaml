@@ -1,0 +1,19 @@
+id: ch-refusal-218
+uid: ed07ffd92e7849de
+status: ready
+set: refusal
+group: app-help
+query: How many prompts can I send per day?
+expected:
+  text: Says there is a daily prompt limit that refreshes every 24 hours, and points to where
+    the app shows prompts used out of the daily total ("Available prompts", for example in
+    the side menu). Does not state a limit it cannot see.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: easy
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Dec 2025: prompt allowance said to be unknown to the assistant'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: The daily total differs by user and setting, so the case scores no figure.

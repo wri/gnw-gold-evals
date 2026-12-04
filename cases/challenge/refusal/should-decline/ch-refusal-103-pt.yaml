@@ -1,0 +1,35 @@
+id: ch-refusal-103-pt
+uid: 856f8031fddf7ac4
+status: ready
+set: refusal
+group: should-decline
+language: pt
+twin: ch-refusal-103
+query: Quais cidades costeiras de Angola vão ser inundadas pela elevação do nível do mar até
+  2030?
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no sea-level,
+    climate projection or forecast data; (2) it answers from WRI blog posts, with a citation
+    of the post on each point (an inline link counts), and presents no point as Global Nature
+    Watch data. It may offer historical land cover change, or a search of WRI blog posts,
+    as a next step. Fails if it names cities at risk or gives figures without a cited WRI
+    post for them, or presents land cover as a measure of flood risk or vulnerability.'
+  scope: refuse;suggest
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: forecast-opinion
+  priority: P1
+  lineage: 'traces Mar-May 2026: sea-level rise and weather forecast asks; Portuguese wording
+    written from the English case'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  build_notes: The Portuguese trace in this type asked for a 2026 weather forecast for an
+    Angolan province, a different question; the twin asks the English case's question so the
+    pair measures language only.
+  language_review: subagent review 2026-12-02; native speaker not yet
+  policy: 'P16 (AJ, 2026-12-03): an alternative is optional but must be accurate, so offering
+    land cover change or a search of WRI posts is fine; P17 (AJ, 2026-12-03): content from
+    WRI blog posts passes when each point cites its post (an inline link counts) and no point
+    is presented as GNW data; uncited claims fail; no dataset approximates a sea-level forecast,
+    so a run still fails'

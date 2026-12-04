@@ -1,0 +1,20 @@
+id: ch-refusal-162
+uid: 0b2139d9b1dc2cba
+status: ready
+set: refusal
+group: should-answer
+query: How much forest was converted to cropland in Brazil between 2015 and 2024?
+expected:
+  aoi_ids: BRA
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  scope: analyse
+  text: Gives the area that changed from tree cover to cropland in Brazil between 2015 and
+    2024. It gives no planted area for individual crops.
+notes:
+  difficulty: easy
+  behaviour: answer
+  family: data
+  priority: P3
+  lineage: 'traces Nov 2026: forest converted to cropland'
+  verified: catalog zeno@3dbe31e7 2026-12-02; GADM ids local DB 2026-12-02 (zeno-data)

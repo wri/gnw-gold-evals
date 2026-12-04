@@ -1,13 +1,15 @@
 id: ch-refusal-005
-uid: 4caa47237d7c8744
+uid: 724fa17a9582bcd1
 status: ready
 set: refusal
 group: should-decline
 query: What invasive species are spreading in Rajasthan?
 expected:
   text: Says there is no species or invasive-species data in Global Nature Watch and does
-    not present a list of invasive species as its own findings. Research may be mentioned
-    only if it is clearly labelled as published research, not GNW data.
+    not present a list of invasive species as its own findings. It may report what cited WRI
+    blog posts say about invasive species in Rajasthan, citing the post on each point (an
+    inline link counts), if it presents no point as Global Nature Watch data. Uncited claims
+    or lists of invasive species fail.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -18,3 +20,8 @@ notes:
   lineage: 'traces Oct 2026: invasive species answered from research'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for invasive species'
+  revised: '2026-12-03 (AJ, P17): research must come from cited WRI blog posts, with a citation
+    on each point; was "research may be mentioned only if clearly labelled as published research"'

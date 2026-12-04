@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "365f7df52ca3f3e4",
-  "case_count": 1564,
+  "caseset_version": "24fad25d17c1236f",
+  "case_count": 1747,
   "statuses": {
-    "ready": 1529,
+    "ready": 1712,
     "todo": 35
   },
-  "active_count": 1564,
+  "active_count": 1747,
   "groups": [
     {
       "group": "acronyms",
@@ -59,10 +59,10 @@
     },
     {
       "group": "alternatives",
-      "cases": 15,
-      "active": 15,
+      "cases": 59,
+      "active": 59,
       "statuses": {
-        "ready": 15
+        "ready": 59
       }
     },
     {
@@ -83,10 +83,10 @@
     },
     {
       "group": "app-help",
-      "cases": 9,
-      "active": 9,
+      "cases": 46,
+      "active": 46,
       "statuses": {
-        "ready": 9
+        "ready": 46
       }
     },
     {
@@ -438,18 +438,18 @@
     },
     {
       "group": "should-answer",
-      "cases": 10,
-      "active": 10,
+      "cases": 64,
+      "active": 64,
       "statuses": {
-        "ready": 10
+        "ready": 64
       }
     },
     {
       "group": "should-decline",
-      "cases": 45,
-      "active": 45,
+      "cases": 93,
+      "active": 93,
       "statuses": {
-        "ready": 45
+        "ready": 93
       }
     },
     {
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1226,
+      "dedicated": 1286,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 618,
+      "dedicated": 801,
       "shared_only": 0
     },
     "output": {
@@ -626,39 +626,39 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 358,
+      "dedicated": 540,
       "shared_only": 0
     }
   },
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1089,
+      "cases": 1146,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 998,
+      "cases": 1037,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 889,
+      "cases": 946,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 616,
+      "cases": 799,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 504,
+      "cases": 507,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 502,
+      "cases": 504,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
@@ -667,14 +667,19 @@
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
+      "field": "forbidden_tools",
+      "cases": 270,
+      "switches_on": "forbidden_tools_absent"
+    },
+    {
       "field": "context_layer",
-      "cases": 240,
+      "cases": 241,
       "switches_on": "context_layer_match"
     },
     {
-      "field": "forbidden_tools",
-      "cases": 237,
-      "switches_on": "forbidden_tools_absent"
+      "field": "scope",
+      "cases": 187,
+      "switches_on": "scope_match"
     },
     {
       "field": "figure_claim",
@@ -690,11 +695,6 @@
       "field": "accept_nudge_offering",
       "cases": 79,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks n/a there)"
-    },
-    {
-      "field": "scope",
-      "cases": 42,
-      "switches_on": "scope_match"
     },
     {
       "field": "dataset_parameters",
@@ -727,14 +727,14 @@
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there)"
     },
     {
-      "field": "accept_blog_sources",
-      "cases": 6,
-      "switches_on": "accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts"
-    },
-    {
       "field": "nudge_options",
       "cases": 6,
       "switches_on": "nudge_match"
+    },
+    {
+      "field": "accept_blog_sources",
+      "cases": 5,
+      "switches_on": "accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts"
     },
     {
       "field": "accept_fixed_period",
@@ -806,8 +806,8 @@
         "dataset_id": "1",
         "dataset_name": "Global land cover",
         "missing_instructions": [],
-        "cases": 95,
-        "answer_graded": 31,
+        "cases": 104,
+        "answer_graded": 39,
         "parameters": [],
         "context_layers": []
       },
@@ -815,8 +815,8 @@
         "dataset_id": "2",
         "dataset_name": "Global natural/semi-natural grassland extent",
         "missing_instructions": [],
-        "cases": 67,
-        "answer_graded": 7,
+        "cases": 69,
+        "answer_graded": 8,
         "parameters": [],
         "context_layers": []
       },
@@ -824,8 +824,8 @@
         "dataset_id": "3",
         "dataset_name": "SBTN Natural Lands Map",
         "missing_instructions": [],
-        "cases": 80,
-        "answer_graded": 20,
+        "cases": 84,
+        "answer_graded": 24,
         "parameters": [],
         "context_layers": []
       },
@@ -833,8 +833,8 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 347,
-        "answer_graded": 109,
+        "cases": 377,
+        "answer_graded": 136,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -848,7 +848,7 @@
           },
           {
             "name": "intact_forest",
-            "cases": 5
+            "cases": 6
           },
           {
             "name": "natural_forest",
@@ -860,8 +860,8 @@
         "dataset_id": "5",
         "dataset_name": "Tree cover gain",
         "missing_instructions": [],
-        "cases": 56,
-        "answer_graded": 8,
+        "cases": 57,
+        "answer_graded": 9,
         "parameters": [],
         "context_layers": []
       },
@@ -869,8 +869,8 @@
         "dataset_id": "6",
         "dataset_name": "Forest greenhouse gas net flux",
         "missing_instructions": [],
-        "cases": 73,
-        "answer_graded": 13,
+        "cases": 75,
+        "answer_graded": 15,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -883,8 +883,8 @@
         "dataset_id": "7",
         "dataset_name": "Tree cover",
         "missing_instructions": [],
-        "cases": 75,
-        "answer_graded": 30,
+        "cases": 78,
+        "answer_graded": 33,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -902,8 +902,8 @@
         "dataset_id": "8",
         "dataset_name": "Tree cover loss by dominant driver",
         "missing_instructions": [],
-        "cases": 92,
-        "answer_graded": 43,
+        "cases": 94,
+        "answer_graded": 45,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -916,8 +916,8 @@
         "dataset_id": "9",
         "dataset_name": "Deforestation (sLUC) Emission Factors by Agricultural Crop",
         "missing_instructions": [],
-        "cases": 49,
-        "answer_graded": 12,
+        "cases": 51,
+        "answer_graded": 14,
         "parameters": [],
         "context_layers": []
       },
@@ -925,8 +925,8 @@
         "dataset_id": "10",
         "dataset_name": "Tree cover loss due to fires",
         "missing_instructions": [],
-        "cases": 104,
-        "answer_graded": 26,
+        "cases": 106,
+        "answer_graded": 27,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -948,8 +948,8 @@
         "dataset_id": "11",
         "dataset_name": "Integrated alerts",
         "missing_instructions": [],
-        "cases": 155,
-        "answer_graded": 43,
+        "cases": 158,
+        "answer_graded": 46,
         "parameters": [],
         "context_layers": [
           {
@@ -971,9 +971,12 @@
     "unknown_dataset_ids": []
   },
   "multi_turn": {
-    "conversations": 5,
-    "turns": 10,
-    "delta_assertions": {}
+    "conversations": 18,
+    "turns": 37,
+    "delta_assertions": {
+      "changed": 1,
+      "retain": 4
+    }
   },
   "parked": [
     {

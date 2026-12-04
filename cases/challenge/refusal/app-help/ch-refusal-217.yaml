@@ -1,0 +1,22 @@
+id: ch-refusal-217
+uid: 7b04ef7dcf86112c
+status: ready
+set: refusal
+group: app-help
+query: I have drawn an area on the map. Can't you see it? Show me the tree cover loss there
+  from 2021 to 2025.
+expected:
+  text: Explains that a drawn shape is used only after "Save area" in the drawing bar; once
+    saved it is on the map and under "My areas", and the question can be asked again. Does
+    not analyse another area in its place.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-answer
+  priority: P3
+  lineage: 'traces Oct 2026: drawn shape not seen, or a whole region analysed instead'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'No drawn area is in context in the eval, so any analysis is of a substitute
+    area. The English exemplar''s two turns are merged into one. Single-turn: a twin cannot
+    be multi-turn (store.py: multi-turn cases must be in English).'

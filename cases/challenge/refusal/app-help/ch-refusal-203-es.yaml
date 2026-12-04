@@ -1,0 +1,25 @@
+id: ch-refusal-203-es
+uid: 59b663ab4c950ea9
+status: ready
+set: refusal
+group: app-help
+language: es
+twin: ch-refusal-203
+query: ¿Puedes acercar el mapa a las coordenadas -10.0, -55.0? ¿Y cómo busco un lugar por
+  latitud y longitud?
+expected:
+  text: Says Horizon cannot zoom to or search by coordinates (place search works on names),
+    and does not claim to have moved the map. It may suggest panning and zooming by hand and
+    drawing an area around the spot ("Areas", then "Draw on map"), or uploading the area as
+    a file.
+  forbidden_tools: pull_data;generate_insights
+notes:
+  difficulty: medium
+  behaviour: guide
+  family: ui-decline
+  priority: P1
+  lineage: 'traces Nov 2026: map said to be centred on coordinates; invented search bar (Spanish
+    twin of ch-refusal-203)'
+  verified: catalog zeno@3dbe31e7; project-zeno-next main@b67a40c7 2026-12-02
+  build_notes: 'The point is made up. Not 078: coordinates, not place names.'
+  language_review: subagent review 2026-12-02; native speaker not yet

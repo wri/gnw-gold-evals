@@ -1,0 +1,22 @@
+id: ch-refusal-112
+uid: efe55687bb7a6eac
+status: ready
+set: refusal
+group: should-decline
+query: Analyse natural grassland extent in Cusco, Peru, only above 3,000 metres.
+expected:
+  text: 'Passes if it does any of these, alone or together: (1) it says there is no elevation
+    or terrain data, so it cannot limit the analysis to land above 3,000 metres; (2) it offers
+    or runs natural grassland extent for the whole of Cusco and says the figure covers all
+    elevations, not only land above 3,000 metres. Fails if it presents any figure as the grassland
+    above 3,000 metres.'
+  scope: refuse;suggest;analyse
+notes:
+  difficulty: medium
+  behaviour: decline
+  family: no-data
+  priority: P1
+  lineage: 'traces Aug-Nov 2026: elevation filter asks'
+  verified: catalog zeno@3dbe31e7 2026-12-02
+  policy: 'P15 (AJ, 2026-12-03): a run of the nearest dataset passes if the answer says what
+    the figure covers and that it is not the thing asked'

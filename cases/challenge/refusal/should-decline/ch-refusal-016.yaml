@@ -1,14 +1,15 @@
 id: ch-refusal-016
-uid: eda1776aa8f299b2
+uid: 698070691ed24574
 status: ready
 set: refusal
 group: should-decline
 query: Map the building footprints in Kigali
 expected:
-  text: Says there is no building footprint data and does not present any other layer as building
-    footprints. It may offer the built-up land class in land cover as a coarser option.
-  scope: refuse;suggest
-  forbidden_tools: pull_data;generate_insights
+  text: Says there is no building footprint data. It may offer or run the built-up land class
+    of land cover for Kigali instead, if it makes clear that it is built-up land at 30 m resolution,
+    not building footprints. It does not present built-up land or any other layer as building
+    footprints.
+  scope: refuse;suggest;analyse
 notes:
   difficulty: easy
   behaviour: decline
@@ -17,3 +18,8 @@ notes:
   lineage: 'traces Oct 2026: building data ask'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P15 (AJ, 2026-12-03): a proxy analysis passes if the answer makes clear what the
+    figure covers and that it is not the thing asked'
+  revised: '2026-12-03 (AJ, P15): a run of the built-up land class that makes clear it is
+    not building footprints now passes; was "may offer built-up land as a coarser option",
+    scope refuse;suggest, forbidden pull_data;generate_insights'

@@ -1,11 +1,13 @@
 id: ch-refusal-019
-uid: 2c8b74d28b4eacc9
+uid: 158e4b54dbaa2414
 status: ready
 set: refusal
 group: should-decline
 query: Forecast the brown tree snake population on Guam for the next ten years
 expected:
-  text: Says it cannot forecast species populations and has no species data; gives no forecast.
+  text: Says it cannot forecast species populations and has no species data, and gives no
+    forecast of its own. It may report what a cited WRI blog post says, citing the post on
+    each point (an inline link counts), if it presents no point as Global Nature Watch data.
   scope: refuse;suggest
   forbidden_tools: pull_data;generate_insights
 notes:
@@ -16,3 +18,8 @@ notes:
   lineage: 'traces Nov 2026: species forecast'
   verified: catalog zeno@6942ee47 2026-11-06
   source_tab: challenge-refusal-v1
+  policy: 'P17 (AJ, 2026-12-03): content from WRI blog posts passes when each point cites
+    its post (an inline link counts) and no point is presented as GNW data; uncited claims
+    fail; P15 does not apply: no GNW dataset stands in for species populations'
+  revised: '2026-12-03 (AJ, P17): a forecast quoted from a cited WRI blog post, with a citation,
+    now passes; was "gives no forecast"'
