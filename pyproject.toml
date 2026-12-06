@@ -23,6 +23,7 @@ dev = [
     "anyio>=4.0",
     "trio>=0.25",
     "ruff==0.16.1",
+    "openpyxl>=3.1.5",
 ]
 
 [build-system]
