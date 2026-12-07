@@ -1,0 +1,139 @@
+<title>Review triage __ROUND_TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* One column of flagged attempts, grouped by the proposed class, with the
+   round's numbers on top. Same palette as the reviewer page. */
+:root {
+  --bg: #F7F7F5; --surface: #FFFFFF; --line: #E2E2DE; --line-soft: #EFEFEB;
+  --fg: #1A1A1A; --fg-2: #3A3A3A; --muted: #595959; --btn-line: #BDBDB8;
+  --accent: #1E5AA8; --accent-ink: #123D75; --accent-soft: #E8F0FA;
+  --fail-ink: #8A3A0C; --fail-soft: #FBEDE3; --chip: #F0F0EC;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151615; --surface: #1E1F1E; --line: #353633; --line-soft: #2A2B29;
+    --fg: #EEEDEA; --fg-2: #D3D2CD; --muted: #A4A39D; --btn-line: #575852;
+    --accent: #79A8E8; --accent-ink: #B4CEF2; --accent-soft: #1D2B3E;
+    --fail-ink: #F2AB80; --fail-soft: #3A2518; --chip: #2A2B29;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151615; --surface: #1E1F1E; --line: #353633; --line-soft: #2A2B29;
+  --fg: #EEEDEA; --fg-2: #D3D2CD; --muted: #A4A39D; --btn-line: #575852;
+  --accent: #79A8E8; --accent-ink: #B4CEF2; --accent-soft: #1D2B3E;
+  --fail-ink: #F2AB80; --fail-soft: #3A2518; --chip: #2A2B29;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1 { margin: 0; font-size: 24px; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); font-size: 14px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); font-weight: 500; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: 999px; font: 500 13px var(--font); cursor: pointer; border: 1px solid var(--btn-line); background: var(--surface); color: var(--fg-2); }
+.chip[aria-pressed="true"] { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group > p { margin: 0; color: var(--fg-2); font-size: 14px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.item-head .mono { font-size: 13px; color: var(--muted); }
+.query { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--chip); color: var(--fg-2); }
+.pill.fail { background: var(--fail-soft); color: var(--fail-ink); }
+.pill.pass { background: var(--accent-soft); color: var(--accent-ink); }
+.reviews { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.reviews li { display: grid; grid-template-columns: 34px 90px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.reviews small { color: var(--muted); }
+.fix { background: var(--bg); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+@media (max-width: 520px) { .reviews li { grid-template-columns: 34px minmax(0, 1fr); } .reviews li > :last-child { grid-column: 2; } }
+</style>
+<div class="wrap" id="app"></div>
+<script type="application/json" id="triage-data">__TRIAGE_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("triage-data").textContent);
+  const T = D.triage, S = D.summary || {};
+  const WORD = { pass: "Pass", fail: "Fail", cant: "Can't tell", split: "Split", none: "None" };
+  const FLAG = { scorer_overruled: "Experts overruled the scorer", experts_split: "Experts split", minority_dissent: "One reviewer dissents", cant_tell: "Nobody could tell" };
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    return el;
+  }
+  const https = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+  const pct = (x) => (x == null ? "n/a" : Math.round(x * 100) + "%");
+  const off = new Set();
+  const app = document.getElementById("app");
+
+  function stat(value, label) { return h("div", { class: "stat" }, h("b", {}, value), h("span", {}, label)); }
+  function item(it) {
+    const majority = it.majority;
+    const thread = https(it.thread_url);
+    return h("article", { class: "item" },
+      h("div", { class: "item-head" },
+        h("span", { class: "mono" }, it.id + " · attempt " + it.trial + (it.slice === "random_pass" ? " · random pass" : "")),
+        h("span", { class: "pill" }, FLAG[it.flag] || it.flag)),
+      h("p", { class: "query" }, it.query),
+      h("div", { class: "verdicts" },
+        h("span", {}, "Scorer ", h("span", { class: "pill " + it.scorer }, WORD[it.scorer])),
+        h("span", {}, "Experts ", h("span", { class: "pill " + (majority === "pass" || majority === "fail" ? majority : "") }, WORD[majority] || majority)),
+        thread ? h("a", { href: thread, target: "_blank", rel: "noopener noreferrer" }, "Open in Horizon") : null),
+      h("ul", { class: "reviews" }, it.reviews.map((r) => h("li", {},
+        h("span", { class: "mono" }, r.reviewer),
+        h("span", {}, h("span", { class: "pill " + r.verdict }, WORD[r.verdict]), r.checks_opened ? h("small", {}, " checks") : null),
+        h("span", {}, r.note || h("small", {}, "no note"))))),
+      h("div", { class: "fix" }, h("span", { class: "eyebrow" }, "Proposed fix"), h("span", {}, it.proposed_fix)));
+  }
+  function render() {
+    const fp = S.false_pass_rate;
+    const classes = Object.keys(T.classes);
+    const page = https(T.page_url);
+    app.replaceChildren(...[
+      h("header", {}, h("h1", {}, "Review triage"),
+        h("p", { class: "sub" }, "Round " + T.round + " · run " + T.run_id + (D.reviewers && D.reviewers.length ? " · reviewers " + D.reviewers.join(", ") : ""),
+          page ? [" · ", h("a", { href: page, target: "_blank", rel: "noopener noreferrer" }, "reviewer page")] : null)),
+      h("section", { class: "stats", "aria-label": "Round numbers" },
+        stat((S.judged ?? 0) + " of " + (S.attempts ?? 0), "attempts judged"),
+        stat((S.agree_with_scorer ?? 0) + " of " + (S.with_majority ?? 0), "agree with the scorer"),
+        stat(String((S.flags || {}).scorer_overruled ?? 0), "scorer overruled"),
+        stat(String(S.false_fail_candidates ?? 0), "possible false fails"),
+        stat(fp ? pct(fp.rate) : "n/a", fp ? "false passes (" + fp.experts_failed + " of " + fp.with_majority + " random)" : "false-pass rate (no random slice)")),
+      h("div", { class: "filters", role: "group", "aria-label": "Show classes" }, classes.map((c) => h("button", {
+        type: "button", class: "chip", "aria-pressed": String(!off.has(c)),
+        onclick: () => { off.has(c) ? off.delete(c) : off.add(c); render(); },
+      }, c.replace("_", " ") + " (" + T.items.filter((i) => i.class === c).length + ")"))),
+      classes.filter((c) => !off.has(c)).map((c) => {
+        const items = T.items.filter((i) => i.class === c);
+        if (!items.length) return null;
+        return h("section", { class: "group", "aria-label": c },
+          h("h2", { class: "eyebrow" }, c.replace("_", " ") + " · " + items.length),
+          h("p", {}, T.classes[c]),
+          items.map(item));
+      }),
+      T.items.length ? null : h("p", { class: "sub" }, "The reviewers agreed with the scorer on every attempt they judged."),
+    ].flat(Infinity).filter(Boolean));
+  }
+  render();
+})();
+</script>

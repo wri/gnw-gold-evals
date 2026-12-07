@@ -24,3 +24,8 @@ results/*/runs/*.partial.jsonl
 # Local planning notes, never committed. Committed docs must not link here:
 # a fresh clone does not have these files.
 docs/specs/
+# Human review pages (tools/human_review.py): built from gitignored agent
+# states and published on claude.ai; round.json, verdicts.json and
+# triage.json are the committed record.
+results/*/reviews/*/page.html
+results/*/reviews/*/triage.html
