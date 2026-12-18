@@ -10,9 +10,9 @@ An evaluator is a function in this directory. It receives the agent's final stat
 
 Every check is `1.0` (pass), `0.0` (fail) or `null` (not evaluated). Each entry below says when an absence scores `null` (the check does not apply) and when it scores `0.0` (something that should be there is missing). That choice matters most: an absence that should fail but scores `null` raises the pass rate without anyone noticing. So an expected AOI that never resolved scores `0.0`, not `null`.
 
-Most checks are opt-in: they run only when the case sets a particular expected value. The exceptions run on any row with the relevant output: `chart_integrity`, `chart_well_formed`, `answer_traceability`, `dashboard_widgets_valid`, `dashboard_created` (an unsolicited dashboard fails), and `reply_language_match` (any row with a final message).
+Most checks are opt-in: they run only when the case sets a particular expected value. The exceptions run on any row with the relevant output: `chart_integrity`, `chart_well_formed`, `answer_traceability`, `dashboard_widgets_valid`, `dashboard_created` (an unsolicited dashboard fails), `reply_language_match` (any row with a final message), and the [review-round checks](#review-round-checks-26-nov-2026).
 
-The run report's reconciliation line compares the checks a case's expected values imply (`buckets.implied_checks`) with the checks that evaluated. Checks that may legitimately abstain (`charts_answer`, `web_fallback`, `pull_source_match`, the dashboard sub-checks, `date_coverage`, `reply_language_match`) are never implied, so every miss on that line is a real hole.
+The run report's reconciliation line compares the checks a case's expected values imply (`buckets.implied_checks`) with the checks that evaluated. Checks that may legitimately abstain (`charts_answer`, `web_fallback`, `pull_source_match`, the dashboard sub-checks, `date_coverage`, `reply_language_match`, the review-round checks) are never implied, so every miss on that line is a real hole.
 
 ### Verdicts: gating, info-only and error
 
@@ -90,6 +90,10 @@ This is the canonical check-to-bucket map; other docs link here. Bucket tags com
 | [`accepted_nudge_match`](#accepted_nudge_match) | scope | gating (nudge path only) | deterministic | `accepted_nudge.evaluate_accepted_nudge` | `accept_nudge_offering` or `accept_aoi_nudge_offering` |
 | [`suggested_datasets_match`](#suggested_datasets_match) | scope | gating (legacy) | deterministic | `suggested_datasets_evaluator.evaluate_suggested_datasets` | `suggested_datasets` (legacy: the agent no longer writes this field) |
 | [`reply_language_match`](#reply_language_match) | none | info-only | deterministic | `reply_language.evaluate_reply_language` | any row with a final message (reads the case's `language`, English when unset) |
+| [`style_words_absent`](#style_words_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_style_words` | any row with a reply or a dataset note |
+| [`internal_text_absent`](#internal_text_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_internal_text` | any row with a reply or a dataset note |
+| [`stray_dollar_absent`](#stray_dollar_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_stray_dollar` | any row with a reply or a dataset note |
+| [`chart_categories_named`](#chart_categories_named) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_chart_categories` | any row with charts |
 
 Two expected fields switch on no check of their own: `aoi_source` is read only by `dashboard_aoi_match`, and `dataset_name` by no check at all (it still counts toward the uid, like every expected value). Do not read either as coverage.
 
@@ -726,6 +730,60 @@ No bucket · info-only · deterministic · `reply_language.evaluate_reply_langua
 
 **Why it is built this way.** AJ's decision for the languages companion (2026-11-18): a right answer in English to a Spanish question does not mislead the user, so the wrong language is reported beside the accuracy figures and never fails a question. It runs on English cases too, so the English rate exists as the baseline for the other languages. Runs recorded before the check have no such key; every reader takes a missing check as `null`.
 
+## Review-round checks (26 Nov 2026)
+
+WRI experts reviewed every answer of the BENCHMARK prod run `20261126T163354Z_prod` against "could this answer mislead the user?". The scorer agreed with them on 54% of answers, and their summary asked for the checks below. They are new signals, so every one is info-only and in no bucket (`buckets.REVIEW_ROUND_CHECKS`) until AJ decides which ones gate: none changes a verdict, a bucket tally or a page rate, and `tests/test_review_round_checks.py` pins that on the 26 Nov run. None needs an expected value, so none is implied. They read the agent's state at scoring time; `tools/rescore_run.py` cannot add them to an older run.
+
+The text checks read what the user reads as Horizon's words: the final reply, and the selected dataset's `reason` (the "dataset note"), which the frontend shows as an assistant message of its own (project-zeno-next `app/store/chat-tools/pickDataset.ts`). Fenced and inline code and URLs are left out, except where an entry says otherwise.
+
+## `style_words_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_style_words` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether the text uses a word the agent's own wording guide rules out. The list (`presentation_checks.STYLE_WORDS`, each word with its source) is the **Avoid:** list of `WORDING_GUIDE` in project-zeno `src/agent/subagents/analyst/prompts.py` (origin/main `ac216169`, 2026-12-18), word for word, with the adverbs the same advice covers ("notably", "substantially"), plus two more: "significant(ly)", which the guide lists under **Use carefully** ("significant (if not statistical)"; Horizon runs no significance test, so "statistically significant" alone is exempt), and "slightly", which is not in the guide but the reviewers named (bm26-125, 193, 201, 250). Fixed terms are exempt: "Key Biodiversity Area", the natural lands definition Horizon quotes ("substantially resembles … without major human impacts") and "strong El Niño".
+
+**Scores.** `1.0` when no listed word appears · `0.0` when any does · `null` with no reply and no dataset note, or when the reply reads as another language (`reply_language.detect_language`; the list is English).
+
+**Evidence.** `reasons.style_words_absent`: each word found with its count, and up to three quotes · `actuals.style_words_absent` (failing rows only): `actual_style_words`, the words and counts.
+
+**Triage.** A style issue, never a reason to fail an answer: whether these words fail is one of the review's open decisions. When the guide in project-zeno changes, update `STYLE_WORDS` and its source line together.
+
+## `internal_text_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_internal_text` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether text meant for the harness or the agent reaches the user. `presentation_checks.INTERNAL_TEXT` lists the patterns, each with an id: `decision_model` (the dataset picker's score, "Best match for the request among the 11 datasets, with probability 0.58", bm26-147, 274; project-zeno #946 removed it from the selection reason after the run), `tool_name` (an agent tool's name, from the tools called in run `20261126T163354Z_prod`), `pipeline_file` (`chart_data.csv`, `insight.json`) and `state_field` (`aoi_id`, `src_id`, `dataset_id` and other state field names). URLs are left out; code is not, since a field name in code is still shown.
+
+**Scores.** `1.0` when no pattern matches · `0.0` when any does · `null` with no reply and no dataset note.
+
+**Evidence.** `reasons.internal_text_absent` and `actuals.internal_text_absent` (failing rows only): `actual_internal_text`, each pattern id with where it was found and a quote.
+
+**Triage.** On the 26 Nov run every attempt that picked a dataset fails it, through the dataset note: a build after project-zeno #946 should not.
+
+## `stray_dollar_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_stray_dollar` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether the text shows a `$` that is not an amount of money. The frontend renders no math, so "2.56 Gt of $CO_2$" shows both dollar signs (bm26-133). A `$` directly before a number, after at most one space, is money and passes: "$17 million" (bm26-192), "US$3.2 billion", "R$40".
+
+**Scores.** `1.0` when every `$` is money · `0.0` when any is not · `null` with no reply and no dataset note. Code is left out.
+
+**Evidence.** `reasons.stray_dollar_absent` and `actuals.stray_dollar_absent` (failing rows only): `actual_stray_dollars`, the count and up to three quotes.
+
+## `chart_categories_named`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_chart_categories` · runs when: the row produced charts
+
+**Measures.** Whether every category a chart draws has a name, and every pie wedge a value. In each chart other than a table, a record whose category field (`xAxis`, `colorField`, `groupField`, `stackField`) is null, empty, blank or missing is an unnamed category; in a pie, a record whose `yAxis` value is null or missing is a wedge with no value. The frontend's pie legend names a category with `String(value)` (project-zeno-next `app/utils/formatCharts.tsx`) and drops only empty names, so a null category shows as a "null" legend entry: the blank legend entries and wedges the reviewers saw (bm26-184, 188, 190, 228, 250).
+
+**Scores.** `1.0` when no chart has an unnamed category or empty wedge · `0.0` when any has · `null` when there are no charts. Tables are skipped, as in `chart_integrity`.
+
+**Evidence.** `reasons.chart_categories_named`: per chart, the field and how many records lack a name or value · no `actuals`.
+
+**Triage.**
+- It overlaps [`chart_integrity`](#chart_integrity) on purpose and reads differently. `chart_integrity` gates and reads a null axis value as mis-joined data; this check reports what the reader sees, and also catches empty strings, missing keys and unnamed series (`colorField`, `groupField`, `stackField`), which `chart_integrity` does not look at. On the 26 Nov run both flag the same 7 attempts, all five the reviewers named among them.
+- The reviewers passed several of those answers: a blank wedge did not mislead them. Whether `chart_integrity` should keep failing such charts is AJ's decision; `chart_integrity` itself is unchanged.
+
 ## Info-only checks
 
 An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affects a row verdict or the release gate: `tools/diff_runs.py` lists its regressions but never fails `--fail-on-regression` or `--fail-on-coverage-loss` on them (its headline shows them as a separate info-only count), `tools/flakiness.py` labels it `info-only` instead of holding it to a stability limit, and COVERAGE.md leaves it out of its coverage counts.
@@ -738,12 +796,13 @@ An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affe
 | `ground_truth_answer` | It is judged, and every new judged check starts info-only. `ground_truth_match` already gates the same figure deterministically, so gating the prose too would count one failure twice. | A standard deviation of at most 0.10 over 3 trials. |
 | `charts_answer_judge` | It is the chart judge's framing opinion, which flipped between identical trials; `charts_answer` gates on the code comparison alone. | A standard deviation of at most 0.10 over 3 trials. [cases/README.md](../../../cases/README.md) separately rules out failing a case on chart choice. |
 | `reply_language_match` | By decision, not by reliability: a right answer in the wrong language does not mislead the user (AJ, 2026-11-18). | A product decision that the reply language is part of a right answer. No threshold applies. |
+| `style_words_absent`, `internal_text_absent`, `stray_dollar_absent`, `chart_categories_named` | New signals from the 26 Nov 2026 review, reported as issues beside the verdict: the reviewers did not find these problems misleading on their own. | AJ's decision that one of them gates. No threshold applies. |
 
 New judged checks start info-only and gate only once a 3-trial run shows a standard deviation of at most 0.10. Three judged checks gate without having passed that step (`agent_answer`, `expected_text_match` and `clarification_requested`), because they came from the earlier gnw-evals harness already gating; `tools/flakiness.py` still holds them to the judged limit. The BENCHMARK draft-5 judged checks `figure_claim_match` and `answer_period_match` also gate from their first run, by AJ's choice (2026-10-27). `figure_claim_match` needs `figure_claim`, which no GOLD case sets; `answer_period_match` runs on any case with `start_date` or `end_date`, GOLD cases included.
 
 Two interactions to keep in mind when reading a bucket table:
 
-- `date_coverage`, `charts_answer_judge` and `reply_language_match` sit in no bucket. `answer_traceability` and `class_value_match` are tagged to explanation and analysis, and `ground_truth_answer` is shared between analysis and explanation. `buckets.summarize_buckets` does not filter info-only checks, so they count toward those buckets' pass and evaluated tallies and `rows_covered`, while never touching a verdict.
+- `date_coverage`, `charts_answer_judge`, `reply_language_match` and the review-round checks sit in no bucket. `answer_traceability` and `class_value_match` are tagged to explanation and analysis, and `ground_truth_answer` is shared between analysis and explanation. `buckets.summarize_buckets` does not filter info-only checks, so they count toward those buckets' pass and evaluated tallies and `rows_covered`, while never touching a verdict.
 - `buckets.implied_checks` implies `class_value_match` whenever `class_values` is set, so its absence shows on the reconciliation line, while COVERAGE.md leaves info-only checks out of its coverage counts. The two count slightly different populations.
 
 ## Adding a check

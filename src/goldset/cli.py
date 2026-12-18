@@ -120,6 +120,9 @@ ACTUALS_FOR_CHECK = {
     "ground_truth_match": ("agent_ground_truth",),
     "ground_truth_answer": ("agent_ground_truth_answer",),
     "reply_language_match": ("actual_reply_language",),
+    "style_words_absent": ("actual_style_words",),
+    "internal_text_absent": ("actual_internal_text",),
+    "stray_dollar_absent": ("actual_stray_dollars",),
 }
 ACTUAL_TRIM = 300
 

@@ -52,6 +52,12 @@ from goldset.evaluators.output_checks import (
     evaluate_chart_type,
     evaluate_chart_well_formed,
 )
+from goldset.evaluators.presentation_checks import (
+    evaluate_chart_categories,
+    evaluate_internal_text,
+    evaluate_stray_dollar,
+    evaluate_style_words,
+)
 from goldset.evaluators.reply_language import evaluate_reply_language
 from goldset.evaluators.scope_checks import evaluate_scope
 from goldset.evaluators.tool_checks import evaluate_forbidden_tools
@@ -355,6 +361,25 @@ EVALUATORS: tuple[EvaluatorSpec, ...] = (
         run=lambda state, expected, query, dashboard: evaluate_reply_language(
             state, expected.language, query
         ),
+    ),
+    # BENCHMARK review of the 26 Nov 2026 run: what a reader sees, reported
+    # as issues beside the verdict. All info-only (buckets.INFO_ONLY) and
+    # expectation-free; no pull is presumed, since a nudge is read too.
+    EvaluatorSpec(
+        name="presentation",
+        kind="deterministic",
+        score_fields=(
+            "style_words_absent_score",
+            "internal_text_absent_score",
+            "stray_dollar_absent_score",
+            "chart_categories_named_score",
+        ),
+        run=lambda state, expected, query, dashboard: {
+            **evaluate_style_words(state),
+            **evaluate_internal_text(state),
+            **evaluate_stray_dollar(state),
+            **evaluate_chart_categories(state),
+        },
     ),
 )
 
