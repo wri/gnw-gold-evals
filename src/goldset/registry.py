@@ -36,6 +36,10 @@ from goldset.evaluators.analysis_checks import (
     evaluate_chart_integrity,
     evaluate_class_values,
 )
+from goldset.evaluators.citation_checks import (
+    evaluate_cited_claims,
+    evaluate_cited_links,
+)
 from goldset.evaluators.codeact_checks import (
     evaluate_chart_data,
     evaluate_chart_route,
@@ -380,6 +384,21 @@ EVALUATORS: tuple[EvaluatorSpec, ...] = (
             **evaluate_stray_dollar(state),
             **evaluate_chart_categories(state),
         },
+    ),
+    # Citations: the reply's links open, and the cited pages say what the
+    # reply credits to them. Both fetch the pages at scoring time
+    # (evaluators/citation_checks.py, "Network").
+    EvaluatorSpec(
+        name="cited_links",
+        kind="deterministic",
+        score_fields=("cited_links_resolve_score",),
+        run=lambda state, expected, query, dashboard: evaluate_cited_links(state),
+    ),
+    EvaluatorSpec(
+        name="cited_claims",
+        kind="llm_judge",
+        score_fields=("cited_claims_supported_score",),
+        run=lambda state, expected, query, dashboard: evaluate_cited_claims(state, query),
     ),
 )
 

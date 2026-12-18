@@ -1206,6 +1206,8 @@
       "answer_traceability",
       "chart_categories_named",
       "charts_answer_judge",
+      "cited_claims_supported",
+      "cited_links_resolve",
       "class_value_match",
       "date_coverage",
       "ground_truth_answer",

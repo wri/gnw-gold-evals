@@ -94,6 +94,8 @@ This is the canonical check-to-bucket map; other docs link here. Bucket tags com
 | [`internal_text_absent`](#internal_text_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_internal_text` | any row with a reply or a dataset note |
 | [`stray_dollar_absent`](#stray_dollar_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_stray_dollar` | any row with a reply or a dataset note |
 | [`chart_categories_named`](#chart_categories_named) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_chart_categories` | any row with charts |
+| [`cited_links_resolve`](#cited_links_resolve) | none | info-only (review round) | deterministic (network) | `citation_checks.evaluate_cited_links` | any reply with a link |
+| [`cited_claims_supported`](#cited_claims_supported) | none | info-only (review round) | judge (network) | `citation_checks.evaluate_cited_claims` | any reply that cites a page through a markdown link |
 
 Two expected fields switch on no check of their own: `aoi_source` is read only by `dashboard_aoi_match`, and `dataset_name` by no check at all (it still counts toward the uid, like every expected value). Do not read either as coverage.
 
@@ -784,6 +786,38 @@ No bucket · info-only · deterministic · `presentation_checks.evaluate_chart_c
 - It overlaps [`chart_integrity`](#chart_integrity) on purpose and reads differently. `chart_integrity` gates and reads a null axis value as mis-joined data; this check reports what the reader sees, and also catches empty strings, missing keys and unnamed series (`colorField`, `groupField`, `stackField`), which `chart_integrity` does not look at. On the 26 Nov run both flag the same 7 attempts, all five the reviewers named among them.
 - The reviewers passed several of those answers: a blank wedge did not mislead them. Whether `chart_integrity` should keep failing such charts is AJ's decision; `chart_integrity` itself is unchanged.
 
+## `cited_links_resolve`
+
+No bucket · info-only · deterministic, needs the network · `citation_checks.evaluate_cited_links` · runs when: the reply has a link
+
+**Measures.** Whether every link in the reply opens: markdown links and bare URLs, distinct, in order, at most 10 (`MAX_LINKS`). Each page is fetched with a GET (redirects followed, `FETCH_TIMEOUT_S` 5 s, body capped at 2 MB, a generic user agent) once per run: `fetch_page` is cached, and `cited_claims_supported` reuses the fetch. Four links in bm26-193 t1 do not exist; all four answered 404.
+
+**Scores.** `1.0` when every checked link answers 2xx · `0.0` when any host answers that the page does not exist (404 or 410) · `null` when the reply has no link, or some link could not be checked and none is dead: no network, a timeout, a DNS or TLS failure, a host refusing automated clients (401, 403, 429) or failing (5xx). A failure to fetch is never a failure of the reply, and never aborts the trial.
+
+**Evidence.** `reasons.cited_links_resolve`: how many links were checked, each dead link with its status, each uncheckable one with why · `actuals.cited_links_resolve` (failing rows only): `actual_dead_links`.
+
+**Triage.**
+- A host that does not exist at all (an invented domain) fails DNS, which also happens with no network, so it scores `null`, not `0.0`.
+- It runs when the trial is scored, so a link's status is a fact of the run's date: a page that moves later never changes a stored score. `tools/rescore_run.py` cannot recompute it (it allows no network).
+- Unit tests never fetch: `tests/conftest.py` replaces `citation_checks.http_get` for every test.
+
+**Why it is built this way.** The review asked for a check that each cited link opens (bm26-193 t1). Scoring an uncheckable link `null` keeps a host's bot protection or an outage from reading as a dead link.
+
+## `cited_claims_supported`
+
+No bucket · info-only · judge, needs the network · `citation_checks.evaluate_cited_claims` · runs when: the reply cites a page through a markdown link (`[1](url)`)
+
+**Measures.** Whether each cited page says what the reply credits to it. Code finds, for each linked page, the reply's sentences that cite it (`claims_by_link`; a marker written after a full stop belongs to that sentence) and the page's readable text (`page_text`: the `<article>` text, else `<main>`, else the page, without scripts, navigation and forms). The pages that open and have text, at most 5 (`MAX_JUDGED`), each trimmed to 6,000 characters, go to the AI reviewer (`llm_judges.llm_judge_citations`) with the question and the reply. Per citation it gives its reasoning, then `supported`: the page states the claim in any wording; a true claim the page does not make is not supported, and a figure counts only when the page states it, so the reviewer computes nothing. The reviewers of the 26 Nov run found many claims credited to WRI posts that do not make them (bm26-143, 145, 148, 192, 193, 201, 278).
+
+**Scores.** `1.0` when every judged citation is supported · `0.0` when any is not · `null` when the reply cites no page through a markdown link (bare URLs carry no claim), no cited page could be read (dead, not checkable, or no text, such as a page rendered by script or a PDF: `cited_links_resolve` speaks for links), the reviewer judged no citation, or the judge call failed.
+
+**Evidence.** `reasons.cited_claims_supported`: per citation, its number, URL, verdict and the reviewer's reasoning, then the pages not judged and why · `actuals.cited_claims_supported` (failing rows only): `actual_unsupported_citations`.
+
+**Triage.**
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`: an info-only check must not turn a row to `error`.
+- Whether a true claim fails when its cited source does not support it is one of the review's open decisions. This check reports it; it does not decide it.
+- Only the default judge backend (Haiku) is supported, as for `figure_claim_match` and `answer_period_match`.
+
 ## Info-only checks
 
 An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affects a row verdict or the release gate: `tools/diff_runs.py` lists its regressions but never fails `--fail-on-regression` or `--fail-on-coverage-loss` on them (its headline shows them as a separate info-only count), `tools/flakiness.py` labels it `info-only` instead of holding it to a stability limit, and COVERAGE.md leaves it out of its coverage counts.
@@ -797,6 +831,8 @@ An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affe
 | `charts_answer_judge` | It is the chart judge's framing opinion, which flipped between identical trials; `charts_answer` gates on the code comparison alone. | A standard deviation of at most 0.10 over 3 trials. [cases/README.md](../../../cases/README.md) separately rules out failing a case on chart choice. |
 | `reply_language_match` | By decision, not by reliability: a right answer in the wrong language does not mislead the user (AJ, 2026-11-18). | A product decision that the reply language is part of a right answer. No threshold applies. |
 | `style_words_absent`, `internal_text_absent`, `stray_dollar_absent`, `chart_categories_named` | New signals from the 26 Nov 2026 review, reported as issues beside the verdict: the reviewers did not find these problems misleading on their own. | AJ's decision that one of them gates. No threshold applies. |
+| `cited_links_resolve` | New signal from the 26 Nov 2026 review; it depends on the network and on other hosts. | AJ's decision, after a 3-trial run shows how often it is `null`. |
+| `cited_claims_supported` | Judged, and new: every new judged check starts info-only. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision on whether a true claim its source does not make fails. |
 
 New judged checks start info-only and gate only once a 3-trial run shows a standard deviation of at most 0.10. Three judged checks gate without having passed that step (`agent_answer`, `expected_text_match` and `clarification_requested`), because they came from the earlier gnw-evals harness already gating; `tools/flakiness.py` still holds them to the judged limit. The BENCHMARK draft-5 judged checks `figure_claim_match` and `answer_period_match` also gate from their first run, by AJ's choice (2026-10-27). `figure_claim_match` needs `figure_claim`, which no GOLD case sets; `answer_period_match` runs on any case with `start_date` or `end_date`, GOLD cases included.
 

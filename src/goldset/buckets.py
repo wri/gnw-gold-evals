@@ -115,6 +115,8 @@ REVIEW_ROUND_CHECKS: frozenset[str] = frozenset(
         "internal_text_absent",
         "stray_dollar_absent",
         "chart_categories_named",
+        "cited_links_resolve",
+        "cited_claims_supported",
     }
 )
 INFO_ONLY: frozenset[str] = frozenset(

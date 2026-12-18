@@ -123,6 +123,8 @@ ACTUALS_FOR_CHECK = {
     "style_words_absent": ("actual_style_words",),
     "internal_text_absent": ("actual_internal_text",),
     "stray_dollar_absent": ("actual_stray_dollars",),
+    "cited_links_resolve": ("actual_dead_links",),
+    "cited_claims_supported": ("actual_unsupported_citations",),
 }
 ACTUAL_TRIM = 300
 
