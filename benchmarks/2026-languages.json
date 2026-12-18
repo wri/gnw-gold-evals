@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "18cc3ba2b8500ceb"
+    "caseset_version": "8f9314d3b12ab470"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -2602,21 +2602,18 @@
       "twin_uid": "f43e1c047e9e97b0"
     },
     {
-      "uid": "e8a4cda04719d2df",
+      "uid": "34a7aa1f36d71849",
       "id": "ch-quant-011-id",
       "type": "causal",
       "set": "quantification",
       "cohort": "tcl-fires",
       "difficulty": "",
       "stages": [
-        "retrieval"
-      ],
-      "use_cases": [
-        "UC3",
-        "UC5"
+        "retrieval",
+        "explanation"
       ],
       "language": "id",
-      "twin_uid": "94b8e88f576fd50a"
+      "twin_uid": "02499c46e88a926d"
     },
     {
       "uid": "4b69d9d8028d74b4",
@@ -3142,7 +3139,7 @@
       "twin_uid": "1abf501a7df3b2ff"
     },
     {
-      "uid": "229280439d270189",
+      "uid": "6738bc875d46768f",
       "id": "ch-quant-171-pt",
       "type": "quantification",
       "set": "quantification",
@@ -3152,13 +3149,8 @@
         "retrieval",
         "explanation"
       ],
-      "use_cases": [
-        "UC2",
-        "UC4"
-      ],
-      "synthetic": true,
       "language": "pt",
-      "twin_uid": "6c3585237aeda84f"
+      "twin_uid": "eb84cd29ae4a9e55"
     },
     {
       "uid": "c3f2c2842c97785d",
@@ -6644,6 +6636,30 @@
       ],
       "language": "fr",
       "twin_uid": "d14196e8c37b805f"
+    },
+    {
+      "uid": "eb84cd29ae4a9e55",
+      "id": "ch-quant-337",
+      "type": "quantification",
+      "set": "quantification",
+      "cohort": "sluc",
+      "difficulty": "",
+      "stages": [
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
+      "uid": "02499c46e88a926d",
+      "id": "ch-quant-339",
+      "type": "causal",
+      "set": "quantification",
+      "cohort": "tcl-fires",
+      "difficulty": "",
+      "stages": [
+        "retrieval",
+        "explanation"
+      ]
     },
     {
       "uid": "de2718cb38a30d81",

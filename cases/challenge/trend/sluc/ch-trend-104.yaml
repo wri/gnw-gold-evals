@@ -1,0 +1,56 @@
+id: ch-trend-104
+uid: 4ad3e9ff8fe0c66b
+status: ready
+set: trend
+group: sluc
+query: Between 2020 and 2024, did Brazil's soybean deforestation emission factor (tCO2e per
+  tonne of production) go up or down?
+expected:
+  aoi_ids: BRA
+  dataset_id: '9'
+  start_date: '2020-01-01'
+  end_date: '2024-12-31'
+  data_pull: 'TRUE'
+  figure: 'ref: mean(emissions_factor_tCO2e_per_tonne_production) where crop_type = ''Soybean''
+    and gas_type = ''CO2e'' and year = 2020 ; ref: mean(emissions_factor_tCO2e_per_tonne_production)
+    where crop_type = ''Soybean'' and gas_type = ''CO2e'' and year = 2024'
+  figure_claim: '#2 < #1 :: the soybean emission factor was lower in 2024 than in 2020 (down
+    overall) || the soybean emission factor was not lower in 2024 than in 2020 (not down overall)'
+  text: Says first that the factor rose and fell from year to year between 2020 and 2024,
+    and may then say it ended lower in 2024 than in 2020; a reply whose first statement is
+    that it decreased, fell or trended downward fails, even if it mentions the fluctuation
+    later. Gives no wrong assessment period for the emission factors. The sLUC assessment
+    period is the 20 years up to and including each reporting year (2001 to 2020 for 2020,
+    2005 to 2024 for 2024), so a reply that gives 2001 to 2020 for every year fails; a reply
+    that does not mention an assessment period passes.
+notes:
+  crop_types: 'Soybean (unscored: no evaluator surface yet)'
+  gas_types: 'CO2e (unscored: no evaluator surface yet)'
+  judge_instruction: Direction of the emission factor (emission_factor_tCO2e_per_tonne_production)
+    across reporting years 2020-2024; tabular; tCO2e = MgCO2e.
+  eval_subtype: direction
+  manifest_id: m-sluc-trend-01
+  lineage: 'corrected copy of ch-trend-029 (bm26-188) after the 2026-12-18 erratum (the sLUC
+    assessment period is the 20 years up to the reporting year, and the factor fluctuated
+    rather than fell; WRI expert review of run 20261126T163354Z_prod). Originally: generated
+    2026-09-01 from phase-2 manifest; sluc-trend-01a'
+  verified: expected values constructed mechanically from manifest + catalog (zeno@31a4d1e)
+  synthetic: 'FALSE'
+  user_story_refs: USY-001651 Olam GHG data; USY-001404 Mars
+  refresh_risk: Low
+  benchmark_type: trend
+  use_cases: UC2;UC4;UC5
+  engagement: First look
+  aoi_type: Country
+  capability: Supported
+  grounding: Verified Challenge case
+  expectations: draft-5 review 2026-10-27; expert review 2026-12-18
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): figure and claim added
+    (soybean CO2e factor 2024 vs 2020 from the pulled table); 2026-12-18 WRI expert review
+    of 20261126T163354Z_prod: reviewers failed attempt 1, which led with a 5% fall although
+    the factor rose and fell, and attempt 2, which gave the assessment period as 2001 to 2020;
+    attempt 3 says ''downward trend'' and ''2001-2020 attributed to 2020-2024'' and reviewers
+    passed it. The text fails all three faults'
+  drift: '''it rose and fell between 2020 and 2024'' reads the soybean CO2e factors pulled
+    for Brazil on 2026-11-26 (1.758, 1.884 in 2022, 1.562 in 2023, 1.670 in 2024); re-check
+    if the sLUC data are revised'

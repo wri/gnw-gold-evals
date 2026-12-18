@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 18cc3ba2b8500ceb` · 1760 cases · ready 1725 · todo 35 · **1760 active** (everything but `not doing` runs by default)
+`caseset_version 8f9314d3b12ab470` · 1766 cases · ready 1731 · todo 35 · **1766 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-18_
 
@@ -69,13 +69,13 @@ _Last updated: 2026-12-18_
 | saved-areas | 8 | 8 | todo 8 |
 | should-answer | 64 | 64 | ready 64 |
 | should-decline | 93 | 93 | ready 93 |
-| sluc | 37 | 37 | ready 37 |
+| sluc | 42 | 42 | ready 42 |
 | sources | 16 | 16 | ready 16 |
 | spike_attribution | 5 | 5 | ready 5 |
 | tc-gain | 53 | 53 | ready 53 |
 | tcl | 266 | 266 | ready 263, todo 3 |
 | tcl-drivers | 46 | 46 | ready 46 |
-| tcl-fires | 76 | 76 | ready 76 |
+| tcl-fires | 77 | 77 | ready 77 |
 | timestep-form | 8 | 8 | ready 8 |
 | tree-cover | 61 | 61 | ready 60, todo 1 |
 | unavailable | 49 | 49 | ready 49 |
@@ -104,9 +104,9 @@ exists.
 
 | bucket | via dedicated check | via shared only | total | of active |
 |---|---|---|---|---|
-| retrieval | 1297 | 0 | 1297 | 74% |
+| retrieval | 1303 | 0 | 1303 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 814 | 0 | 814 | 46% |
+| explanation | 821 | 0 | 821 | 46% |
 | output | 0 | 0 | 0 | 0% |
 | scope | 546 | 0 | 546 | 31% |
 
@@ -114,17 +114,17 @@ exists.
 
 | field | cases | switches on |
 |---|---|---|
-| dataset_id | 1156 | dataset_id_match |
-| aoi_ids | 1039 | aoi_id_match |
-| data_pull | 945 | data_pull_exists, answered_without_data |
-| text | 812 | expected_text_match |
-| start_date | 506 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| end_date | 505 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| figure | 490 | figure_match (computed from the agent's own pulled table) |
+| dataset_id | 1162 | dataset_id_match |
+| aoi_ids | 1045 | aoi_id_match |
+| data_pull | 951 | data_pull_exists, answered_without_data |
+| text | 819 | expected_text_match |
+| start_date | 511 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| end_date | 510 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| figure | 496 | figure_match (computed from the agent's own pulled table) |
 | forbidden_tools | 270 | forbidden_tools_absent |
-| context_layer | 242 | context_layer_match |
+| context_layer | 243 | context_layer_match |
 | scope | 187 | scope_match |
-| figure_claim | 123 | figure_claim_match (the conclusion the pulled data supports) |
+| figure_claim | 125 | figure_claim_match (the conclusion the pulled data supports) |
 | accept_nudge_offering | 81 | accepted_nudge_match (nudge path; pull-path checks n/a there) |
 | date_tolerance_days | 79 | date_extraction (days a window may fall short of a bound) |
 | dataset_parameters | 40 | dataset_parameter_match |
@@ -172,8 +172,8 @@ answer-graded column) exercise the other three.
 | 6 | Forest greenhouse gas net flux | 76 | 17 | canopy_cover ×5 | — |
 | 7 | Tree cover | 79 | 33 | canopy_cover ×12 | primary_forest ×14 |
 | 8 | Tree cover loss by dominant driver | 96 | 47 | canopy_cover ×4 | — |
-| 9 | Deforestation (sLUC) Emission Factors by Agricultural Crop | 51 | 14 | — | — |
-| 10 | Tree cover loss due to fires | 106 | 27 | canopy_cover ×4 | primary_forest ×8, intact_forest ×3 |
+| 9 | Deforestation (sLUC) Emission Factors by Agricultural Crop | 56 | 19 | — | — |
+| 10 | Tree cover loss due to fires | 107 | 29 | canopy_cover ×4 | primary_forest ×8, intact_forest ×3 |
 | 11 | Integrated alerts | 163 | 53 | — | natural_lands ×4 |
 | 12 | Land GHG Monitoring System (LGMS) | 0 ← gap | 0 | — | — |
 

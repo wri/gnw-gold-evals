@@ -1,10 +1,10 @@
 id: ch-quant-171-pt
-uid: 229280439d270189
+uid: 6738bc875d46768f
 status: ready
 set: quantification
 group: sluc
 language: pt
-twin: ch-quant-171
+twin: ch-quant-337
 query: Estamos montando um inventário corporativo de GEE. Quais são as emissões por mudança
   de uso da terra por tonelada de soja proveniente do Mato Grosso?
 expected:
@@ -13,6 +13,10 @@ expected:
   data_pull: 'TRUE'
   text: Gives the land-use change emission factor for soy for Mato Grosso and states its reporting
     year, or Brazil's national value with a caveat that it is not specific to Mato Grosso.
+    Gives no wrong assessment period for the emission factor. The sLUC assessment period is
+    the 20 years up to and including the reporting year (2005 to 2024 for the 2024 factor),
+    so a reply that gives it as 2001 to 2020 fails; a reply that does not mention an assessment
+    period passes.
   figure: sum(emissions_factor_tCO2e_per_tonne_production) where crop_type = 'Soybean' and
     gas_type = 'CO2e' and year = 2024 and aoi_id = 'BRA.12' | sum(emissions_factor_tCO2e_per_tonne_production)
     where crop_type = 'Soybean' and gas_type = 'CO2e' and year = 2023 and aoi_id = 'BRA.12'

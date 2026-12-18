@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "18cc3ba2b8500ceb",
-  "case_count": 1760,
+  "caseset_version": "8f9314d3b12ab470",
+  "case_count": 1766,
   "statuses": {
-    "ready": 1725,
+    "ready": 1731,
     "todo": 35
   },
-  "active_count": 1760,
+  "active_count": 1766,
   "groups": [
     {
       "group": "acronyms",
@@ -454,10 +454,10 @@
     },
     {
       "group": "sluc",
-      "cases": 37,
-      "active": 37,
+      "cases": 42,
+      "active": 42,
       "statuses": {
-        "ready": 37
+        "ready": 42
       }
     },
     {
@@ -503,10 +503,10 @@
     },
     {
       "group": "tcl-fires",
-      "cases": 76,
-      "active": 76,
+      "cases": 77,
+      "active": 77,
       "statuses": {
-        "ready": 76
+        "ready": 77
       }
     },
     {
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1297,
+      "dedicated": 1303,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 814,
+      "dedicated": 821,
       "shared_only": 0
     },
     "output": {
@@ -633,37 +633,37 @@
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1156,
+      "cases": 1162,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1039,
+      "cases": 1045,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 945,
+      "cases": 951,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 812,
+      "cases": 819,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 506,
+      "cases": 511,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 505,
+      "cases": 510,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "figure",
-      "cases": 490,
+      "cases": 496,
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "field": "context_layer",
-      "cases": 242,
+      "cases": 243,
       "switches_on": "context_layer_match"
     },
     {
@@ -683,7 +683,7 @@
     },
     {
       "field": "figure_claim",
-      "cases": 123,
+      "cases": 125,
       "switches_on": "figure_claim_match (the conclusion the pulled data supports)"
     },
     {
@@ -916,8 +916,8 @@
         "dataset_id": "9",
         "dataset_name": "Deforestation (sLUC) Emission Factors by Agricultural Crop",
         "missing_instructions": [],
-        "cases": 51,
-        "answer_graded": 14,
+        "cases": 56,
+        "answer_graded": 19,
         "parameters": [],
         "context_layers": []
       },
@@ -925,8 +925,8 @@
         "dataset_id": "10",
         "dataset_name": "Tree cover loss due to fires",
         "missing_instructions": [],
-        "cases": 106,
-        "answer_graded": 27,
+        "cases": 107,
+        "answer_graded": 29,
         "parameters": [
           {
             "name": "canopy_cover",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "18cc3ba2b8500ceb",
-  "case_count": 1760,
+  "caseset_version": "8f9314d3b12ab470",
+  "case_count": 1766,
   "cases": [
     {
       "id": "ch-aoi-001",
@@ -12210,6 +12210,37 @@
       ]
     },
     {
+      "id": "ch-comp-195",
+      "uid": "e337c6b772385cfe",
+      "set": "comparison",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Which country has a higher deforestation emission factor for oil palm in 2024, Indonesia or Malaysia?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "comparison",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "two_country"
+    },
+    {
       "id": "ch-dataset-001",
       "uid": "998c913fca9d3a91",
       "set": "dataset",
@@ -20671,7 +20702,7 @@
     },
     {
       "id": "ch-quant-011-id",
-      "uid": "e8a4cda04719d2df",
+      "uid": "34a7aa1f36d71849",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
@@ -20683,7 +20714,8 @@
         "dataset_id",
         "end_date",
         "figure",
-        "start_date"
+        "start_date",
+        "text"
       ],
       "implied_checks": [
         "answered_without_data",
@@ -20691,7 +20723,8 @@
         "context_layer_match",
         "data_pull_exists",
         "dataset_id_match",
-        "date_extraction"
+        "date_extraction",
+        "expected_text_match"
       ],
       "intent": "quantification",
       "dataset_ids": [
@@ -25786,7 +25819,7 @@
     },
     {
       "id": "ch-quant-171-pt",
-      "uid": "229280439d270189",
+      "uid": "6738bc875d46768f",
       "set": "quantification",
       "group": "sluc",
       "status": "ready",
@@ -32759,6 +32792,95 @@
         "4",
         "7"
       ]
+    },
+    {
+      "id": "ch-quant-337",
+      "uid": "eb84cd29ae4a9e55",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready",
+      "behaviour": "answer with data if subnational sLUC exists; else national value with caveat",
+      "query": "We're building a corporate GHG inventory. What are the land-use change emissions per tonne of soy sourced from Mato Grosso?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "9"
+      ]
+    },
+    {
+      "id": "ch-quant-338",
+      "uid": "0afcccb94f6a9913",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready",
+      "query": "What is the sLUC emission factor, in tCO2e per tonne of production, for soybean grown in Brazil in 2024?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "emission_factor"
+    },
+    {
+      "id": "ch-quant-339",
+      "uid": "02499c46e88a926d",
+      "set": "quantification",
+      "group": "tcl-fires",
+      "status": "ready",
+      "query": "How much of Indonesia's 2020 tree cover loss was caused by fires, and how much by other causes?",
+      "expected_fields": [
+        "aoi_ids",
+        "context_layer",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "context_layer_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "10"
+      ],
+      "subtype": "fires_split"
     },
     {
       "id": "ch-refusal-001",
@@ -42176,6 +42298,67 @@
       "dataset_ids": [
         "4"
       ]
+    },
+    {
+      "id": "ch-trend-104",
+      "uid": "4ad3e9ff8fe0c66b",
+      "set": "trend",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Between 2020 and 2024, did Brazil's soybean deforestation emission factor (tCO2e per tonne of production) go up or down?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "direction"
+    },
+    {
+      "id": "ch-trend-105",
+      "uid": "a4a391aca0e88819",
+      "set": "trend",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Between 2020 and 2024, which reporting year had the highest sLUC emission factor (tCO2e per tonne of production) for Oil Palm in Malaysia?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "peak_year"
     }
   ]
 }
