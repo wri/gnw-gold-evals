@@ -107,6 +107,19 @@ SHARED: dict[str, tuple[str, str]] = {
 # charts_answer_judge: the judge's view of chart choice, which flaps between trials.
 # ground_truth_answer: judged, so info-only until it shows std <= 0.10 over 3 trials.
 # reply_language_match: a right answer in the wrong language does not mislead.
+# The checks from the BENCHMARK review of the 26 Nov 2026 run are new signals:
+# info-only, in no bucket, until AJ decides which ones gate (REVIEW_ROUND_CHECKS).
+REVIEW_ROUND_CHECKS: frozenset[str] = frozenset(
+    {
+        "style_words_absent",
+        "internal_text_absent",
+        "stray_dollar_absent",
+        "chart_categories_named",
+        "cited_links_resolve",
+        "cited_claims_supported",
+        "domain_pitfalls_avoided",
+    }
+)
 INFO_ONLY: frozenset[str] = frozenset(
     {
         "date_coverage",
@@ -115,6 +128,7 @@ INFO_ONLY: frozenset[str] = frozenset(
         "charts_answer_judge",
         "ground_truth_answer",
         "reply_language_match",
+        *REVIEW_ROUND_CHECKS,
     }
 )
 

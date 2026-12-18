@@ -954,3 +954,150 @@ def llm_judge_answer_period(
     if verdict not in ("pass", "fail", "not_applicable"):
         raise ValueError(f"answer_period verdict {judgement.verdict!r}")
     return {"verdict": verdict, "reason": judgement.reason}
+
+
+def llm_judge_citations(
+    query: str, answer: str, citations: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Whether each cited page supports what the reply credits to it.
+
+    ``citations`` are ``{"citation", "url", "claim", "page_text"}``: the
+    harness has already fetched each page and found the reply's sentences
+    that cite it (``citation_checks.claims_by_link``). The reviewer reads
+    meaning only; a figure counts as supported only when the page states
+    it, so the reviewer never computes one. Reasoning comes before the
+    verdict, per citation. BENCHMARK review of the 26 Nov 2026 run: claims
+    were credited to WRI posts that do not make them.
+    """
+
+    class CitationVerdict(BaseModel):
+        citation: int
+        reasoning: str
+        supported: bool
+
+    class CitationJudgement(BaseModel):
+        verdicts: list[CitationVerdict]
+
+    pages = "\n\n".join(
+        f"CITATION {c['citation']}\nURL: {c['url']}\n"
+        f"WHAT THE RESPONSE CREDITS TO IT: {c['claim']}\n"
+        f"TEXT OF THE CITED PAGE (trimmed):\n{c['page_text']}"
+        for c in citations
+    )
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "user",
+                """
+                You are checking whether the pages an AI assistant cites say
+                what the assistant credits to them.
+
+                USER QUESTION:
+                {query}
+
+                ACTUAL AGENT RESPONSE:
+                {answer}
+
+                {pages}
+
+                For each citation, decide whether the cited page supports
+                the statements the response attaches to it.
+                - supported: the page states it, in any wording. A page that
+                  states a broader point the statement plainly follows from
+                  also supports it.
+                - not supported: the page does not say it, says something
+                  different, or only covers the same topic, place or period
+                  without making the statement. A true statement the page
+                  does not make is not supported.
+                Do no arithmetic: a figure is supported only if the page
+                states that figure (as written or rounded). Judge only what
+                the response credits to each page, not the rest of it, and
+                not whether the statement is true. When a sentence presents
+                figures from the assistant's own data analysis and cites a
+                page for a point beside them, judge the point; the page need
+                not repeat the assistant's own figures.
+
+                Return one verdict per citation, with its number:
+                - citation: the citation number
+                - reasoning: one or two sentences on what the page says
+                - supported: true or false
+                """,
+            ),
+        ],
+    )
+    judgement = (prompt | HAIKU.with_structured_output(CitationJudgement)).invoke(
+        {"query": query, "answer": answer, "pages": pages}
+    )
+    return [verdict.model_dump() for verdict in judgement.verdicts]
+
+
+def llm_judge_domain_pitfalls(
+    query: str, answer: str, pitfalls: list[Any]
+) -> list[dict[str, Any]]:
+    """Whether the reply falls into any of the given known pitfalls.
+
+    ``pitfalls`` are ``domain_checks.Pitfall`` items whose topic words the
+    reply contains. For each, the reviewer first decides whether the reply
+    touches its topic at all (``not_applicable`` if not), then whether it
+    ``fell_in`` or ``avoided`` it, judging meaning only and computing
+    nothing. Reasoning comes before the verdict, per pitfall.
+    """
+
+    class PitfallVerdict(BaseModel):
+        id: str
+        reasoning: str
+        verdict: str  # "fell_in", "avoided" or "not_applicable"
+
+    class PitfallJudgement(BaseModel):
+        verdicts: list[PitfallVerdict]
+
+    rules = "\n\n".join(
+        f"PITFALL {p.id}\nTOPIC: {p.topic}\nRULE: {p.rule}" for p in pitfalls
+    )
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "user",
+                """
+                You are a specialist reviewer checking an AI assistant's reply
+                about forest and land data against known pitfalls. Each rule
+                below was set by the data's specialists; take it as true.
+
+                USER QUESTION:
+                {query}
+
+                ACTUAL AGENT RESPONSE:
+                {answer}
+
+                {rules}
+
+                For each pitfall, decide:
+                - not_applicable: the response does not make a statement on
+                  the pitfall's topic (a passing mention of the same word is
+                  not enough).
+                - fell_in: the response makes a statement the rule says is
+                  wrong.
+                - avoided: the response speaks to the topic and makes no
+                  statement the rule says is wrong.
+                Judge what the response states, not what it leaves out
+                unless the rule says so. Do no arithmetic.
+
+                Return one verdict per pitfall, with its id:
+                - id: the pitfall id
+                - reasoning: one or two sentences quoting or naming the
+                  statement you judged
+                - verdict: fell_in, avoided or not_applicable
+                """,
+            ),
+        ],
+    )
+    judgement = (prompt | HAIKU.with_structured_output(PitfallJudgement)).invoke(
+        {"query": query, "answer": answer, "rules": rules}
+    )
+    out = []
+    for verdict in judgement.verdicts:
+        value = verdict.verdict.strip().lower().replace(" ", "_").replace("-", "_")
+        if value not in ("fell_in", "avoided", "not_applicable"):
+            raise ValueError(f"domain pitfall verdict {verdict.verdict!r}")
+        out.append({"id": verdict.id, "reasoning": verdict.reasoning, "verdict": value})
+    return out

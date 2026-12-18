@@ -8,7 +8,9 @@ For when a check had a bug and the run has not been committed yet. The check
 is recomputed from each trial's saved agent state (the gzipped artifact the
 harness wrote before it scored the trial), the per-trial scores are replaced,
 and the merged `checks`, `reasons` and `buckets` are rebuilt with the
-harness's own `merge_trials` and `summarize_buckets`. Nothing else in the
+harness's own `merge_trials` and `summarize_buckets`. In runs whose trials
+keep their own reasons (written from 2026-12-18), each trial's reason is
+updated too; in older runs, the last trial's only. Nothing else in the
 record changes. The record gains a `rescored` entry and a methodology note,
 so a reader can tell the scores were recomputed and by which harness.
 
@@ -72,20 +74,52 @@ def tracked_at_head(path: Path) -> bool:
     return done.returncode == 0 and bool(done.stdout.strip())
 
 
+def keeps_trial_reasons(result: dict) -> bool:
+    """Runs written from 2026-12-18 keep each trial's reasons on the trial
+    (`cli.merge_trials`); older runs kept the last trial's only, on the row."""
+    trials = result.get("trials") or []
+    return bool(trials) and all("reasons" in trial for trial in trials)
+
+
+def _turns_detail(reasons: dict[str, str]) -> list[dict[str, Any]]:
+    """Per-turn reasons from the flat `t<N>.<check>` keys a trial stores."""
+    turns: list[dict[str, Any]] = []
+    for name, text in reasons.items():
+        number, _, check = name.partition(".")
+        index = int(number.removeprefix("t")) - 1
+        while len(turns) <= index:
+            turns.append({"reasons": None})
+        turns[index]["reasons"] = {**(turns[index]["reasons"] or {}), check: text}
+    return turns
+
+
 def trial_entries(result: dict) -> list[dict]:
     """Rebuild the per-trial entries that `merge_trials` folded into `result`.
 
     The merged row keeps the last trial's entry (its reasons, actuals, trace
-    URL), so the last rebuilt entry carries those; earlier trials keep only
-    what the ledger stored for them.
+    URL), so the last rebuilt entry carries those. Earlier trials keep what
+    the ledger stored for them: their own reasons and actuals in runs that
+    record them (`keeps_trial_reasons`), only their checks before that.
     """
     trials = result.get("trials")
     if not trials:
         return [copy.deepcopy(result)]
+    detail = keeps_trial_reasons(result)
+    multiturn = "turns_detail" in result
     entries = []
     for index, trial in enumerate(trials):
+        is_last = index == len(trials) - 1
         entry: dict[str, Any] = {"uid": result["uid"], "id": result["id"]}
         entry["checks"] = dict(trial["checks"])
+        if detail and trial["reasons"]:
+            # A conversation's reasons live per turn; the last trial takes
+            # its full turns_detail from the row below.
+            if not multiturn:
+                entry["reasons"] = dict(trial["reasons"])
+            elif not is_last:
+                entry["turns_detail"] = _turns_detail(trial["reasons"])
+        if detail and trial.get("actuals"):
+            entry["actuals"] = dict(trial["actuals"])
         if trial.get("latency_s") is not None:
             entry["latency_s"] = trial["latency_s"]
         if trial.get("stream_s") is not None:
@@ -94,7 +128,7 @@ def trial_entries(result: dict) -> list[dict]:
             entry["no_answer"] = trial["no_answer"]
         if trial.get("error"):
             entry["error"] = trial["error"]
-        if index == len(trials) - 1:
+        if is_last:
             for key, value in result.items():
                 if key not in _TRIAL_ONLY_KEYS and key not in entry:
                     entry[key] = copy.deepcopy(value)
@@ -102,9 +136,17 @@ def trial_entries(result: dict) -> list[dict]:
     return entries
 
 
-def refold(entries: list[dict]) -> dict:
-    """The merged row, by the harness's own merge. A one-trial row is its entry."""
-    return merge_trials(entries)
+def refold(entries: list[dict], trial_reasons: bool = True) -> dict:
+    """The merged row, by the harness's own merge. A one-trial row is its entry.
+
+    ``trial_reasons=False`` reproduces a run written before trials kept their
+    own reasons and actuals: the merge's per-trial copies are dropped."""
+    merged = merge_trials(entries)
+    if not trial_reasons and merged.get("trials"):
+        for trial in merged["trials"]:
+            trial.pop("reasons", None)
+            trial.pop("actuals", None)
+    return merged
 
 
 def load_state(artifacts: Path, uid: str, trial: int) -> dict[str, Any]:
@@ -119,7 +161,9 @@ def rescore_result(result: dict, check: str, artifacts: Path) -> tuple[dict, int
     """The rescored row and how many of its trials changed."""
     recompute = RESCORABLE[check]
     entries = trial_entries(result)
-    if refold(copy.deepcopy(entries)) != result:
+    # A one-trial row is its own entry, with its reasons on it.
+    detail = keeps_trial_reasons(result) or not result.get("trials")
+    if refold(copy.deepcopy(entries), detail) != result:
         raise RescoreError(
             f"{result['id']}: cannot rebuild the merged row from its trials; "
             "refusing to rescore a row the harness's merge does not reproduce"
@@ -138,14 +182,15 @@ def rescore_result(result: dict, check: str, artifacts: Path) -> tuple[dict, int
                 f"{result['id']} trial {index + 1}: scored {old} but the saved "
                 "state gives no score; the artifact is not the state that was scored"
             )
-        is_last = index == len(entries) - 1
-        old_reason = (entry.get("reasons") or {}).get(check) if is_last else None
+        # Older runs kept the last trial's reasons only, so only it is updated.
+        keeps_reason = detail or index == len(entries) - 1
+        old_reason = (entry.get("reasons") or {}).get(check) if keeps_reason else None
         new_reason = str(reason)[:REASON_TRIM] if reason else None
-        if score == old and (not is_last or new_reason == old_reason):
+        if score == old and (not keeps_reason or new_reason == old_reason):
             continue
         changed += 1
         entry["checks"][check] = score
-        if is_last:
+        if keeps_reason:
             reasons = dict(entry.get("reasons") or {})
             if new_reason:
                 reasons[check] = new_reason
@@ -157,7 +202,7 @@ def rescore_result(result: dict, check: str, artifacts: Path) -> tuple[dict, int
                 entry.pop("reasons", None)
     if not changed:
         return result, 0
-    return refold(entries), changed
+    return refold(entries, detail), changed
 
 
 def rescore_record(record: dict, check: str, artifacts: Path) -> tuple[dict, dict, list[dict]]:

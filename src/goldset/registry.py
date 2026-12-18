@@ -36,10 +36,15 @@ from goldset.evaluators.analysis_checks import (
     evaluate_chart_integrity,
     evaluate_class_values,
 )
+from goldset.evaluators.citation_checks import (
+    evaluate_cited_claims,
+    evaluate_cited_links,
+)
 from goldset.evaluators.codeact_checks import (
     evaluate_chart_data,
     evaluate_chart_route,
 )
+from goldset.evaluators.domain_checks import evaluate_domain_pitfalls
 from goldset.evaluators.explanation_checks import evaluate_answer_traceability
 from goldset.evaluators.figures import (
     evaluate_answer_period,
@@ -51,6 +56,12 @@ from goldset.evaluators.guards import evaluate_guards
 from goldset.evaluators.output_checks import (
     evaluate_chart_type,
     evaluate_chart_well_formed,
+)
+from goldset.evaluators.presentation_checks import (
+    evaluate_chart_categories,
+    evaluate_internal_text,
+    evaluate_stray_dollar,
+    evaluate_style_words,
 )
 from goldset.evaluators.reply_language import evaluate_reply_language
 from goldset.evaluators.scope_checks import evaluate_scope
@@ -75,6 +86,40 @@ class EvaluatorSpec:
     # stopped at an accepted aoi_choice nudge skips it too.
     presumes_area: bool = False
 
+
+def info_only(score_fields: tuple[str, ...], run: EvaluatorFn) -> EvaluatorFn:
+    """Run an info-only evaluator so that its own failure cannot touch a verdict.
+
+    An evaluator that raises turns the trial into an unscored error
+    (``runner.api``), which changes the row's verdict. For the review-round
+    checks, which must change none, an unexpected exception instead scores
+    their checks ``null`` and says why in each check's reason, so the fault
+    is still visible in the ledger.
+    """
+
+    def guarded(state, expected, query, dashboard):
+        try:
+            return run(state, expected, query, dashboard)
+        except Exception as error:  # recorded in the reasons, never a verdict
+            why = f"check failed, not scored: {type(error).__name__}: {error}"
+            out: dict[str, Any] = {}
+            for field in score_fields:
+                out[field] = None
+                out[f"{field.removesuffix('_score')}_reason"] = why
+            return out
+
+    return guarded
+
+
+_PRESENTATION = (
+    "style_words_absent_score",
+    "internal_text_absent_score",
+    "stray_dollar_absent_score",
+    "chart_categories_named_score",
+)
+_CITED_LINKS = ("cited_links_resolve_score",)
+_CITED_CLAIMS = ("cited_claims_supported_score",)
+_DOMAIN_PITFALLS = ("domain_pitfalls_avoided_score",)
 
 EVALUATORS: tuple[EvaluatorSpec, ...] = (
     EvaluatorSpec(
@@ -355,6 +400,50 @@ EVALUATORS: tuple[EvaluatorSpec, ...] = (
         run=lambda state, expected, query, dashboard: evaluate_reply_language(
             state, expected.language, query
         ),
+    ),
+    # BENCHMARK review of the 26 Nov 2026 run: what a reader sees, reported
+    # as issues beside the verdict. All info-only (buckets.INFO_ONLY) and
+    # expectation-free; no pull is presumed, since a nudge is read too. Each
+    # runs under `info_only`, so its own failure cannot touch a verdict.
+    EvaluatorSpec(
+        name="presentation",
+        kind="deterministic",
+        score_fields=_PRESENTATION,
+        run=info_only(_PRESENTATION, lambda state, expected, query, dashboard: {
+            **evaluate_style_words(state),
+            **evaluate_internal_text(state),
+            **evaluate_stray_dollar(state),
+            **evaluate_chart_categories(state),
+        }),
+    ),
+    # Citations: the reply's links open, and the cited pages say what the
+    # reply credits to them. Both fetch the pages at scoring time
+    # (evaluators/citation_checks.py, "Network").
+    EvaluatorSpec(
+        name="cited_links",
+        kind="deterministic",
+        score_fields=_CITED_LINKS,
+        run=info_only(_CITED_LINKS, lambda state, expected, query, dashboard: (
+            evaluate_cited_links(state)
+        )),
+    ),
+    EvaluatorSpec(
+        name="cited_claims",
+        kind="llm_judge",
+        score_fields=_CITED_CLAIMS,
+        run=info_only(_CITED_CLAIMS, lambda state, expected, query, dashboard: (
+            evaluate_cited_claims(state, query)
+        )),
+    ),
+    # Specialist rules an AI reviewer applies when the reply touches their
+    # topic (evaluators/domain_checks.py, PITFALLS).
+    EvaluatorSpec(
+        name="domain_pitfalls",
+        kind="llm_judge",
+        score_fields=_DOMAIN_PITFALLS,
+        run=info_only(_DOMAIN_PITFALLS, lambda state, expected, query, dashboard: (
+            evaluate_domain_pitfalls(state, query)
+        )),
     ),
 )
 
