@@ -38,10 +38,11 @@ Each ``failed_checks`` item carries the row's ``reason`` and ``actual``
 aligned with ``per_trial``. Each question also carries ``issues``: the
 review-round checks (``buckets.REVIEW_ROUND_CHECKS``: style words, internal
 text, stray ``$``, unnamed chart categories, dead links, unsupported
-citations, domain pitfalls) that flagged at least one trial, in the same
-shape, when there are any. They are info-only, so they never touch a verdict or a rate. The
-frontend does not read these keys yet; its ``z.object`` parser drops keys
-it does not know, so they are safe to add.
+citations, domain pitfalls, citations the blog search did not give) that
+flagged at least one trial, in the same shape, when there are any. They are
+info-only, so they never touch a verdict or a rate. The frontend does not
+read these keys yet; its ``z.object`` parser drops keys it does not know,
+so they are safe to add.
 
 **Combined pages** (``--base <earlier run>``, repeatable): after a few
 members' cases are revised, rerun only those members (``gold run --benchmark

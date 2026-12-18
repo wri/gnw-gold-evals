@@ -118,6 +118,7 @@ REVIEW_ROUND_CHECKS: frozenset[str] = frozenset(
         "cited_links_resolve",
         "cited_claims_supported",
         "domain_pitfalls_avoided",
+        "cited_claims_in_search_result",
     }
 )
 INFO_ONLY: frozenset[str] = frozenset(

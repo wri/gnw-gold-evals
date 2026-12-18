@@ -38,6 +38,7 @@ from goldset.evaluators.analysis_checks import (
 )
 from goldset.evaluators.citation_checks import (
     evaluate_cited_claims,
+    evaluate_cited_claims_in_search,
     evaluate_cited_links,
 )
 from goldset.evaluators.codeact_checks import (
@@ -120,6 +121,7 @@ _PRESENTATION = (
 _CITED_LINKS = ("cited_links_resolve_score",)
 _CITED_CLAIMS = ("cited_claims_supported_score",)
 _DOMAIN_PITFALLS = ("domain_pitfalls_avoided_score",)
+_CITED_IN_SEARCH = ("cited_claims_in_search_result_score",)
 
 EVALUATORS: tuple[EvaluatorSpec, ...] = (
     EvaluatorSpec(
@@ -443,6 +445,18 @@ EVALUATORS: tuple[EvaluatorSpec, ...] = (
         score_fields=_DOMAIN_PITFALLS,
         run=info_only(_DOMAIN_PITFALLS, lambda state, expected, query, dashboard: (
             evaluate_domain_pitfalls(state, query)
+        )),
+    ),
+    # Whether the blog search the agent ran states what the reply credits to
+    # each cited article. No network: it reads the stored search output, so
+    # beside cited_claims it tells whether a wrong attribution came from the
+    # search step or the reply (evaluators/citation_checks.py).
+    EvaluatorSpec(
+        name="cited_claims_in_search",
+        kind="llm_judge",
+        score_fields=_CITED_IN_SEARCH,
+        run=info_only(_CITED_IN_SEARCH, lambda state, expected, query, dashboard: (
+            evaluate_cited_claims_in_search(state, query)
         )),
     ),
 )

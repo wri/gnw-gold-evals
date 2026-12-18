@@ -766,6 +766,7 @@
       "answer_traceability",
       "chart_categories_named",
       "charts_answer_judge",
+      "cited_claims_in_search_result",
       "cited_claims_supported",
       "cited_links_resolve",
       "class_value_match",
