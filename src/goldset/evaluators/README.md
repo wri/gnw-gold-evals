@@ -96,6 +96,7 @@ This is the canonical check-to-bucket map; other docs link here. Bucket tags com
 | [`chart_categories_named`](#chart_categories_named) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_chart_categories` | any row with charts |
 | [`cited_links_resolve`](#cited_links_resolve) | none | info-only (review round) | deterministic (network) | `citation_checks.evaluate_cited_links` | any reply with a link |
 | [`cited_claims_supported`](#cited_claims_supported) | none | info-only (review round) | judge (network) | `citation_checks.evaluate_cited_claims` | any reply that cites a page through a markdown link |
+| [`domain_pitfalls_avoided`](#domain_pitfalls_avoided) | none | info-only (review round) | judge | `domain_checks.evaluate_domain_pitfalls` | any reply that contains a pitfall's topic words |
 
 Two expected fields switch on no check of their own: `aoi_source` is read only by `dashboard_aoi_match`, and `dataset_name` by no check at all (it still counts toward the uid, like every expected value). Do not read either as coverage.
 
@@ -818,6 +819,32 @@ No bucket · info-only · judge, needs the network · `citation_checks.evaluate_
 - Whether a true claim fails when its cited source does not support it is one of the review's open decisions. This check reports it; it does not decide it.
 - Only the default judge backend (Haiku) is supported, as for `figure_claim_match` and `answer_period_match`.
 
+## `domain_pitfalls_avoided`
+
+No bucket · info-only · judge · `domain_checks.evaluate_domain_pitfalls` · runs when: the reply contains a pitfall's topic words
+
+**Measures.** Whether the reply falls into a known specialist pitfall. `domain_checks.PITFALLS` is a short list, versioned by `PITFALLS_VERSION`, of rules the reviewers of the 26 Nov run applied and the scorer could not; each has an `id`, a `topic`, a `trigger` (a regular expression over the reply, in English), the `rule` text and its `source`:
+
+| id | Rule, in short | Source |
+|---|---|---|
+| `sluc_assessment_period` | An sLUC emission factor's assessment period is the 20 years up to and including its reporting year (2005 to 2024 for 2024); "2001 to 2020 for every year" is wrong. | bm26-177, 184, 188, 190, 191 |
+| `drivers_no_annual_figures` | Driver shares cover 2001 to 2025 as a whole; presenting them as one year's is wrong; a year's loss with the labelled 2001 to 2025 shares is right. | bm26-152 |
+| `concessions_not_cause` | Loss inside a logging concession does not show that logging caused it. | bm26-194 |
+| `no_buffer_or_radius` | Horizon cannot analyse a buffer or radius around a point or boundary; saying it did, or offering to, is wrong. | bm26-053, 076 |
+| `invalid_value_meaning` | A fractional value such as 0.8 is not a documented tree cover gain pixel value; giving it a meaning is wrong. | bm26-274 |
+
+Only the pitfalls whose trigger matches go to the AI reviewer (`llm_judges.llm_judge_domain_pitfalls`), with the question and the reply. Per pitfall it gives its reasoning, then a verdict: `not_applicable` (the reply makes no statement on the topic), `fell_in` (it makes one the rule calls wrong) or `avoided`. It takes the rules as given and decides meaning only, never a number. A specialist adds a pitfall by adding an entry (and bumping `PITFALLS_VERSION`); no other code changes.
+
+**Scores.** `1.0` when at least one triggered pitfall applies and the reply avoids every one that applies · `0.0` when it falls into any · `null` with no reply, when no trigger matches (no reviewer call), when the reviewer finds none applies, or when the judge call failed.
+
+**Evidence.** `reasons.domain_pitfalls_avoided`: the rules' version, then each applicable pitfall with its verdict and the reviewer's reasoning · `actuals.domain_pitfalls_avoided` (failing rows only): `actual_domain_pitfalls`, the ids fallen into.
+
+**Triage.**
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`.
+- Triggers are English. A reply in another language reaches the reviewer only through English terms it keeps (dataset names usually stay English), so the check abstains more often there.
+- The rules are the specialists' (David for sLUC, Michelle for drivers and logging). Route a disputed verdict to them, and fix the rule, not the case.
+- Only the default judge backend (Haiku) is supported.
+
 ## Info-only checks
 
 An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affects a row verdict or the release gate: `tools/diff_runs.py` lists its regressions but never fails `--fail-on-regression` or `--fail-on-coverage-loss` on them (its headline shows them as a separate info-only count), `tools/flakiness.py` labels it `info-only` instead of holding it to a stability limit, and COVERAGE.md leaves it out of its coverage counts.
@@ -833,6 +860,7 @@ An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affe
 | `style_words_absent`, `internal_text_absent`, `stray_dollar_absent`, `chart_categories_named` | New signals from the 26 Nov 2026 review, reported as issues beside the verdict: the reviewers did not find these problems misleading on their own. | AJ's decision that one of them gates. No threshold applies. |
 | `cited_links_resolve` | New signal from the 26 Nov 2026 review; it depends on the network and on other hosts. | AJ's decision, after a 3-trial run shows how often it is `null`. |
 | `cited_claims_supported` | Judged, and new: every new judged check starts info-only. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision on whether a true claim its source does not make fails. |
+| `domain_pitfalls_avoided` | Judged, and new. | A standard deviation of at most 0.10 over 3 trials, a specialist's check of its verdicts on the sLUC, drivers and concessions answers, and AJ's decision. |
 
 New judged checks start info-only and gate only once a 3-trial run shows a standard deviation of at most 0.10. Three judged checks gate without having passed that step (`agent_answer`, `expected_text_match` and `clarification_requested`), because they came from the earlier gnw-evals harness already gating; `tools/flakiness.py` still holds them to the judged limit. The BENCHMARK draft-5 judged checks `figure_claim_match` and `answer_period_match` also gate from their first run, by AJ's choice (2026-10-27). `figure_claim_match` needs `figure_claim`, which no GOLD case sets; `answer_period_match` runs on any case with `start_date` or `end_date`, GOLD cases included.
 

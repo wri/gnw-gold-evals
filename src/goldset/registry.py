@@ -44,6 +44,7 @@ from goldset.evaluators.codeact_checks import (
     evaluate_chart_data,
     evaluate_chart_route,
 )
+from goldset.evaluators.domain_checks import evaluate_domain_pitfalls
 from goldset.evaluators.explanation_checks import evaluate_answer_traceability
 from goldset.evaluators.figures import (
     evaluate_answer_period,
@@ -399,6 +400,16 @@ EVALUATORS: tuple[EvaluatorSpec, ...] = (
         kind="llm_judge",
         score_fields=("cited_claims_supported_score",),
         run=lambda state, expected, query, dashboard: evaluate_cited_claims(state, query),
+    ),
+    # Specialist rules an AI reviewer applies when the reply touches their
+    # topic (evaluators/domain_checks.py, PITFALLS).
+    EvaluatorSpec(
+        name="domain_pitfalls",
+        kind="llm_judge",
+        score_fields=("domain_pitfalls_avoided_score",),
+        run=lambda state, expected, query, dashboard: evaluate_domain_pitfalls(
+            state, query
+        ),
     ),
 )
 

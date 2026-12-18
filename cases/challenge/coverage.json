@@ -1210,6 +1210,7 @@
       "cited_links_resolve",
       "class_value_match",
       "date_coverage",
+      "domain_pitfalls_avoided",
       "ground_truth_answer",
       "internal_text_absent",
       "reply_language_match",

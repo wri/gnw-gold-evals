@@ -125,6 +125,7 @@ ACTUALS_FOR_CHECK = {
     "stray_dollar_absent": ("actual_stray_dollars",),
     "cited_links_resolve": ("actual_dead_links",),
     "cited_claims_supported": ("actual_unsupported_citations",),
+    "domain_pitfalls_avoided": ("actual_domain_pitfalls",),
 }
 ACTUAL_TRIM = 300
 

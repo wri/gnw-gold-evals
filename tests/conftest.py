@@ -30,5 +30,6 @@ def _no_network_or_llm_for_review_checks(monkeypatch):
     citation_checks.fetch_page.cache_clear()
     monkeypatch.setattr(citation_checks, "http_get", no_network)
     monkeypatch.setattr(llm_judges, "llm_judge_citations", no_llm)
+    monkeypatch.setattr(llm_judges, "llm_judge_domain_pitfalls", no_llm)
     yield
     citation_checks.fetch_page.cache_clear()
