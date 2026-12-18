@@ -126,6 +126,7 @@ ACTUALS_FOR_CHECK = {
     "cited_links_resolve": ("actual_dead_links",),
     "cited_claims_supported": ("actual_unsupported_citations",),
     "domain_pitfalls_avoided": ("actual_domain_pitfalls",),
+    "cited_claims_in_search_result": ("actual_claims_not_in_search",),
 }
 ACTUAL_TRIM = 300
 

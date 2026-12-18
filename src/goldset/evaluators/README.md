@@ -97,6 +97,7 @@ This is the canonical check-to-bucket map; other docs link here. Bucket tags com
 | [`cited_links_resolve`](#cited_links_resolve) | none | info-only (review round) | deterministic (network) | `citation_checks.evaluate_cited_links` | any reply with a link |
 | [`cited_claims_supported`](#cited_claims_supported) | none | info-only (review round) | judge (network) | `citation_checks.evaluate_cited_claims` | any reply that cites a page through a markdown link |
 | [`domain_pitfalls_avoided`](#domain_pitfalls_avoided) | none | info-only (review round) | judge | `domain_checks.evaluate_domain_pitfalls` | any reply that contains a pitfall's topic words |
+| [`cited_claims_in_search_result`](#cited_claims_in_search_result) | none | info-only (review round) | judge (no network) | `citation_checks.evaluate_cited_claims_in_search` | any reply that cites a page through a markdown link, in an attempt that ran `search_blogs` |
 
 Two expected fields switch on no check of their own: `aoi_source` is read only by `dashboard_aoi_match`, and `dataset_name` by no check at all (it still counts toward the uid, like every expected value). Do not read either as coverage.
 
@@ -817,6 +818,7 @@ No bucket · info-only · judge, needs the network · `citation_checks.evaluate_
 **Triage.**
 - A judge outage stays out of `judge_errors`, as for `ground_truth_answer`: an info-only check must not turn a row to `error`.
 - Whether a true claim fails when its cited source does not support it is one of the review's open decisions. This check reports it; it does not decide it.
+- To tell whether an unsupported claim came from the blog-search step or from the final reply, read [`cited_claims_in_search_result`](#cited_claims_in_search_result) on the same attempt.
 - Only the default judge backend (Haiku) is supported, as for `figure_claim_match` and `answer_period_match`.
 
 ## `domain_pitfalls_avoided`
@@ -845,6 +847,39 @@ Only the pitfalls whose trigger matches go to the AI reviewer (`llm_judges.llm_j
 - The rules are the specialists' (David for sLUC, Michelle for drivers and logging). Route a disputed verdict to them, and fix the rule, not the case.
 - Only the default judge backend (Haiku) is supported.
 
+## `cited_claims_in_search_result`
+
+No bucket · info-only · judge, no network · `citation_checks.evaluate_cited_claims_in_search` · runs when: the reply cites a page through a markdown link and the attempt ran `search_blogs`
+
+**Measures.** Whether the blog search the agent ran says what the reply credits to each cited article. The `search_blogs` result in the agent's state is not article text: it is a summary written by the blog-search subagent, with numbered markers that point to article links. On the 26 Nov run, 75 of the 84 searches wrote each marker as a link beside the text (`[2](url)`), 8 also used bare markers (`[1, 2]`) that point to a numbered link list at the end, and one (bm26-193 t1) gave markers with no links at all. Code finds, for each article the reply links (at most 10, `MAX_LINKS`), the sentences that cite it (`claims_by_link`, as for `cited_claims_supported`), and sorts the link:
+
+- **Named in a search result.** It goes to the AI reviewer (`llm_judges.llm_judge_search_citations`) with its sentences, the question, the reply and the search results. In the search results code first writes every marker as the link it points to (`sources_named`: `[source: URL]`), so the reviewer matches by article, never by number: a reviewer shown the reply's numbering and the search's numbering matched them up. Per citation the reviewer lists each point the reply credits to the article and where the search result states it, then gives a verdict: `found` (every point, under this article), `other_article` (every point is in the search result, but at least one under another article or none) or `not_found` (at least one point is not in it at all). A sentence that cites several articles together may share its points between them. It computes nothing: a figure counts only when the search result states it.
+- **Named in no tool's output.** The reply cites a link the search never returned. Code makes that finding without asking the reviewer.
+- **Named only in another tool's output** (a dataset's reference page in `pick_dataset`'s result, say). Not a search citation: it is left out and listed in the reason.
+
+Links are compared by host (without `www.`) and path (without a trailing slash), ignoring scheme, query and anchor. A conversation's state holds every turn's tool results, so a later turn's reply is read against every search in the conversation, all of which the agent had.
+
+**Scores.** `1.0` when the reviewer finds every judged claim under its own article and no cited link went unreturned · `0.0` when any claim is `other_article` or `not_found`, or any cited link was never returned (that finding is made in code, so it stands when the judge call fails) · `null` when the reply cites no page through a markdown link (nothing to compare), the attempt has no `search_blogs` output (the citations did not come from a blog search, so there is nothing to compare them with; `cited_links_resolve` and `cited_claims_supported` still read them), every cited link came from another tool, or the judge call failed or judged no citation and code found no unreturned link.
+
+**Evidence.** `reasons.cited_claims_in_search_result`: a summary first (`as the search gave them: [1], [3] · added by the reply: [2]`), then per citation its number, URL, finding and the reviewer's reasoning, then any links left out. The findings read: `in the search result for this article`; `in the search result, but credited there to another article or to none: the reply moved it`; `not in the search result: the reply added it`; `the search never returned this link: the reply added it` · `actuals.cited_claims_in_search_result` (failing rows only): `actual_claims_not_in_search`, each such link with its finding in short.
+
+**Triage.** Read it beside [`cited_claims_supported`](#cited_claims_supported), citation by citation, to tell where a wrong attribution came from:
+
+| `cited_claims_supported` says | This check says | The wrong attribution came from |
+|---|---|---|
+| the page does not support the claim | in the search result for this article | the blog-search step: its summary credited the article with the claim, and the reply passed it on |
+| the page does not support the claim | not in the search result, or credited there to another article | the final reply |
+| `null` (the link is dead) | the search never returned this link | the final reply, which gave a link of its own (bm26-193 t1: four links, all 404) |
+| the page supports the claim | not in the search result, or credited there to another article | no wrong attribution: the reply added a supported claim the search did not give |
+
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`.
+- Cost: one reviewer call per attempt that ran `search_blogs` and cites a link the search returned; none for the others. With `cited_claims_supported` and `domain_pitfalls_avoided`, an attempt can now take three Haiku calls.
+- Only the default judge backend (Haiku) is supported.
+
+**Rescoring.** It needs no network, since it reads the full search result in the agent's state at scoring time, but `tools/rescore_run.py` still cannot recompute it, as for every judged check: the tool makes no reviewer call. A recompute from the run artifacts would also be unsafe: they keep only the first 3,000 characters of each tool output (`artifacts.TOOL_OUTPUT_LIMIT`; 12 of the 84 searches on the 26 Nov run were cut there), so a link named late in a long search would read as never returned.
+
+**Why it is built this way.** AJ asked (18 Dec 2026) for a second check that compares the reply with the stored search result instead of the cited page. It needs no fetch, so pages rendered by script (the GFW and GNW blogs), which give `cited_claims_supported` no text, do not stop it, and beside that check it says which step went wrong. Links are matched in code and only meaning goes to the reviewer, which never sees a number it could confuse with another.
+
 ## Info-only checks
 
 An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affects a row verdict or the release gate: `tools/diff_runs.py` lists its regressions but never fails `--fail-on-regression` or `--fail-on-coverage-loss` on them (its headline shows them as a separate info-only count), `tools/flakiness.py` labels it `info-only` instead of holding it to a stability limit, and COVERAGE.md leaves it out of its coverage counts.
@@ -861,6 +896,7 @@ An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affe
 | `cited_links_resolve` | New signal from the 26 Nov 2026 review; it depends on the network and on other hosts. | AJ's decision, after a 3-trial run shows how often it is `null`. |
 | `cited_claims_supported` | Judged, and new: every new judged check starts info-only. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision on whether a true claim its source does not make fails. |
 | `domain_pitfalls_avoided` | Judged, and new. | A standard deviation of at most 0.10 over 3 trials, a specialist's check of its verdicts on the sLUC, drivers and concessions answers, and AJ's decision. |
+| `cited_claims_in_search_result` | Judged, and new; it says where a wrong attribution came from, not whether the answer misleads. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision, which goes with the one on `cited_claims_supported`. |
 
 New judged checks start info-only and gate only once a 3-trial run shows a standard deviation of at most 0.10. Three judged checks gate without having passed that step (`agent_answer`, `expected_text_match` and `clarification_requested`), because they came from the earlier gnw-evals harness already gating; `tools/flakiness.py` still holds them to the judged limit. The BENCHMARK draft-5 judged checks `figure_claim_match` and `answer_period_match` also gate from their first run, by AJ's choice (2026-10-27). `figure_claim_match` needs `figure_claim`, which no GOLD case sets; `answer_period_match` runs on any case with `start_date` or `end_date`, GOLD cases included.
 

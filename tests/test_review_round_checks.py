@@ -37,6 +37,21 @@ from goldset.registry import ALL_SCORE_FIELDS  # noqa: E402
 RUN = ROOT / "results" / "benchmark" / "runs" / "20261126T163354Z_prod.json"
 
 
+def test_the_proof_covers_every_review_round_check():
+    # Pinned so that adding a check is a deliberate, visible edit: every
+    # check listed here goes through the proof below on the 26 Nov run.
+    assert REVIEW_ROUND_CHECKS == {
+        "style_words_absent",
+        "internal_text_absent",
+        "stray_dollar_absent",
+        "chart_categories_named",
+        "cited_links_resolve",
+        "cited_claims_supported",
+        "domain_pitfalls_avoided",
+        "cited_claims_in_search_result",
+    }
+
+
 def test_review_round_checks_are_registered_info_only_and_in_no_bucket():
     registered = {field.removesuffix("_score") for field in ALL_SCORE_FIELDS}
     assert REVIEW_ROUND_CHECKS <= registered
@@ -102,4 +117,33 @@ def test_a_review_round_check_that_raises_scores_null_and_says_why(monkeypatch):
     for check in ("style_words_absent", "internal_text_absent", "stray_dollar_absent"):
         assert evaluations[f"{check}_score"] is None
         assert evaluations[f"{check}_reason"].startswith("check failed, not scored: KeyError")
+    assert evaluations["judge_errors"] == []
+
+
+def test_the_search_citation_check_runs_in_the_registry_without_network_or_judge():
+    """bm26-193 t1 cites four links its blog search never returned: a finding
+    made in code, so it scores with the network and the reviewer switched
+    off (tests/conftest.py), and adds nothing to judge_errors."""
+    from types import SimpleNamespace
+
+    from goldset.eval_types import ExpectedData
+    from goldset.runner.base import BaseTestRunner
+
+    class Probe(BaseTestRunner):
+        async def run_test(self, query, expected_data):  # pragma: no cover
+            raise NotImplementedError
+
+    item = json.loads(
+        (ROOT / "tests" / "fixtures" / "review_2026_11_26.json").read_text(encoding="utf-8")
+    )["bm26-193_t1"]
+    [output] = item["search_blogs"]
+    state = {"messages": [
+        SimpleNamespace(content="", tool_calls=[{"name": "search_blogs", "args": {}, "id": "s"}]),
+        SimpleNamespace(content=output, tool_call_id="s"),
+        SimpleNamespace(content=item["final_answer"]),
+    ], "charts_data": []}
+    evaluations = Probe()._run_evaluations(state, ExpectedData(), item["query"], None)
+    assert evaluations["cited_claims_in_search_result_score"] == 0.0
+    assert evaluations["actual_claims_not_in_search"].count("link not returned") == 4
+    assert evaluations["cited_claims_supported_score"] is None  # pages not fetched
     assert evaluations["judge_errors"] == []
