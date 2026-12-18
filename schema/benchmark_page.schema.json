@@ -516,6 +516,26 @@
               "type": "null"
             }
           ]
+        },
+        "per_trial_reason": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Each trial's reason, aligned with per_trial. Pages from runs written from 2026-12-18 only (trials keep their own reasons); the frontend does not read it yet and its z.object drops it."
+        },
+        "per_trial_actual": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Each trial's actual for the check, aligned with per_trial; as per_trial_reason."
         }
       },
       "required": [

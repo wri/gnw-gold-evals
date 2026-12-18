@@ -95,6 +95,21 @@ def test_page_questions_carry_attempts_and_failed_checks(tmp_path):
     assert b["verdict"] == "fail" and b["primary_failure"] == "retrieval"
     [failed] = b["failed_checks"]
     assert failed["check"] == "aoi_id_match" and failed["per_trial"] == [False, False, True]
+    # A run written before trials kept their own reasons has none per trial.
+    assert "per_trial_reason" not in failed and "per_trial_actual" not in failed
+
+
+def test_failed_checks_carry_each_trials_reason_when_the_run_keeps_them():
+    trials = [
+        {"checks": {"aoi_id_match": 0.0}, "reasons": {},
+         "actuals": {"aoi_id_match": "['BRA.13_1']"}},
+        {"checks": {"aoi_id_match": 0.0}, "reasons": {"aoi_id_match": "no area"}},
+        {"checks": {"aoi_id_match": 1.0}, "reasons": {}},
+    ]
+    entry = {"checks": {"aoi_id_match": 0.0}, "trials": trials}
+    [failed] = bp.failed_checks(entry)
+    assert failed["per_trial_reason"] == [None, "no area", None]
+    assert failed["per_trial_actual"] == ["['BRA.13_1']", None, None]
 
 
 # --- failure modes by accuracy standard --------------------------------------
