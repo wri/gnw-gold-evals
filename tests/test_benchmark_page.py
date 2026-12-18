@@ -99,6 +99,23 @@ def test_page_questions_carry_attempts_and_failed_checks(tmp_path):
     assert "per_trial_reason" not in failed and "per_trial_actual" not in failed
 
 
+def test_review_round_issues_sit_beside_the_verdict(tmp_path):
+    run, bench, cases, art = setup(tmp_path)
+    a = run["results"][0]
+    for trial, value in zip(a["trials"], (0.0, 1.0, None)):
+        trial["checks"] = {**trial["checks"], "stray_dollar_absent": value}  # trials share dicts
+        trial["reasons"] = {"stray_dollar_absent": "2 stray $"} if value == 0.0 else {}
+    a["checks"]["stray_dollar_absent"] = 0.0
+    q = {q["id"]: q for q in bp.build_page(run, bench, cases, art)["questions"]}["ch-mon-001"]
+    assert q["issues"] == [{
+        "check": "stray_dollar_absent", "per_trial": [False, True, None], "reason": None,
+        "per_trial_reason": ["2 stray $", None, None], "per_trial_actual": [None, None, None],
+    }]
+    # Info-only: the verdict, the trials and the failed checks are as before.
+    assert q["trials_right"] == [True, True, False] and q["verdict"] == "pass"
+    assert [f["check"] for f in q["failed_checks"]] == ["aoi_id_match"]
+
+
 def test_failed_checks_carry_each_trials_reason_when_the_run_keeps_them():
     trials = [
         {"checks": {"aoi_id_match": 0.0}, "reasons": {},
