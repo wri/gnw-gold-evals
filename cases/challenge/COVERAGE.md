@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 40b5eb2436cd4d12` · 1758 cases · ready 1723 · todo 35 · **1758 active** (everything but `not doing` runs by default)
+`caseset_version 18cc3ba2b8500ceb` · 1760 cases · ready 1725 · todo 35 · **1760 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-18_
 
@@ -48,11 +48,11 @@ _Last updated: 2026-12-18_
 | grasslands | 61 | 61 | ready 61 |
 | integrated-alerts | 64 | 64 | ready 64 |
 | land-cover | 81 | 81 | ready 81 |
-| many-areas | 51 | 51 | ready 51 |
+| many-areas | 52 | 52 | ready 52 |
 | many_areas | 5 | 5 | ready 5 |
 | method | 76 | 76 | ready 76 |
 | monthly_recent | 3 | 3 | ready 3 |
-| multi | 17 | 17 | ready 17 |
+| multi | 18 | 18 | ready 18 |
 | multilingual | 40 | 40 | ready 40 |
 | natural-lands | 54 | 54 | ready 53, todo 1 |
 | no_aoi | 1 | 1 | ready 1 |
@@ -104,35 +104,35 @@ exists.
 
 | bucket | via dedicated check | via shared only | total | of active |
 |---|---|---|---|---|
-| retrieval | 1295 | 0 | 1295 | 74% |
+| retrieval | 1297 | 0 | 1297 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 813 | 0 | 813 | 46% |
+| explanation | 814 | 0 | 814 | 46% |
 | output | 0 | 0 | 0 | 0% |
-| scope | 543 | 0 | 543 | 31% |
+| scope | 546 | 0 | 546 | 31% |
 
 ## Expected-field census (active cases)
 
 | field | cases | switches on |
 |---|---|---|
-| dataset_id | 1155 | dataset_id_match |
-| aoi_ids | 1037 | aoi_id_match |
-| data_pull | 946 | data_pull_exists, answered_without_data |
-| text | 811 | expected_text_match |
+| dataset_id | 1156 | dataset_id_match |
+| aoi_ids | 1039 | aoi_id_match |
+| data_pull | 945 | data_pull_exists, answered_without_data |
+| text | 812 | expected_text_match |
 | start_date | 506 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | end_date | 505 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| figure | 489 | figure_match (computed from the agent's own pulled table) |
+| figure | 490 | figure_match (computed from the agent's own pulled table) |
 | forbidden_tools | 270 | forbidden_tools_absent |
 | context_layer | 242 | context_layer_match |
 | scope | 187 | scope_match |
 | figure_claim | 123 | figure_claim_match (the conclusion the pulled data supports) |
-| accept_nudge_offering | 80 | accepted_nudge_match (nudge path; pull-path checks n/a there) |
+| accept_nudge_offering | 81 | accepted_nudge_match (nudge path; pull-path checks n/a there) |
 | date_tolerance_days | 79 | date_extraction (days a window may fall short of a bound) |
 | dataset_parameters | 40 | dataset_parameter_match |
 | chart_route | 32 | chart_route_match (codeact or curated; no chart fails) |
 | chart_series | 24 | chart_data_match (computed from the agent's own pulled table) |
 | clarification | 15 | clarification_requested |
+| accept_aoi_nudge_offering | 12 | accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there) |
 | nudge_type | 12 | nudge_match |
-| accept_aoi_nudge_offering | 10 | accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there) |
 | nudge_options | 6 | nudge_match |
 | accept_blog_sources | 5 | accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts |
 | accept_fixed_period | 4 | answer_period_match (the data only come as this YYYY-YYYY period; a reply that says so passes) |
@@ -167,11 +167,11 @@ answer-graded column) exercise the other three.
 | 1 | Global land cover | 104 | 39 | — | — |
 | 2 | Global natural/semi-natural grassland extent | 69 | 8 | — | — |
 | 3 | SBTN Natural Lands Map | 84 | 24 | — | — |
-| 4 | Tree cover loss | 381 | 138 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
+| 4 | Tree cover loss | 382 | 139 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
 | 5 | Tree cover gain | 57 | 9 | — | — |
 | 6 | Forest greenhouse gas net flux | 76 | 17 | canopy_cover ×5 | — |
 | 7 | Tree cover | 79 | 33 | canopy_cover ×12 | primary_forest ×14 |
-| 8 | Tree cover loss by dominant driver | 95 | 46 | canopy_cover ×4 | — |
+| 8 | Tree cover loss by dominant driver | 96 | 47 | canopy_cover ×4 | — |
 | 9 | Deforestation (sLUC) Emission Factors by Agricultural Crop | 51 | 14 | — | — |
 | 10 | Tree cover loss due to fires | 106 | 27 | canopy_cover ×4 | primary_forest ×8, intact_forest ×3 |
 | 11 | Integrated alerts | 163 | 53 | — | natural_lands ×4 |

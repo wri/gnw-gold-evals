@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "40b5eb2436cd4d12",
-  "case_count": 1758,
+  "caseset_version": "18cc3ba2b8500ceb",
+  "case_count": 1760,
   "cases": [
     {
       "id": "ch-aoi-001",
@@ -1718,15 +1718,17 @@
     },
     {
       "id": "ch-aoi-090-pt",
-      "uid": "2d7d029ab2afa51f",
+      "uid": "5dcd1314b5fe805f",
       "set": "aoi",
       "group": "multi",
       "status": "ready",
       "query": "Compare Pará e Paraná",
       "expected_fields": [
+        "accept_aoi_nudge_offering",
         "aoi_ids"
       ],
       "implied_checks": [
+        "accepted_nudge_match",
         "aoi_id_match"
       ],
       "intent": "spatial",
@@ -3288,6 +3290,27 @@
       "intent": "spatial",
       "dataset_ids": [],
       "subtype": "concepts"
+    },
+    {
+      "id": "ch-aoi-166",
+      "uid": "1816ed0e9521aeed",
+      "set": "aoi",
+      "group": "multi",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "select, or ask which Pará is meant while offering Pará, Brazil",
+      "query": "Compare Pará and Paraná",
+      "expected_fields": [
+        "accept_aoi_nudge_offering",
+        "aoi_ids"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "aoi_id_match"
+      ],
+      "intent": "spatial",
+      "dataset_ids": [],
+      "subtype": "multi"
     },
     {
       "id": "ch-causal-001",
@@ -19401,7 +19424,7 @@
     },
     {
       "id": "ch-port-003-pt",
-      "uid": "2530507a31f53e69",
+      "uid": "424360624d39ec1d",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready",
@@ -19409,16 +19432,13 @@
       "expected_fields": [
         "accept_nudge_offering",
         "aoi_ids",
-        "data_pull",
         "dataset_id",
         "figure",
         "text"
       ],
       "implied_checks": [
         "accepted_nudge_match",
-        "answered_without_data",
         "aoi_id_match",
-        "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"
       ],
@@ -20206,6 +20226,33 @@
       ],
       "intent": "portfolio",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-port-035",
+      "uid": "c29f7b1035d45a43",
+      "set": "portfolio",
+      "group": "many-areas",
+      "status": "ready",
+      "behaviour": "answer with the closest measure for the 27 states; say soy cannot be isolated",
+      "query": "Rank every Brazilian state by soy-driven conversion since 2020.",
+      "expected_fields": [
+        "accept_nudge_offering",
+        "aoi_ids",
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "aoi_id_match",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "portfolio",
+      "dataset_ids": [
+        "4",
+        "8"
+      ]
     },
     {
       "id": "ch-quant-001",

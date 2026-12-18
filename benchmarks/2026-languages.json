@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "40b5eb2436cd4d12"
+    "caseset_version": "18cc3ba2b8500ceb"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -119,22 +119,18 @@
   ],
   "members": [
     {
-      "uid": "2d7d029ab2afa51f",
+      "uid": "5dcd1314b5fe805f",
       "id": "ch-aoi-090-pt",
       "type": "geospatial",
       "set": "aoi",
       "cohort": "multi",
       "difficulty": "",
       "stages": [
+        "scope",
         "retrieval"
       ],
-      "use_cases": [
-        "UC2",
-        "UC3",
-        "UC5"
-      ],
       "language": "pt",
-      "twin_uid": "7e726b01090b9c3a"
+      "twin_uid": "1816ed0e9521aeed"
     },
     {
       "uid": "f5bc4513f11825a7",
@@ -349,6 +345,18 @@
       ],
       "language": "fr",
       "twin_uid": "bdba907623d67a26"
+    },
+    {
+      "uid": "1816ed0e9521aeed",
+      "id": "ch-aoi-166",
+      "type": "geospatial",
+      "set": "aoi",
+      "cohort": "multi",
+      "difficulty": "hard",
+      "stages": [
+        "scope",
+        "retrieval"
+      ]
     },
     {
       "uid": "a21868f708748e19",
@@ -2288,7 +2296,7 @@
       ]
     },
     {
-      "uid": "2530507a31f53e69",
+      "uid": "424360624d39ec1d",
       "id": "ch-port-003-pt",
       "type": "portfolio",
       "set": "portfolio",
@@ -2299,12 +2307,8 @@
         "retrieval",
         "explanation"
       ],
-      "use_cases": [
-        "UC2"
-      ],
-      "synthetic": true,
       "language": "pt",
-      "twin_uid": "e752e2965cb2280a"
+      "twin_uid": "c29f7b1035d45a43"
     },
     {
       "uid": "d6447f25599ccbd9",
@@ -2531,6 +2535,19 @@
       ],
       "language": "pt",
       "twin_uid": "e4c5d24f94175b5e"
+    },
+    {
+      "uid": "c29f7b1035d45a43",
+      "id": "ch-port-035",
+      "type": "portfolio",
+      "set": "portfolio",
+      "cohort": "many-areas",
+      "difficulty": "",
+      "stages": [
+        "scope",
+        "retrieval",
+        "explanation"
+      ]
     },
     {
       "uid": "81123a9fb67052f1",

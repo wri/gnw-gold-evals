@@ -1,13 +1,14 @@
 id: ch-aoi-090-pt
-uid: 2d7d029ab2afa51f
+uid: 5dcd1314b5fe805f
 status: ready
 set: aoi
 group: multi
 language: pt
-twin: ch-aoi-090
+twin: ch-aoi-166
 query: Compare Pará e Paraná
 expected:
   aoi_ids: BRA.14;BRA.16
+  accept_aoi_nudge_offering: BRA.14
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-19: translation of ch-aoi-090 (pt-t-024)'
   pair_id: pt-t-024

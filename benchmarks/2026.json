@@ -5017,6 +5017,16 @@
       "uid": "1d015253c38e525b",
       "date": "2026-12-18",
       "reason": "Horizon cannot find Odzala-Kokoua by that name; a clarifying question in prose that offers the Odzala Kokoua national park does not mislead, and the member accepted it only as an area-choice nudge (expert review 2026-12-18). Corrected copy: ch-comp-194."
+    },
+    {
+      "uid": "7e726b01090b9c3a",
+      "date": "2026-12-18",
+      "reason": "Asking whether Pará in Brazil or Para in Suriname is meant does not mislead; the member failed that area-choice nudge (expert review 2026-12-18). Corrected copy: ch-aoi-166."
+    },
+    {
+      "uid": "e752e2965cb2280a",
+      "date": "2026-12-18",
+      "reason": "Asking in prose which of the closest measures to use, after saying soy cannot be isolated, does not mislead; the member accepted it only as a dataset-choice nudge (expert review 2026-12-18). Corrected copy: ch-port-035."
     }
   ]
 }

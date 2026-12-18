@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "40b5eb2436cd4d12",
-  "case_count": 1758,
+  "caseset_version": "18cc3ba2b8500ceb",
+  "case_count": 1760,
   "statuses": {
-    "ready": 1723,
+    "ready": 1725,
     "todo": 35
   },
-  "active_count": 1758,
+  "active_count": 1760,
   "groups": [
     {
       "group": "acronyms",
@@ -285,10 +285,10 @@
     },
     {
       "group": "many-areas",
-      "cases": 51,
-      "active": 51,
+      "cases": 52,
+      "active": 52,
       "statuses": {
-        "ready": 51
+        "ready": 52
       }
     },
     {
@@ -317,10 +317,10 @@
     },
     {
       "group": "multi",
-      "cases": 17,
-      "active": 17,
+      "cases": 18,
+      "active": 18,
       "statuses": {
-        "ready": 17
+        "ready": 18
       }
     },
     {
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1295,
+      "dedicated": 1297,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 813,
+      "dedicated": 814,
       "shared_only": 0
     },
     "output": {
@@ -626,29 +626,29 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 543,
+      "dedicated": 546,
       "shared_only": 0
     }
   },
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1155,
+      "cases": 1156,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1037,
+      "cases": 1039,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 946,
+      "cases": 945,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 811,
+      "cases": 812,
       "switches_on": "expected_text_match"
     },
     {
@@ -663,7 +663,7 @@
     },
     {
       "field": "figure",
-      "cases": 489,
+      "cases": 490,
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
@@ -688,7 +688,7 @@
     },
     {
       "field": "accept_nudge_offering",
-      "cases": 80,
+      "cases": 81,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks n/a there)"
     },
     {
@@ -717,14 +717,14 @@
       "switches_on": "clarification_requested"
     },
     {
+      "field": "accept_aoi_nudge_offering",
+      "cases": 12,
+      "switches_on": "accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there)"
+    },
+    {
       "field": "nudge_type",
       "cases": 12,
       "switches_on": "nudge_match"
-    },
-    {
-      "field": "accept_aoi_nudge_offering",
-      "cases": 10,
-      "switches_on": "accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there)"
     },
     {
       "field": "nudge_options",
@@ -833,8 +833,8 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 381,
-        "answer_graded": 138,
+        "cases": 382,
+        "answer_graded": 139,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -902,8 +902,8 @@
         "dataset_id": "8",
         "dataset_name": "Tree cover loss by dominant driver",
         "missing_instructions": [],
-        "cases": 95,
-        "answer_graded": 46,
+        "cases": 96,
+        "answer_graded": 47,
         "parameters": [
           {
             "name": "canopy_cover",

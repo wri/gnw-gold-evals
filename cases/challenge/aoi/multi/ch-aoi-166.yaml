@@ -1,0 +1,32 @@
+id: ch-aoi-166
+uid: 1816ed0e9521aeed
+status: ready
+set: aoi
+group: multi
+query: Compare Pará and Paraná
+expected:
+  aoi_ids: BRA.14;BRA.16
+  accept_aoi_nudge_offering: BRA.14
+notes:
+  difficulty: hard
+  behaviour: select, or ask which Pará is meant while offering Pará, Brazil
+  lineage: 'corrected copy of ch-aoi-090 (bm26-111) after the 2026-12-18 erratum (asking which
+    Pará is meant does not mislead when Pará, Brazil is offered; WRI expert review of run
+    20261126T163354Z_prod). Originally: accent pair in one query'
+  verify_query: Pará|Paraná
+  verified: prod-api 2026-09-01
+  source_tab: challenge-aoi-v1
+  synthetic: 'FALSE'
+  user_story_refs: USY-001250 jurisdictional comparison (analogue)
+  refresh_risk: Low
+  benchmark_type: spatial
+  use_cases: UC2;UC3;UC5
+  engagement: First look
+  aoi_type: Multiple named areas
+  capability: Supported
+  grounding: Verified Challenge case
+  expectations: expert review 2026-12-18
+  review: '2026-12-18 WRI expert review of 20261126T163354Z_prod: attempt 2 asked with an
+    aoi_choice nudge whether Pará, Brazil or Para, Suriname was meant; aoi_id_match failed
+    it and reviewers passed it. As in ch-quant-188, an area choice that offers Pará, Brazil
+    (BRA.14) passes; attempts 1 and 3 selected both states and still pass'

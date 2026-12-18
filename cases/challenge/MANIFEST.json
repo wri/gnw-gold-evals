@@ -1,6 +1,6 @@
 {
-  "caseset_version": "40b5eb2436cd4d12",
-  "case_count": 1758,
+  "caseset_version": "18cc3ba2b8500ceb",
+  "case_count": 1760,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -635,7 +635,7 @@
     },
     {
       "id": "ch-aoi-090-pt",
-      "uid": "2d7d029ab2afa51f",
+      "uid": "5dcd1314b5fe805f",
       "set": "aoi",
       "group": "multi",
       "status": "ready"
@@ -1219,6 +1219,13 @@
       "uid": "7566f4d947dcb8f2",
       "set": "aoi",
       "group": "concepts",
+      "status": "ready"
+    },
+    {
+      "id": "ch-aoi-166",
+      "uid": "1816ed0e9521aeed",
+      "set": "aoi",
+      "group": "multi",
       "status": "ready"
     },
     {
@@ -5689,7 +5696,7 @@
     },
     {
       "id": "ch-port-003-pt",
-      "uid": "2530507a31f53e69",
+      "uid": "424360624d39ec1d",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
@@ -5977,6 +5984,13 @@
     {
       "id": "ch-port-034-pt",
       "uid": "2c52f25c984218d0",
+      "set": "portfolio",
+      "group": "many-areas",
+      "status": "ready"
+    },
+    {
+      "id": "ch-port-035",
+      "uid": "c29f7b1035d45a43",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
