@@ -31,12 +31,12 @@ A gating check can turn a row to `fail`. An info-only check is recorded and repo
 
 - `reasons.<check>`: any result field named `<check>_reason` or `<check>_score_reason`, first 500 characters, kept whatever the score. The chart check's field is spelt `chart_answer_score_reason` and stored as `reasons.charts_answer` (`ledger.REASON_ALIASES`).
 - `actuals.<check>`: the `actual_*` diagnostics listed in `cli.ACTUALS_FOR_CHECK`, first 300 characters, recorded **only when the check scored `0.0`**. Several evaluators write an explanation into an `actual_*` field when they abstain; those rows score `null`, so the explanation never reaches the ledger. Each entry says where to look instead.
-- In a multi-trial run, `checks` holds the majority verdict and `trials[].checks` each trial's scores, but `reasons`, `actuals` and `trace_url` come from the **last trial only**. A check whose majority is `0.0` can therefore have no `actuals` (the last trial passed) or a passing reason.
+- In a multi-trial run, `checks` holds the majority verdict and `trials[].checks` each trial's scores. Each trial keeps its own `trials[].reasons` and, when a check failed on it, `trials[].actuals` (runs written from 2026-12-18; BENCHMARK review of the 26 Nov 2026 run). The row's own `reasons`, `actuals` and `trace_url` come from the **last trial only**, so a check whose majority is `0.0` can have no row-level `actuals` (the last trial passed) or a passing reason: read the trial's. Older runs have the row-level ones only.
 - `results/gold/artifacts/<run_id>/<uid>.json.gz` (later trials add `_t2`, `_t3`; multi-turn turns use `<uid>_turn<N>`): the raw agent state, with the final answer, code-act output, tool calls, last statistics entry, charts, AOI selection, dataset, nudge and dashboard widgets. Artefacts are gitignored, so they exist only on the machine that ran the run. Evaluator diagnostics are not stored there; re-derive a missing reason from the state.
 
 ### Multi-turn cases
 
-Per-turn checks are stored with a turn prefix (`t2.aoi_id_match`), and the verdict, bucket and diff code strips it (`buckets.base_check_name`), so every entry below applies per turn. Per-turn reasons are not in `reasons`: they sit in `turns_detail[<N-1>].reasons`. Actuals are flattened as `actuals["t<N>.<check>"]`.
+Per-turn checks are stored with a turn prefix (`t2.aoi_id_match`), and the verdict, bucket and diff code strips it (`buckets.base_check_name`), so every entry below applies per turn. Per-turn reasons are not in `reasons`: they sit in `turns_detail[<N-1>].reasons` (the last trial's), and in each trial's `trials[].reasons` flattened as `t<N>.<check>`. Actuals are flattened as `actuals["t<N>.<check>"]`.
 
 ### Numbers are compared in code
 
