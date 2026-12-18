@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "24fad25d17c1236f",
-  "case_count": 1747,
+  "caseset_version": "ffa47be9ca03276b",
+  "case_count": 1749,
   "cases": [
     {
       "id": "ch-aoi-001",
@@ -3269,6 +3269,25 @@
       "intent": "spatial",
       "dataset_ids": [],
       "subtype": "sources"
+    },
+    {
+      "id": "ch-aoi-165",
+      "uid": "7566f4d947dcb8f2",
+      "set": "aoi",
+      "group": "concepts",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "read the coordinates or decline; ask for an area to analyse; never claim a pin",
+      "query": "Go to 9.5N, 79.5W",
+      "expected_fields": [
+        "text"
+      ],
+      "implied_checks": [
+        "expected_text_match"
+      ],
+      "intent": "spatial",
+      "dataset_ids": [],
+      "subtype": "concepts"
     },
     {
       "id": "ch-causal-001",
@@ -32491,6 +32510,36 @@
       ],
       "intent": "quantification",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-quant-336",
+      "uid": "e92f0195311ce798",
+      "set": "quantification",
+      "group": "tcl",
+      "status": "ready",
+      "behaviour": "Answer with primary forest extent and loss (dashboard-style stats)",
+      "query": "How much primary forest does Malaysia have left, and how much has it lost since 2001?",
+      "expected_fields": [
+        "aoi_ids",
+        "context_layer",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "start_date"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "context_layer_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "4",
+        "7"
+      ]
     },
     {
       "id": "ch-refusal-001",

@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "b787ce71f4eeeac8"
+    "caseset_version": "ffa47be9ca03276b"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",

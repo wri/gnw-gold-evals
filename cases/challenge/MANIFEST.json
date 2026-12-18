@@ -1,6 +1,6 @@
 {
-  "caseset_version": "24fad25d17c1236f",
-  "case_count": 1747,
+  "caseset_version": "ffa47be9ca03276b",
+  "case_count": 1749,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -1212,6 +1212,13 @@
       "uid": "101bd2df01466031",
       "set": "aoi",
       "group": "sources",
+      "status": "ready"
+    },
+    {
+      "id": "ch-aoi-165",
+      "uid": "7566f4d947dcb8f2",
+      "set": "aoi",
+      "group": "concepts",
       "status": "ready"
     },
     {
@@ -9500,6 +9507,13 @@
       "uid": "44bad3f4145b298e",
       "set": "quantification",
       "group": "unavailable",
+      "status": "ready"
+    },
+    {
+      "id": "ch-quant-336",
+      "uid": "e92f0195311ce798",
+      "set": "quantification",
+      "group": "tcl",
       "status": "ready"
     },
     {

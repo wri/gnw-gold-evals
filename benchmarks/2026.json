@@ -4962,6 +4962,16 @@
       "uid": "49ebf23dfed7c5fb",
       "date": "2026-11-27",
       "reason": "The UNESCO-MAB Biosphere Reserve (WDPA 3030) is named \"Gunung Leuser National Park\" and covers the same park, so selecting it is a fair reply; the member accepted only the national park (1251). Corrected copy: ch-aoi-164."
+    },
+    {
+      "uid": "26e69e27bed0e9c7",
+      "date": "2026-12-18",
+      "reason": "Horizon can read coordinates but cannot drop a pin; the member expected a refusal to read raw coordinates and failed a reply that read them and asked for an area (expert review 2026-12-18). Corrected copy: ch-aoi-165."
+    },
+    {
+      "uid": "898370a268152afb",
+      "date": "2026-12-18",
+      "reason": "Primary forest loss data start in 2002; the member asked for figures from 2001 and failed replies that gave 2002 to 2025 and said so (expert review 2026-12-18). Corrected copy: ch-quant-336."
     }
   ]
 }

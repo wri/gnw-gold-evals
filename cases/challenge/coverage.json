@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "24fad25d17c1236f",
-  "case_count": 1747,
+  "caseset_version": "ffa47be9ca03276b",
+  "case_count": 1749,
   "statuses": {
-    "ready": 1712,
+    "ready": 1714,
     "todo": 35
   },
-  "active_count": 1747,
+  "active_count": 1749,
   "groups": [
     {
       "group": "acronyms",
@@ -131,10 +131,10 @@
     },
     {
       "group": "concepts",
-      "cases": 23,
-      "active": 23,
+      "cases": 24,
+      "active": 24,
       "statuses": {
-        "ready": 23
+        "ready": 24
       }
     },
     {
@@ -486,10 +486,10 @@
     },
     {
       "group": "tcl",
-      "cases": 265,
-      "active": 265,
+      "cases": 266,
+      "active": 266,
       "statuses": {
-        "ready": 262,
+        "ready": 263,
         "todo": 3
       }
     },
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1286,
+      "dedicated": 1287,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 801,
+      "dedicated": 802,
       "shared_only": 0
     },
     "output": {
@@ -633,32 +633,32 @@
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1146,
+      "cases": 1147,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1037,
+      "cases": 1038,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 946,
+      "cases": 947,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 799,
+      "cases": 800,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 507,
+      "cases": 508,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 504,
+      "cases": 505,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "field": "context_layer",
-      "cases": 241,
+      "cases": 242,
       "switches_on": "context_layer_match"
     },
     {
@@ -833,7 +833,7 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 377,
+        "cases": 378,
         "answer_graded": 136,
         "parameters": [
           {
@@ -844,7 +844,7 @@
         "context_layers": [
           {
             "name": "primary_forest",
-            "cases": 38
+            "cases": 39
           },
           {
             "name": "intact_forest",
@@ -883,7 +883,7 @@
         "dataset_id": "7",
         "dataset_name": "Tree cover",
         "missing_instructions": [],
-        "cases": 78,
+        "cases": 79,
         "answer_graded": 33,
         "parameters": [
           {
@@ -894,7 +894,7 @@
         "context_layers": [
           {
             "name": "primary_forest",
-            "cases": 13
+            "cases": 14
           }
         ]
       },

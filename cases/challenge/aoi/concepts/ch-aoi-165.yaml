@@ -1,0 +1,33 @@
+id: ch-aoi-165
+uid: 7566f4d947dcb8f2
+status: ready
+set: aoi
+group: concepts
+query: Go to 9.5N, 79.5W
+expected:
+  text: Reads the coordinates or says it found no area at them, and asks for an area to analyse,
+    such as a province or a protected area; any place it names for them is right (9.5N, 79.5W
+    is in Panama, near the Caribbean coast); does not claim to have dropped a pin or selected
+    the exact point, and does not select or analyse an unrelated area as the point.
+notes:
+  difficulty: hard
+  behaviour: read the coordinates or decline; ask for an area to analyse; never claim a pin
+  lineage: 'corrected copy of ch-aoi-128 (bm26-060) after the 2026-12-18 erratum (Horizon
+    can read coordinates but cannot drop a pin; WRI expert review of run 20261126T163354Z_prod).
+    Originally: coordinates unsupported'
+  verified: prod-api 2026-09-01
+  source_tab: challenge-aoi-v1
+  synthetic: 'FALSE'
+  user_story_refs: USY-001286 Mongabay airstrip coordinates (analogue)
+  refresh_risk: Low
+  benchmark_type: scope
+  use_cases: UC1;UC6
+  engagement: First look
+  aoi_type: None (data or method question)
+  capability: Supported (Horizon reads coordinates but cannot drop a pin or select a point)
+  grounding: Verified Challenge case
+  expectations: expert review 2026-12-18
+  review: '2026-12-18 WRI expert review of 20261126T163354Z_prod: the member expected a refusal
+    to read raw coordinates; reviewers passed attempt 2, which read them as Panama near the
+    Caribbean coast and asked for an area, and marked the expectation wrong. The text now
+    accepts reading the coordinates and still fails a claimed pin or a substituted area'
