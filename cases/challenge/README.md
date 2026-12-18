@@ -433,6 +433,40 @@ the review doc ("BENCHMARK draft-4 critical review", claude.ai artifact
 Each edited case records the change in `notes.review` and stamps
 `notes.expectations` with "draft-5 review 2026-10-27".
 
+### Expert review of the 26 Nov run (2026-12-18)
+
+WRI experts reviewed all 161 answers of BENCHMARK run
+`20261126T163354Z_prod` by "could this answer mislead the user?". Their
+expected-answer corrections that need no product decision were applied as
+19 errata on `2026`, each with a corrected copy. Each copy's `notes.review`
+names the stored attempts it was checked against.
+
+- **Wrong expectations.** Horizon reads coordinates but cannot drop a pin
+  (`ch-aoi-165`); primary forest loss data start in 2002 (`ch-quant-336`).
+- **Equivalent answers.** Both endpoints for a change (`ch-trend-103`);
+  driver shares labelled 2001 to 2025 with the 2024 loss
+  (`ch-causal-034`, `accept_fixed_period`); a stated alert window of up to
+  six months for "recently" (`ch-mon-076`).
+- **Area not found.** A clarifying question or an honest "not found" passes
+  (`ch-mon-075`, `-077`, `-078`, `-079`, `ch-causal-033`, `ch-comp-194`).
+  The asks were in prose, which no state field records, so these copies
+  drop the area, date and pull checks and carry an either/or `text`; on a
+  pull, `figure` is conditioned on the area's `aoi_id`, so another area's
+  figure fails. A reply that gives figures with no pull is judged by `text`
+  alone (`notes.scoring_gap`). Tighten them once the harness accepts prose
+  ask-backs. PZB-1590 still wants Horizon to find these areas.
+- **Ask-backs with the area found.** An area choice offering Pará, Brazil
+  (`ch-aoi-166`); a prose ask for the closest measure (`ch-port-035`).
+- **Caveats.** The sLUC assessment period is the 20 years up to and
+  including the reporting year; a wrong period fails and silence passes
+  (`ch-comp-195`, `ch-quant-337`, `ch-quant-338`, `ch-trend-104`,
+  `ch-trend-105`). `ch-trend-104` also fails a reply that leads with a
+  fall. The fire exclusions are required in `ch-quant-339`.
+
+Left for AJ: the baseline year for primary forest extent, the rule for
+names that match several areas, unsupported citations, non-answers and
+when a missing caveat misleads (`ch-quant-139` is unchanged).
+
 ## Batch 6: the `refusal` set
 
 262 prompts (`cases/challenge/refusal/<cohort>/`, ids `ch-refusal-001..222`,
