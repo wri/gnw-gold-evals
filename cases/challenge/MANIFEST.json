@@ -1,6 +1,6 @@
 {
-  "caseset_version": "ffa47be9ca03276b",
-  "case_count": 1749,
+  "caseset_version": "81b559c13d63cac6",
+  "case_count": 1752,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -1503,7 +1503,7 @@
     },
     {
       "id": "ch-causal-025-fr",
-      "uid": "ee0ddb456e84891d",
+      "uid": "5de52b51ff783e57",
       "set": "causal",
       "group": "why_country",
       "status": "ready"
@@ -1569,6 +1569,13 @@
       "uid": "879fca00d71c21d0",
       "set": "causal",
       "group": "driver_share",
+      "status": "ready"
+    },
+    {
+      "id": "ch-causal-034",
+      "uid": "4e14e52d59b8d509",
+      "set": "causal",
+      "group": "why_country",
       "status": "ready"
     },
     {
@@ -4996,7 +5003,7 @@
     },
     {
       "id": "ch-mon-011-fr",
-      "uid": "c7bfe468f9aa15a2",
+      "uid": "bd3a5ed1fccb9e13",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready"
@@ -5606,6 +5613,13 @@
     {
       "id": "ch-mon-074",
       "uid": "d50cbd3438c371ae",
+      "set": "monitoring",
+      "group": "recent_default",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-076",
+      "uid": "b59814b68aac3e18",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready"
@@ -11954,7 +11968,7 @@
     },
     {
       "id": "ch-trend-078-pt",
-      "uid": "f930945aabcc7645",
+      "uid": "de7cde147b7ef470",
       "set": "trend",
       "group": "ghg-flux",
       "status": "ready"
@@ -12244,6 +12258,13 @@
       "uid": "187e4832e6369c7d",
       "set": "trend",
       "group": "tcl",
+      "status": "ready"
+    },
+    {
+      "id": "ch-trend-103",
+      "uid": "0ca9bb8dceae96fd",
+      "set": "trend",
+      "group": "ghg-flux",
       "status": "ready"
     }
   ]

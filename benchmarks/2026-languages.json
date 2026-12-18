@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "ffa47be9ca03276b"
+    "caseset_version": "81b559c13d63cac6"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -631,7 +631,7 @@
       "twin_uid": "00930c69f619fc71"
     },
     {
-      "uid": "ee0ddb456e84891d",
+      "uid": "5de52b51ff783e57",
       "id": "ch-causal-025-fr",
       "type": "causal",
       "set": "causal",
@@ -642,13 +642,8 @@
         "retrieval",
         "explanation"
       ],
-      "use_cases": [
-        "UC3",
-        "UC5"
-      ],
-      "synthetic": true,
       "language": "fr",
-      "twin_uid": "a721cf33e90ab1ee"
+      "twin_uid": "4e14e52d59b8d509"
     },
     {
       "uid": "7b5774e82af1b7f8",
@@ -701,6 +696,19 @@
       "set": "causal",
       "cohort": "driver_share",
       "difficulty": "medium",
+      "stages": [
+        "scope",
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
+      "uid": "4e14e52d59b8d509",
+      "id": "ch-causal-034",
+      "type": "causal",
+      "set": "causal",
+      "cohort": "why_country",
+      "difficulty": "",
       "stages": [
         "scope",
         "retrieval",
@@ -1727,7 +1735,7 @@
       "twin_uid": "d50cbd3438c371ae"
     },
     {
-      "uid": "c7bfe468f9aa15a2",
+      "uid": "bd3a5ed1fccb9e13",
       "id": "ch-mon-011-fr",
       "type": "monitoring",
       "set": "monitoring",
@@ -1737,12 +1745,8 @@
         "retrieval",
         "explanation"
       ],
-      "use_cases": [
-        "UC1"
-      ],
-      "synthetic": true,
       "language": "fr",
-      "twin_uid": "956f082f0fd58057"
+      "twin_uid": "b59814b68aac3e18"
     },
     {
       "uid": "f46f6b49fdc530d8",
@@ -2233,6 +2237,18 @@
       "cohort": "recent_default",
       "difficulty": "hard",
       "stages": [
+        "explanation"
+      ]
+    },
+    {
+      "uid": "b59814b68aac3e18",
+      "id": "ch-mon-076",
+      "type": "monitoring",
+      "set": "monitoring",
+      "cohort": "recent_default",
+      "difficulty": "hard",
+      "stages": [
+        "retrieval",
         "explanation"
       ]
     },
@@ -6716,7 +6732,7 @@
       "twin_uid": "7cf0a7b433aa9695"
     },
     {
-      "uid": "f930945aabcc7645",
+      "uid": "de7cde147b7ef470",
       "id": "ch-trend-078-pt",
       "type": "trend",
       "set": "trend",
@@ -6725,12 +6741,8 @@
       "stages": [
         "retrieval"
       ],
-      "use_cases": [
-        "UC4"
-      ],
-      "synthetic": true,
       "language": "pt",
-      "twin_uid": "f8db8b312276b9b6"
+      "twin_uid": "0ca9bb8dceae96fd"
     },
     {
       "uid": "8283b4eff41401bb",
@@ -7149,6 +7161,17 @@
       ],
       "language": "fr",
       "twin_uid": "48a88ee9f73b0e10"
+    },
+    {
+      "uid": "0ca9bb8dceae96fd",
+      "id": "ch-trend-103",
+      "type": "trend",
+      "set": "trend",
+      "cohort": "ghg-flux",
+      "difficulty": "",
+      "stages": [
+        "retrieval"
+      ]
     }
   ],
   "errata": []

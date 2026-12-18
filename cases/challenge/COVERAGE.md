@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version ffa47be9ca03276b` · 1749 cases · ready 1714 · todo 35 · **1749 active** (everything but `not doing` runs by default)
+`caseset_version 81b559c13d63cac6` · 1752 cases · ready 1717 · todo 35 · **1752 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-18_
 
@@ -43,7 +43,7 @@ _Last updated: 2026-12-18_
 | driver_vs_fire | 4 | 4 | ready 4 |
 | expansion | 10 | 10 | ready 6, todo 4 |
 | fire_share_pa | 2 | 2 | ready 2 |
-| ghg-flux | 68 | 68 | ready 67, todo 1 |
+| ghg-flux | 69 | 69 | ready 68, todo 1 |
 | global | 6 | 6 | ready 6 |
 | grasslands | 61 | 61 | ready 61 |
 | integrated-alerts | 64 | 64 | ready 64 |
@@ -61,7 +61,7 @@ _Last updated: 2026-12-18_
 | premise_check | 4 | 4 | ready 4 |
 | ranking | 8 | 8 | ready 8 |
 | recent_area | 12 | 12 | ready 12 |
-| recent_default | 9 | 9 | ready 9 |
+| recent_default | 10 | 10 | ready 10 |
 | recent_presence | 9 | 9 | ready 9 |
 | recent_rank | 2 | 2 | ready 2 |
 | recent_summary | 2 | 2 | ready 2 |
@@ -83,7 +83,7 @@ _Last updated: 2026-12-18_
 | unsupported_action | 6 | 6 | ready 6 |
 | uploaded-sites | 10 | 10 | todo 10 |
 | vague | 8 | 8 | ready 7, todo 1 |
-| why_country | 2 | 2 | ready 2 |
+| why_country | 3 | 3 | ready 3 |
 | why_pa | 3 | 3 | ready 3 |
 | why_subnational | 3 | 3 | ready 3 |
 | why_territory | 2 | 2 | ready 2 |
@@ -104,29 +104,29 @@ exists.
 
 | bucket | via dedicated check | via shared only | total | of active |
 |---|---|---|---|---|
-| retrieval | 1287 | 0 | 1287 | 74% |
+| retrieval | 1290 | 0 | 1290 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 802 | 0 | 802 | 46% |
+| explanation | 804 | 0 | 804 | 46% |
 | output | 0 | 0 | 0 | 0% |
-| scope | 540 | 0 | 540 | 31% |
+| scope | 541 | 0 | 541 | 31% |
 
 ## Expected-field census (active cases)
 
 | field | cases | switches on |
 |---|---|---|
-| dataset_id | 1147 | dataset_id_match |
-| aoi_ids | 1038 | aoi_id_match |
-| data_pull | 947 | data_pull_exists, answered_without_data |
-| text | 800 | expected_text_match |
-| start_date | 508 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| end_date | 505 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| figure | 481 | figure_match (computed from the agent's own pulled table) |
+| dataset_id | 1150 | dataset_id_match |
+| aoi_ids | 1041 | aoi_id_match |
+| data_pull | 950 | data_pull_exists, answered_without_data |
+| text | 802 | expected_text_match |
+| start_date | 509 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| end_date | 508 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| figure | 484 | figure_match (computed from the agent's own pulled table) |
 | forbidden_tools | 270 | forbidden_tools_absent |
 | context_layer | 242 | context_layer_match |
 | scope | 187 | scope_match |
-| figure_claim | 121 | figure_claim_match (the conclusion the pulled data supports) |
-| date_tolerance_days | 81 | date_extraction (days a window may fall short of a bound) |
-| accept_nudge_offering | 79 | accepted_nudge_match (nudge path; pull-path checks n/a there) |
+| figure_claim | 122 | figure_claim_match (the conclusion the pulled data supports) |
+| date_tolerance_days | 82 | date_extraction (days a window may fall short of a bound) |
+| accept_nudge_offering | 80 | accepted_nudge_match (nudge path; pull-path checks n/a there) |
 | dataset_parameters | 40 | dataset_parameter_match |
 | chart_route | 32 | chart_route_match (codeact or curated; no chart fails) |
 | chart_series | 24 | chart_data_match (computed from the agent's own pulled table) |
@@ -135,7 +135,7 @@ exists.
 | accept_aoi_nudge_offering | 8 | accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there) |
 | nudge_options | 6 | nudge_match |
 | accept_blog_sources | 5 | accepted_blog_match (blog path; pull-path checks and aoi_id_match n/a there); web_fallback ignores these posts |
-| accept_fixed_period | 2 | answer_period_match (the data only come as this YYYY-YYYY period; a reply that says so passes) |
+| accept_fixed_period | 4 | answer_period_match (the data only come as this YYYY-YYYY period; a reply that says so passes) |
 | accept_dashboard | 1 | dashboard_created (a dashboard is allowed, not required: an unsolicited one is not scored) |
 | answer | 0 ← unused | agent_answer, chart_produced, data_pull_exists, answered_without_data (+ charts_answer when a chart exists) |
 | aoi_source | 0 ← unused | no check of its own (dashboard_aoi_match also compares it) |
@@ -167,14 +167,14 @@ answer-graded column) exercise the other three.
 | 1 | Global land cover | 104 | 39 | — | — |
 | 2 | Global natural/semi-natural grassland extent | 69 | 8 | — | — |
 | 3 | SBTN Natural Lands Map | 84 | 24 | — | — |
-| 4 | Tree cover loss | 378 | 136 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
+| 4 | Tree cover loss | 380 | 137 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
 | 5 | Tree cover gain | 57 | 9 | — | — |
 | 6 | Forest greenhouse gas net flux | 75 | 15 | canopy_cover ×5 | — |
 | 7 | Tree cover | 79 | 33 | canopy_cover ×12 | primary_forest ×14 |
-| 8 | Tree cover loss by dominant driver | 94 | 45 | canopy_cover ×4 | — |
+| 8 | Tree cover loss by dominant driver | 95 | 46 | canopy_cover ×4 | — |
 | 9 | Deforestation (sLUC) Emission Factors by Agricultural Crop | 51 | 14 | — | — |
 | 10 | Tree cover loss due to fires | 106 | 27 | canopy_cover ×4 | primary_forest ×8, intact_forest ×3 |
-| 11 | Integrated alerts | 158 | 46 | — | natural_lands ×4 |
+| 11 | Integrated alerts | 159 | 47 | — | natural_lands ×4 |
 | 12 | Land GHG Monitoring System (LGMS) | 0 ← gap | 0 | — | — |
 
 ## Multi-turn

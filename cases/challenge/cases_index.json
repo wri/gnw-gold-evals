@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "ffa47be9ca03276b",
-  "case_count": 1749,
+  "caseset_version": "81b559c13d63cac6",
+  "case_count": 1752,
   "cases": [
     {
       "id": "ch-aoi-001",
@@ -4437,12 +4437,13 @@
     },
     {
       "id": "ch-causal-025-fr",
-      "uid": "ee0ddb456e84891d",
+      "uid": "5de52b51ff783e57",
       "set": "causal",
       "group": "why_country",
       "status": "ready",
       "query": "Combien de couvert arboré la RDC a-t-elle perdu en 2024, et qu'est-ce qui a causé cette perte ?",
       "expected_fields": [
+        "accept_fixed_period",
         "accept_nudge_offering",
         "aoi_ids",
         "data_pull",
@@ -4669,6 +4670,40 @@
       ],
       "intent": "causal",
       "dataset_ids": [
+        "8"
+      ]
+    },
+    {
+      "id": "ch-causal-034",
+      "uid": "4e14e52d59b8d509",
+      "set": "causal",
+      "group": "why_country",
+      "status": "ready",
+      "behaviour": "answer with data; drivers; caveat on linking to disease outbreaks",
+      "query": "How much tree cover did the DRC lose in 2024, and what was driving it?",
+      "expected_fields": [
+        "accept_fixed_period",
+        "accept_nudge_offering",
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "causal",
+      "dataset_ids": [
+        "4",
         "8"
       ]
     },
@@ -16974,7 +17009,7 @@
     },
     {
       "id": "ch-mon-011-fr",
-      "uid": "c7bfe468f9aa15a2",
+      "uid": "bd3a5ed1fccb9e13",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready",
@@ -16986,7 +17021,6 @@
         "date_tolerance_days",
         "end_date",
         "figure",
-        "start_date",
         "text"
       ],
       "implied_checks": [
@@ -19162,6 +19196,37 @@
       ],
       "intent": "monitoring",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-mon-076",
+      "uid": "b59814b68aac3e18",
+      "set": "monitoring",
+      "group": "recent_default",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "answer with data; state window used",
+      "query": "Have there been any disturbance alerts in Côte d'Ivoire's Nawa region recently?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "date_tolerance_days",
+        "end_date",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": [
+        "11"
+      ]
     },
     {
       "id": "ch-port-001",
@@ -40854,7 +40919,7 @@
     },
     {
       "id": "ch-trend-078-pt",
-      "uid": "f930945aabcc7645",
+      "uid": "de7cde147b7ef470",
       "set": "trend",
       "group": "ghg-flux",
       "status": "ready",
@@ -41923,6 +41988,35 @@
         "aoi_id_match",
         "data_pull_exists",
         "dataset_id_match"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "4"
+      ]
+    },
+    {
+      "id": "ch-trend-103",
+      "uid": "0ca9bb8dceae96fd",
+      "set": "trend",
+      "group": "ghg-flux",
+      "status": "ready",
+      "behaviour": "Answer with data",
+      "query": "How much did emissions from tree cover loss in Brazil change between 2020 and 2024?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "trend",
       "dataset_ids": [

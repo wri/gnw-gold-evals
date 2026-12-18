@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "ffa47be9ca03276b",
-  "case_count": 1749,
+  "caseset_version": "81b559c13d63cac6",
+  "case_count": 1752,
   "statuses": {
-    "ready": 1714,
+    "ready": 1717,
     "todo": 35
   },
-  "active_count": 1749,
+  "active_count": 1752,
   "groups": [
     {
       "group": "acronyms",
@@ -244,10 +244,10 @@
     },
     {
       "group": "ghg-flux",
-      "cases": 68,
-      "active": 68,
+      "cases": 69,
+      "active": 69,
       "statuses": {
-        "ready": 67,
+        "ready": 68,
         "todo": 1
       }
     },
@@ -390,10 +390,10 @@
     },
     {
       "group": "recent_default",
-      "cases": 9,
-      "active": 9,
+      "cases": 10,
+      "active": 10,
       "statuses": {
-        "ready": 9
+        "ready": 10
       }
     },
     {
@@ -569,10 +569,10 @@
     },
     {
       "group": "why_country",
-      "cases": 2,
-      "active": 2,
+      "cases": 3,
+      "active": 3,
       "statuses": {
-        "ready": 2
+        "ready": 3
       }
     },
     {
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1287,
+      "dedicated": 1290,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 802,
+      "dedicated": 804,
       "shared_only": 0
     },
     "output": {
@@ -626,44 +626,44 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 540,
+      "dedicated": 541,
       "shared_only": 0
     }
   },
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1147,
+      "cases": 1150,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1038,
+      "cases": 1041,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 947,
+      "cases": 950,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 800,
+      "cases": 802,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 508,
+      "cases": 509,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 505,
+      "cases": 508,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "figure",
-      "cases": 481,
+      "cases": 484,
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
@@ -683,17 +683,17 @@
     },
     {
       "field": "figure_claim",
-      "cases": 121,
+      "cases": 122,
       "switches_on": "figure_claim_match (the conclusion the pulled data supports)"
     },
     {
       "field": "date_tolerance_days",
-      "cases": 81,
+      "cases": 82,
       "switches_on": "date_extraction (days a window may fall short of a bound)"
     },
     {
       "field": "accept_nudge_offering",
-      "cases": 79,
+      "cases": 80,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks n/a there)"
     },
     {
@@ -738,7 +738,7 @@
     },
     {
       "field": "accept_fixed_period",
-      "cases": 2,
+      "cases": 4,
       "switches_on": "answer_period_match (the data only come as this YYYY-YYYY period; a reply that says so passes)"
     },
     {
@@ -833,8 +833,8 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 378,
-        "answer_graded": 136,
+        "cases": 380,
+        "answer_graded": 137,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -902,8 +902,8 @@
         "dataset_id": "8",
         "dataset_name": "Tree cover loss by dominant driver",
         "missing_instructions": [],
-        "cases": 94,
-        "answer_graded": 45,
+        "cases": 95,
+        "answer_graded": 46,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -948,8 +948,8 @@
         "dataset_id": "11",
         "dataset_name": "Integrated alerts",
         "missing_instructions": [],
-        "cases": 158,
-        "answer_graded": 46,
+        "cases": 159,
+        "answer_graded": 47,
         "parameters": [],
         "context_layers": [
           {

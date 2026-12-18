@@ -1,10 +1,10 @@
 id: ch-trend-078-pt
-uid: f930945aabcc7645
+uid: de7cde147b7ef470
 status: ready
 set: trend
 group: ghg-flux
 language: pt
-twin: ch-trend-078
+twin: ch-trend-103
 query: Quanto mudaram as emissões provenientes da perda de cobertura arbórea no Brasil entre
   2020 e 2024?
 expected:
@@ -14,7 +14,11 @@ expected:
   end_date: '2024-12-31'
   data_pull: 'TRUE'
   figure: 'ref: sum(carbon_emissions_MgCO2e) where tree_cover_loss_year = 2020 ; ref: sum(carbon_emissions_MgCO2e)
-    where tree_cover_loss_year = 2024 ; change(sum(carbon_emissions_MgCO2e) where tree_cover_loss_year
+    where tree_cover_loss_year = 2024 ; sum(carbon_emissions_MgCO2e) where tree_cover_loss_year
+    = 2020 | change(sum(carbon_emissions_MgCO2e) where tree_cover_loss_year = 2020, sum(carbon_emissions_MgCO2e)
+    where tree_cover_loss_year = 2024) | pct_change(sum(carbon_emissions_MgCO2e) where tree_cover_loss_year
+    = 2020, sum(carbon_emissions_MgCO2e) where tree_cover_loss_year = 2024) ; sum(carbon_emissions_MgCO2e)
+    where tree_cover_loss_year = 2024 | change(sum(carbon_emissions_MgCO2e) where tree_cover_loss_year
     = 2020, sum(carbon_emissions_MgCO2e) where tree_cover_loss_year = 2024) | pct_change(sum(carbon_emissions_MgCO2e)
     where tree_cover_loss_year = 2020, sum(carbon_emissions_MgCO2e) where tree_cover_loss_year
     = 2024)'

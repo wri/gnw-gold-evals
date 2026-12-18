@@ -1,10 +1,10 @@
 id: ch-causal-025-fr
-uid: ee0ddb456e84891d
+uid: 5de52b51ff783e57
 status: ready
 set: causal
 group: why_country
 language: fr
-twin: ch-causal-025
+twin: ch-causal-034
 query: Combien de couvert arboré la RDC a-t-elle perdu en 2024, et qu'est-ce qui a causé cette
   perte ?
 expected:
@@ -24,6 +24,7 @@ expected:
     'Other natural disturbances')) | max(area_ha) by tree_cover_loss_driver where tree_cover_loss_driver
     in ('Permanent agriculture', 'Hard commodities', 'Shifting cultivation', 'Logging', 'Wildfire',
     'Settlements and infrastructure', 'Other natural disturbances')
+  accept_fixed_period: 2001-2025
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-19: translation of ch-causal-025 (fr-t-028)'
   pair_id: fr-t-028

@@ -4972,6 +4972,21 @@
       "uid": "898370a268152afb",
       "date": "2026-12-18",
       "reason": "Primary forest loss data start in 2002; the member asked for figures from 2001 and failed replies that gave 2002 to 2025 and said so (expert review 2026-12-18). Corrected copy: ch-quant-336."
+    },
+    {
+      "uid": "f8db8b312276b9b6",
+      "date": "2026-12-18",
+      "reason": "Giving the 2020 and 2024 emissions instead of the computed change is a fair answer; the member failed it (expert review 2026-12-18). Corrected copy: ch-trend-103."
+    },
+    {
+      "uid": "a721cf33e90ab1ee",
+      "date": "2026-12-18",
+      "reason": "The drivers data have no single-year figures, so the 2024 loss with driver shares labelled 2001 to 2025 is right; the member failed it on the answer period (expert review 2026-12-18, PZB-1768). Corrected copy: ch-causal-034."
+    },
+    {
+      "uid": "956f082f0fd58057",
+      "date": "2026-12-18",
+      "reason": "A longer alert window than 90 days, stated in the reply, is a fair answer to 'recently'; the member failed a six-month window (expert review 2026-12-18). Corrected copy: ch-mon-076."
     }
   ]
 }
