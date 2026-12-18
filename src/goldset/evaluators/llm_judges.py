@@ -1012,7 +1012,10 @@ def llm_judge_citations(
                 Do no arithmetic: a figure is supported only if the page
                 states that figure (as written or rounded). Judge only what
                 the response credits to each page, not the rest of it, and
-                not whether the statement is true.
+                not whether the statement is true. When a sentence presents
+                figures from the assistant's own data analysis and cites a
+                page for a point beside them, judge the point; the page need
+                not repeat the assistant's own figures.
 
                 Return one verdict per citation, with its number:
                 - citation: the citation number
