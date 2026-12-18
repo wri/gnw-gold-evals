@@ -78,3 +78,28 @@ def test_no_member_verdict_changes_on_the_26_nov_run(value):
     assert _readings(scored) == _readings(record)
     assert summarize_buckets(scored["results"]) == summarize_buckets(record["results"])
     assert bp.group_stats(scored["results"]) == bp.group_stats(record["results"])
+
+
+def test_a_review_round_check_that_raises_scores_null_and_says_why(monkeypatch):
+    """Its own fault must not turn the trial into an unscored error."""
+    from types import SimpleNamespace
+
+    from goldset import registry
+    from goldset.eval_types import ExpectedData
+    from goldset.runner.base import BaseTestRunner
+
+    class Probe(BaseTestRunner):
+        async def run_test(self, query, expected_data):  # pragma: no cover
+            raise NotImplementedError
+
+    def broken(state):
+        raise KeyError("boom")
+
+    # The registry's lambdas look the evaluator up in its module at call time.
+    monkeypatch.setattr(registry, "evaluate_stray_dollar", broken)
+    state = {"messages": [SimpleNamespace(content="Loss was 12 ha.")], "charts_data": []}
+    evaluations = Probe()._run_evaluations(state, ExpectedData(), "q", None)
+    for check in ("style_words_absent", "internal_text_absent", "stray_dollar_absent"):
+        assert evaluations[f"{check}_score"] is None
+        assert evaluations[f"{check}_reason"].startswith("check failed, not scored: KeyError")
+    assert evaluations["judge_errors"] == []
