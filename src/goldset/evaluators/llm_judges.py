@@ -1031,6 +1031,117 @@ def llm_judge_citations(
     return [verdict.model_dump() for verdict in judgement.verdicts]
 
 
+def llm_judge_search_citations(
+    query: str, answer: str, searches: list[str], citations: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Whether the blog search the agent ran states what the reply credits to
+    each cited article.
+
+    ``searches`` are the stored ``search_blogs`` outputs (summaries written by
+    the blog-search subagent) with each numbered marker already written as
+    the link it points to (``citation_checks.sources_named``), so the
+    reviewer matches by article and never by number. ``citations`` are
+    ``{"citation", "url", "claim"}``: the harness has found the reply's
+    sentences that cite each article (``citation_checks.claims_by_link``).
+    The reviewer never sees the articles, only what the search said about
+    them, and computes nothing. It lists each point before its verdict, per
+    citation. Read beside ``llm_judge_citations``, it tells whether a wrong
+    attribution came from the search step or from the reply.
+    """
+
+    class SearchCitationVerdict(BaseModel):
+        citation: int
+        reasoning: str
+        verdict: str  # "found", "other_article" or "not_found"
+
+    class SearchCitationJudgement(BaseModel):
+        verdicts: list[SearchCitationVerdict]
+
+    results = "\n\n".join(
+        f"SEARCH RESULT {number}:\n{text}" for number, text in enumerate(searches, start=1)
+    )
+    cited = "\n\n".join(
+        f"CITATION {c['citation']}\nARTICLE: {c['url']}\n"
+        f"WHAT THE RESPONSE CREDITS TO IT: {c['claim']}"
+        for c in citations
+    )
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "user",
+                """
+                You are checking where an AI assistant's statements about
+                articles came from. Before it replied, the assistant ran a
+                blog search, which returned a summary of articles. In the
+                summary, each statement is followed by the article it comes
+                from, written [source: URL]. You do not see the articles,
+                only this search result.
+
+                USER QUESTION:
+                {query}
+
+                BLOG SEARCH RESULT THE ASSISTANT RECEIVED:
+                {results}
+
+                ACTUAL AGENT RESPONSE:
+                {answer}
+
+                {cited}
+
+                For each citation, first list each point the response
+                credits to that article (a fact, a figure, a cause, a
+                finding), and for each point find where the search result
+                states it and which [source: URL] it carries. Match articles
+                by URL only: ignore every number in brackets in the
+                response. Then decide:
+                - found: the search result states every point, in any
+                  wording, with this article's URL as its source. A
+                  [source: URL] covers the sentence or bullet it closes; one
+                  that ends a paragraph may cover the paragraph.
+                - other_article: every point is in the search result, but at
+                  least one has another article's URL as its source, or no
+                  source.
+                - not_found: at least one point is not in the search result
+                  at all.
+                When the points differ, give the worst: not_found, then
+                other_article, then found. A point counts only if the search
+                result states it; a related point on the same topic, place
+                or period is not enough.
+                When one sentence of the response cites several articles
+                together, its points may be shared between them: a point
+                whose source is another article that the same sentence cites
+                counts as found, provided at least one of the sentence's
+                points has this article's URL as its source.
+                Do no arithmetic: a figure counts only if the search result
+                states that figure (as written or rounded). Judge only what
+                the response credits to each article, not whether it is
+                true. When a sentence presents figures from the assistant's
+                own data analysis and cites an article for a point beside
+                them, judge the point; the search result need not repeat the
+                assistant's own figures.
+
+                Return one verdict per citation, with its number:
+                - citation: the citation number
+                - reasoning: short; each point, and the source URL it has in
+                  the search result, or "absent"
+                - verdict: found, other_article or not_found
+                """,
+            ),
+        ],
+    )
+    judgement = (prompt | HAIKU.with_structured_output(SearchCitationJudgement)).invoke(
+        {"query": query, "answer": answer, "results": results, "cited": cited}
+    )
+    out = []
+    for verdict in judgement.verdicts:
+        value = verdict.verdict.strip().lower().replace(" ", "_").replace("-", "_")
+        if value not in ("found", "other_article", "not_found"):
+            raise ValueError(f"search citation verdict {verdict.verdict!r}")
+        out.append({"citation": verdict.citation, "reasoning": verdict.reasoning,
+                    "verdict": value})
+    return out
+
+
 def llm_judge_domain_pitfalls(
     query: str, answer: str, pitfalls: list[Any]
 ) -> list[dict[str, Any]]:
