@@ -1,19 +1,18 @@
 id: ch-mon-035-es
-uid: 74b55444a0966cef
+uid: 04de6db753f28c82
 status: ready
 set: monitoring
 group: ytd
 language: es
-twin: ch-mon-035
+twin: ch-mon-078
 query: ¿Ha habido alertas en el territorio Wampis desde enero?
 expected:
-  aoi_ids: '555721646'
-  dataset_id: '11'
-  start_date: '{current_year}-01-01'
-  end_date: '{run}'
-  date_tolerance_days: '3'
-  data_pull: 'TRUE'
-  figure: sum(area_ha) where alert_date in {current_year}-01-01..{run}
+  dataset_id: 11;no_selection
+  figure: sum(area_ha) where alert_date in {current_year}-01-01..{run} and aoi_id = '555721646'
+  text: Either reports the disturbance alerts since 1 January this year for the Wampis territory
+    (Iña Wampisti Nunke, Peru) from the alert data and names the window, or says it could
+    not find the Wampis territory and asks where it is or for a boundary, giving no figure
+    for it; never presents another area's alerts as the territory's.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: translation of ch-mon-035 (es-t-002)'
   pair_id: es-t-002

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "81b559c13d63cac6",
-  "case_count": 1752,
+  "caseset_version": "40b5eb2436cd4d12",
+  "case_count": 1758,
   "statuses": {
-    "ready": 1717,
+    "ready": 1723,
     "todo": 35
   },
-  "active_count": 1752,
+  "active_count": 1758,
   "groups": [
     {
       "group": "acronyms",
@@ -35,18 +35,18 @@
     },
     {
       "group": "alert_context",
-      "cases": 6,
-      "active": 6,
+      "cases": 7,
+      "active": 7,
       "statuses": {
-        "ready": 6
+        "ready": 7
       }
     },
     {
       "group": "alert_followup",
-      "cases": 6,
-      "active": 6,
+      "cases": 7,
+      "active": 7,
       "statuses": {
-        "ready": 6
+        "ready": 7
       }
     },
     {
@@ -244,10 +244,10 @@
     },
     {
       "group": "ghg-flux",
-      "cases": 69,
-      "active": 69,
+      "cases": 70,
+      "active": 70,
       "statuses": {
-        "ready": 68,
+        "ready": 69,
         "todo": 1
       }
     },
@@ -382,10 +382,10 @@
     },
     {
       "group": "recent_area",
-      "cases": 12,
-      "active": 12,
+      "cases": 13,
+      "active": 13,
       "statuses": {
-        "ready": 12
+        "ready": 13
       }
     },
     {
@@ -593,24 +593,24 @@
     },
     {
       "group": "why_territory",
-      "cases": 2,
-      "active": 2,
+      "cases": 3,
+      "active": 3,
       "statuses": {
-        "ready": 2
+        "ready": 3
       }
     },
     {
       "group": "ytd",
-      "cases": 6,
-      "active": 6,
+      "cases": 7,
+      "active": 7,
       "statuses": {
-        "ready": 6
+        "ready": 7
       }
     }
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1290,
+      "dedicated": 1295,
       "shared_only": 0
     },
     "analysis": {
@@ -618,7 +618,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 804,
+      "dedicated": 813,
       "shared_only": 0
     },
     "output": {
@@ -626,44 +626,44 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 541,
+      "dedicated": 543,
       "shared_only": 0
     }
   },
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1150,
+      "cases": 1155,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1041,
+      "cases": 1037,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 950,
+      "cases": 946,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 802,
+      "cases": 811,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 509,
+      "cases": 506,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 508,
+      "cases": 505,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "figure",
-      "cases": 484,
+      "cases": 489,
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
@@ -683,18 +683,18 @@
     },
     {
       "field": "figure_claim",
-      "cases": 122,
+      "cases": 123,
       "switches_on": "figure_claim_match (the conclusion the pulled data supports)"
-    },
-    {
-      "field": "date_tolerance_days",
-      "cases": 82,
-      "switches_on": "date_extraction (days a window may fall short of a bound)"
     },
     {
       "field": "accept_nudge_offering",
       "cases": 80,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks n/a there)"
+    },
+    {
+      "field": "date_tolerance_days",
+      "cases": 79,
+      "switches_on": "date_extraction (days a window may fall short of a bound)"
     },
     {
       "field": "dataset_parameters",
@@ -723,7 +723,7 @@
     },
     {
       "field": "accept_aoi_nudge_offering",
-      "cases": 8,
+      "cases": 10,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks and aoi_id_match n/a there)"
     },
     {
@@ -833,8 +833,8 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 380,
-        "answer_graded": 137,
+        "cases": 381,
+        "answer_graded": 138,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -869,8 +869,8 @@
         "dataset_id": "6",
         "dataset_name": "Forest greenhouse gas net flux",
         "missing_instructions": [],
-        "cases": 75,
-        "answer_graded": 15,
+        "cases": 76,
+        "answer_graded": 17,
         "parameters": [
           {
             "name": "canopy_cover",
@@ -948,8 +948,8 @@
         "dataset_id": "11",
         "dataset_name": "Integrated alerts",
         "missing_instructions": [],
-        "cases": 159,
-        "answer_graded": 47,
+        "cases": 163,
+        "answer_graded": 53,
         "parameters": [],
         "context_layers": [
           {

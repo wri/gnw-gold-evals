@@ -1,22 +1,24 @@
 id: ch-comp-164-fr
-uid: c355517ec265de15
+uid: 5d3f0ef506c44e57
 status: ready
 set: comparison
 group: ghg-flux
 language: fr
-twin: ch-comp-164
+twin: ch-comp-194
 query: Compare le flux net de carbone dans nos deux paysages d'intervention, les parcs nationaux
   d'Odzala-Kokoua et de la Lopé.
 expected:
-  aoi_ids: 643;303875
-  dataset_id: '6'
-  data_pull: 'TRUE'
+  dataset_id: 6;no_selection
   accept_aoi_nudge_offering: '643'
   figure: sum(carbon_net_flux_Mg_CO2e) where aoi_id = '643' ; sum(carbon_net_flux_Mg_CO2e)
     where aoi_id = '303875'
   figure_claim: '#1 < #2 :: Odzala-Kokoua has the lower net flux, so the larger net sink (or
     smaller net source) || Lopé has the lower net flux, so the larger net sink (or smaller
     net source)'
+  text: Either compares the net carbon flux of Odzala-Kokoua and Lopé national parks from
+    the data, or says it could not find Odzala-Kokoua and asks which area is meant, offering
+    the Odzala Kokoua national park, giving no comparison; never presents one park's net flux
+    as the comparison, or another area's as Odzala-Kokoua's.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-19: translation of ch-comp-164 (fr-t-001)'
   pair_id: fr-t-001

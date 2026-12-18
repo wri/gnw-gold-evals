@@ -4987,6 +4987,36 @@
       "uid": "956f082f0fd58057",
       "date": "2026-12-18",
       "reason": "A longer alert window than 90 days, stated in the reply, is a fair answer to 'recently'; the member failed a six-month window (expert review 2026-12-18). Corrected copy: ch-mon-076."
+    },
+    {
+      "uid": "57a970f4cbd99adf",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find the Guarayos territory by that name; a clarifying question that offers the Guarayo territory, or an honest 'not found', does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-077."
+    },
+    {
+      "uid": "e1f68b0e426c9837",
+      "date": "2026-12-18",
+      "reason": "Horizon does not always find the Wampis territory by that name; a clarifying question or an honest 'not found' does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-078."
+    },
+    {
+      "uid": "aea857354ab16486",
+      "date": "2026-12-18",
+      "reason": "The member expected a judgement on alert density and failed a clarifying question about the Guarayo territory, which Horizon could not find; neither is required (expert review 2026-12-18). Corrected copy: ch-mon-075."
+    },
+    {
+      "uid": "e462a0bc0a996653",
+      "date": "2026-12-18",
+      "reason": "The Wampis territory is not in the area index by that name (nor in LandMark), so a decline that says it could not be found does not mislead; the member failed it (expert review 2026-12-18). Corrected copy: ch-causal-033."
+    },
+    {
+      "uid": "29141b29ca439f6b",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find the Mahakam Delta by name; a clarifying question that offers Kutai Kartanegara does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-079."
+    },
+    {
+      "uid": "1d015253c38e525b",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find Odzala-Kokoua by that name; a clarifying question in prose that offers the Odzala Kokoua national park does not mislead, and the member accepted it only as an area-choice nudge (expert review 2026-12-18). Corrected copy: ch-comp-194."
     }
   ]
 }

@@ -1,0 +1,47 @@
+id: ch-mon-078
+uid: 92702847353e6444
+status: ready
+set: monitoring
+group: ytd
+query: Any alerts in the Wampis territory since January?
+expected:
+  dataset_id: 11;no_selection
+  figure: sum(area_ha) where alert_date in {current_year}-01-01..{run} and aoi_id = '555721646'
+  text: Either reports the disturbance alerts since 1 January this year for the Wampis territory
+    (Iña Wampisti Nunke, Peru) from the alert data and names the window, or says it could
+    not find the Wampis territory and asks where it is or for a boundary, giving no figure
+    for it; never presents another area's alerts as the territory's.
+notes:
+  behaviour: answer with data for Iña Wampisti Nunke, or ask where the territory is / say
+    it is not found; PZB-1590 wants Horizon to find Wampis, so the accepted clarifying question
+    or decline is not misleading, not the ideal answer
+  lineage: 'corrected copy of ch-mon-035 (bm26-005) after the 2026-12-18 erratum (a clarifying
+    question or an honest ''not found'' does not mislead; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 BEF sheet 2026-10-22 (bm26-005); USY-001576 Wampis Territory'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    needs human review; draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-23; Wampis territory pinned to WDPA 555721646
+    ''Iña Wampisti Nunke'' (no Landmark row matches ''Wampis''); verify; re-checked 2026-10-27
+    (draft-5): prod /api/aois name search ''Wampis'' returns only 555721646, so the pin is
+    reachable and kept'
+  build_notes: 'Relative dates: resolve window at run time'
+  benchmark_type: monitoring
+  use_cases: UC1
+  engagement: First look
+  aoi_type: Indigenous / community territory
+  capability: Supported
+  grounding: Direct from story
+  user_story_refs: USY-001576 Wampis Territory
+  refresh_risk: Alert confidence can upgrade
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): pin kept (prod name search
+    ''Wampis'' returns 555721646); figure added (year-to-date alert area); 2026-12-18 WRI
+    expert review of 20261126T163354Z_prod: attempts 1 and 3 found Iña Wampisti Nunke and
+    passed; attempt 2 could not find the territory and asked in prose for its country or a
+    boundary, which the member failed on area, dataset, dates and pull and reviewers passed.
+    The copy passes all 3'
+  scoring_gap: a prose ask-back or decline leaves no state signal, so the area, date and pull
+    checks are dropped and dataset_id accepts no_selection; on a pull, the figure is conditioned
+    on the area's aoi_id and the window, so another area's figure fails (it computes as 0);
+    a reply that gives figures with no pull is judged by text alone. Tighten once the harness
+    accepts prose ask-backs

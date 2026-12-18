@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "81b559c13d63cac6"
+    "caseset_version": "40b5eb2436cd4d12"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -1233,7 +1233,7 @@
       "twin_uid": "c8d7419b4a3d845b"
     },
     {
-      "uid": "c355517ec265de15",
+      "uid": "5d3f0ef506c44e57",
       "id": "ch-comp-164-fr",
       "type": "comparison",
       "set": "comparison",
@@ -1241,15 +1241,11 @@
       "difficulty": "",
       "stages": [
         "scope",
-        "retrieval"
+        "retrieval",
+        "explanation"
       ],
-      "use_cases": [
-        "UC2",
-        "UC4"
-      ],
-      "synthetic": true,
       "language": "fr",
-      "twin_uid": "1d015253c38e525b"
+      "twin_uid": "5ee4d8d66683442a"
     },
     {
       "uid": "49d70f492eb60018",
@@ -1722,6 +1718,19 @@
       "twin_uid": "d1e9673efb1a8c40"
     },
     {
+      "uid": "5ee4d8d66683442a",
+      "id": "ch-comp-194",
+      "type": "comparison",
+      "set": "comparison",
+      "cohort": "ghg-flux",
+      "difficulty": "",
+      "stages": [
+        "scope",
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
       "uid": "2448c6549d5cf49f",
       "id": "ch-mon-008-es",
       "type": "monitoring",
@@ -1817,7 +1826,7 @@
       "twin_uid": "e4ea3f70ab2e638f"
     },
     {
-      "uid": "63bfbb12909f25f3",
+      "uid": "28ec7c7a0f673f25",
       "id": "ch-mon-033-es",
       "type": "monitoring",
       "set": "monitoring",
@@ -1825,14 +1834,11 @@
       "difficulty": "",
       "stages": [
         "scope",
-        "retrieval"
+        "retrieval",
+        "explanation"
       ],
-      "use_cases": [
-        "UC1"
-      ],
-      "synthetic": true,
       "language": "es",
-      "twin_uid": "57a970f4cbd99adf"
+      "twin_uid": "7620485846bb4b5a"
     },
     {
       "uid": "329b565439110e4e",
@@ -1854,21 +1860,18 @@
       "twin_uid": "d9c68e6300654701"
     },
     {
-      "uid": "74b55444a0966cef",
+      "uid": "04de6db753f28c82",
       "id": "ch-mon-035-es",
       "type": "monitoring",
       "set": "monitoring",
       "cohort": "ytd",
       "difficulty": "",
       "stages": [
-        "retrieval"
+        "retrieval",
+        "explanation"
       ],
-      "use_cases": [
-        "UC1"
-      ],
-      "synthetic": true,
       "language": "es",
-      "twin_uid": "e1f68b0e426c9837"
+      "twin_uid": "92702847353e6444"
     },
     {
       "uid": "8be7d0ed416876dc",
@@ -2010,7 +2013,7 @@
       "twin_uid": "fc373401ce357c77"
     },
     {
-      "uid": "190079522ed4ebfc",
+      "uid": "8966ec72bc8f1147",
       "id": "ch-mon-056-id",
       "type": "monitoring",
       "set": "monitoring",
@@ -2020,13 +2023,8 @@
         "retrieval",
         "explanation"
       ],
-      "use_cases": [
-        "UC1",
-        "UC5"
-      ],
-      "synthetic": true,
       "language": "id",
-      "twin_uid": "29141b29ca439f6b"
+      "twin_uid": "d00ca3e87bdc33fd"
     },
     {
       "uid": "1db334ba02106601",
@@ -2247,6 +2245,43 @@
       "set": "monitoring",
       "cohort": "recent_default",
       "difficulty": "hard",
+      "stages": [
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
+      "uid": "7620485846bb4b5a",
+      "id": "ch-mon-077",
+      "type": "monitoring",
+      "set": "monitoring",
+      "cohort": "recent_area",
+      "difficulty": "",
+      "stages": [
+        "scope",
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
+      "uid": "92702847353e6444",
+      "id": "ch-mon-078",
+      "type": "monitoring",
+      "set": "monitoring",
+      "cohort": "ytd",
+      "difficulty": "",
+      "stages": [
+        "retrieval",
+        "explanation"
+      ]
+    },
+    {
+      "uid": "d00ca3e87bdc33fd",
+      "id": "ch-mon-079",
+      "type": "monitoring",
+      "set": "monitoring",
+      "cohort": "alert_context",
+      "difficulty": "",
       "stages": [
         "retrieval",
         "explanation"

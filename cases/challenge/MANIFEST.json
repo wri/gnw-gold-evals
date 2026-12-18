@@ -1,6 +1,6 @@
 {
-  "caseset_version": "81b559c13d63cac6",
-  "case_count": 1752,
+  "caseset_version": "40b5eb2436cd4d12",
+  "case_count": 1758,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -1569,6 +1569,13 @@
       "uid": "879fca00d71c21d0",
       "set": "causal",
       "group": "driver_share",
+      "status": "ready"
+    },
+    {
+      "id": "ch-causal-033",
+      "uid": "4d67c6377f9a3bed",
+      "set": "causal",
+      "group": "why_territory",
       "status": "ready"
     },
     {
@@ -3162,7 +3169,7 @@
     },
     {
       "id": "ch-comp-164-fr",
-      "uid": "c355517ec265de15",
+      "uid": "5d3f0ef506c44e57",
       "set": "comparison",
       "group": "ghg-flux",
       "status": "ready"
@@ -3515,6 +3522,13 @@
       "uid": "032ba54efe8431db",
       "set": "comparison",
       "group": "many-areas",
+      "status": "ready"
+    },
+    {
+      "id": "ch-comp-194",
+      "uid": "5ee4d8d66683442a",
+      "set": "comparison",
+      "group": "ghg-flux",
       "status": "ready"
     },
     {
@@ -5192,7 +5206,7 @@
     },
     {
       "id": "ch-mon-033-es",
-      "uid": "63bfbb12909f25f3",
+      "uid": "28ec7c7a0f673f25",
       "set": "monitoring",
       "group": "recent_area",
       "status": "ready"
@@ -5220,7 +5234,7 @@
     },
     {
       "id": "ch-mon-035-es",
-      "uid": "74b55444a0966cef",
+      "uid": "04de6db753f28c82",
       "set": "monitoring",
       "group": "ytd",
       "status": "ready"
@@ -5430,7 +5444,7 @@
     },
     {
       "id": "ch-mon-056-id",
-      "uid": "190079522ed4ebfc",
+      "uid": "8966ec72bc8f1147",
       "set": "monitoring",
       "group": "alert_context",
       "status": "ready"
@@ -5618,10 +5632,38 @@
       "status": "ready"
     },
     {
+      "id": "ch-mon-075",
+      "uid": "5fd116357742e886",
+      "set": "monitoring",
+      "group": "alert_followup",
+      "status": "ready"
+    },
+    {
       "id": "ch-mon-076",
       "uid": "b59814b68aac3e18",
       "set": "monitoring",
       "group": "recent_default",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-077",
+      "uid": "7620485846bb4b5a",
+      "set": "monitoring",
+      "group": "recent_area",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-078",
+      "uid": "92702847353e6444",
+      "set": "monitoring",
+      "group": "ytd",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-079",
+      "uid": "d00ca3e87bdc33fd",
+      "set": "monitoring",
+      "group": "alert_context",
       "status": "ready"
     },
     {

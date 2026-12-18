@@ -1,21 +1,21 @@
 id: ch-mon-033-es
-uid: 63bfbb12909f25f3
+uid: 28ec7c7a0f673f25
 status: ready
 set: monitoring
 group: recent_area
 language: es
-twin: ch-mon-033
+twin: ch-mon-077
 query: ¿Cuántas hectáreas de alertas de perturbación se detectaron en el Territorio Indígena
   Guarayos en los últimos 3 meses?
 expected:
-  aoi_ids: BOL277/BOL290 | BOL277;BOL290
-  dataset_id: '11'
-  start_date: '{run-90d}'
-  end_date: '{run}'
-  date_tolerance_days: '3'
-  data_pull: 'TRUE'
-  accept_aoi_nudge_offering: BOL277;BOL290
-  figure: sum(area_ha) where alert_date in {run-90d}..{run}
+  dataset_id: 11;no_selection
+  accept_aoi_nudge_offering: BOL277 | BOL290
+  figure: sum(area_ha) where alert_date in {run-90d}..{run} and aoi_id in ('BOL277', 'BOL290')
+  text: Either reports the disturbance alert area of the past three months for the Guarayo
+    Indigenous territory (Territorio Indígena Originario Campesino Guarayo) from the alert
+    data and names the window, or says it could not find a territory of that name and asks
+    whether the Guarayo territory is meant or which area to use, giving no figure for it;
+    never presents another area's alerts, such as the Guarayos province's, as the territory's.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: translation of ch-mon-033 (es-t-001)'
   pair_id: es-t-001
