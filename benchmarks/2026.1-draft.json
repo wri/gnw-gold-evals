@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "2026.1-draft",
-  "status": "draft",
+  "status": "retired",
   "created": "2026-12-18",
   "source": {
     "cases_dir": "cases/challenge",
@@ -4944,5 +4944,10 @@
       "synthetic": false
     }
   ],
-  "errata": []
+  "errata": [],
+  "retired": {
+    "date": "2026-12-21",
+    "reason": "frozen as 2026.1: the same 269 members, uid for uid",
+    "superseded_by": "2026.1"
+  }
 }

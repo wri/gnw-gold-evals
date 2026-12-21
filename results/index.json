@@ -3488,8 +3488,17 @@
     },
     "2026.1-draft": {
       "path": "benchmarks/2026.1-draft.json",
-      "status": "draft",
+      "status": "retired",
       "frozen": null,
+      "members": 269,
+      "voided": 0,
+      "runs": [],
+      "canonical_runs": []
+    },
+    "2026.1": {
+      "path": "benchmarks/2026.1.json",
+      "status": "frozen",
+      "frozen": "2026-12-21",
       "members": 269,
       "voided": 0,
       "runs": [],
