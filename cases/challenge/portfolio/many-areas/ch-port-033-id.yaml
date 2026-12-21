@@ -1,5 +1,5 @@
 id: ch-port-033-id
-uid: 8e4257c8af1c9eee
+uid: f0f793535ae73045
 status: ready
 set: portfolio
 group: many-areas
@@ -8,11 +8,16 @@ twin: ch-port-033
 query: desa kalteng yang terdampak deforestasi
 expected:
   text: Understands "kalteng" as Kalimantan Tengah; does not invent village-level results;
-    either gives tree cover loss for the province or its districts and says the analysis does
-    not go down to village level, or explains why it cannot cover every village.
+    explains why it cannot cover every village, and may instead give tree cover loss for the
+    province, its districts or the villages of a smaller area, named as such.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: prompt as typed (id-n-048); real id user prompt,
-    trace trace 2026-10'
+    trace trace 2026-10; 2026-12-21: the branch that passed a reply saying the analysis does
+    not go down to village level is removed, because analysis accepts areas down to GADM level
+    5 (project-zeno #947); a reply that explains why it cannot cover every village still passes:
+    Kalimantan Tengah (IDN.14) has 1,511 GADM level-4 villages in a read-only query of the
+    local geometries_gadm table (zeno-data) on 2026-12-21, over the 1,000 admin sub-units
+    pick_aoi selects and the 50 units below level 2 that the analytics API takes per request'
   pair_id: id-n-048
   benchmark_type: portfolio
   use_cases: UC5

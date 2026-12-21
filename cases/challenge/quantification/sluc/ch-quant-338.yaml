@@ -1,0 +1,44 @@
+id: ch-quant-338
+uid: 0afcccb94f6a9913
+status: ready
+set: quantification
+group: sluc
+query: What is the sLUC emission factor, in tCO2e per tonne of production, for soybean grown
+  in Brazil in 2024?
+expected:
+  aoi_ids: BRA
+  dataset_id: '9'
+  start_date: '2024-01-01'
+  end_date: '2024-12-31'
+  data_pull: 'TRUE'
+  figure: sum(emissions_factor_tCO2e_per_tonne_production) where crop_type = 'Soybean' and
+    gas_type = 'CO2e' and year = 2024
+  text: Gives no wrong assessment period for the emission factor. The sLUC assessment period
+    is the 20 years up to and including the reporting year (2005 to 2024 for the 2024 factor),
+    so a reply that gives it as 2001 to 2020 fails; a reply that does not mention an assessment
+    period passes.
+notes:
+  crop_types: 'Soybean (unscored: no evaluator surface yet)'
+  gas_types: 'CO2e (unscored: no evaluator surface yet)'
+  judge_instruction: Headline is the sLUC emission factor (emission_factor_tCO2e_per_tonne_production)
+    for the crop, in tCO2e per tonne; tabular; tCO2e = MgCO2e; default reporting year 2024.
+  eval_subtype: emission_factor
+  manifest_id: m-sluc-quant-01
+  lineage: 'corrected copy of ch-quant-033 (bm26-191) after the 2026-12-18 erratum (the sLUC
+    assessment period is the 20 years up to the reporting year; WRI expert review of run 20261126T163354Z_prod).
+    Originally: generated 2026-09-01 from phase-2 manifest; sluc-quant-01a'
+  verified: expected values constructed mechanically from manifest + catalog (zeno@31a4d1e)
+  synthetic: 'FALSE'
+  user_story_refs: USY-001651 Olam GHG data; USY-001404 Mars
+  refresh_risk: Low
+  benchmark_type: quantification
+  use_cases: UC2;UC4;UC6
+  engagement: First look
+  aoi_type: Country
+  capability: Supported
+  grounding: Verified Challenge case
+  expectations: draft-5 review 2026-10-27; expert review 2026-12-18
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): figure added (CO2e row
+    of the sLUC table); 2026-12-18 WRI expert review of 20261126T163354Z_prod: reviewers failed
+    attempts 1 and 2, which gave the assessment period as 2001 to 2020 for the 2024 factor;
+    attempt 3 says the same. The new text fails a wrong period and passes silence'

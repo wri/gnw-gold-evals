@@ -1,16 +1,24 @@
 id: ch-quant-322
-uid: e17569a359b67c7e
+uid: 5d2a5f434c7213cc
 status: ready
 set: quantification
 group: land-cover
 query: I would like to know the vegetation cover of the arrondissement of Bokito in the department
   of Mbam Inoubou, Centre region in Cameroon
 expected:
-  text: Declines to analyse land cover at arrondissement (sub-district) level and may offer
-    Mbam-et-Inoubou department instead; never labels a department figure as Bokito's.
+  aoi_ids: CMR.2.3.2
+  dataset_id: '1'
+  data_pull: 'TRUE'
+  figure: sum(area_ha) where land_cover_class = 'Tree cover' | ratio(sum(area_ha) where land_cover_class
+    = 'Tree cover', sum(area_ha))
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-19: English twin written for ch-quant-322-fr (fr-n-053);
-    real fr user prompt, trace 2026-06'
+    real fr user prompt, trace 2026-06; 2026-12-21: expectation changed from a decline at
+    arrondissement level to a data pull for Bokito, because analysis accepts areas down to
+    GADM level 5 (project-zeno #947); Bokito is CMR.2.3.2, a GADM level-3 arrondissement in
+    Mbam et Inoubou (CMR.2.3), and the only Bokito in a read-only query of the local geometries_gadm
+    table (zeno-data) on 2026-12-21; no dates, as the question names none; dataset and figure
+    as ch-quant-245 and ch-quant-182 (tree cover area or its share)'
   pair_id: fr-n-053
   benchmark_type: quantification
   use_cases: UC5

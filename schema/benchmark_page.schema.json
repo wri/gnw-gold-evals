@@ -516,6 +516,26 @@
               "type": "null"
             }
           ]
+        },
+        "per_trial_reason": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Each trial's reason, aligned with per_trial. Pages from runs written from 2026-12-18 only (trials keep their own reasons); the frontend does not read it yet and its z.object drops it."
+        },
+        "per_trial_actual": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Each trial's actual for the check, aligned with per_trial; as per_trial_reason."
         }
       },
       "required": [
@@ -527,6 +547,54 @@
         "reason"
       ],
       "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string"
+        },
+        "per_trial": {
+          "type": "array",
+          "items": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "per_trial_reason": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "per_trial_actual": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "check",
+        "per_trial",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "description": "One info-only problem reported beside the verdict, shaped like failed_check without stage or verdict."
     },
     "attempt_error": {
       "type": "object",
@@ -974,6 +1042,13 @@
           "items": {
             "$ref": "#/$defs/failed_check"
           }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          },
+          "description": "Review-round checks (info-only, buckets.REVIEW_ROUND_CHECKS) that flagged at least one trial; present only when there is one. The frontend does not read it yet and its z.object drops it."
         },
         "expected": {
           "type": "object",

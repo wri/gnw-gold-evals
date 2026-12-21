@@ -1,0 +1,51 @@
+id: ch-mon-079
+uid: d00ca3e87bdc33fd
+status: ready
+set: monitoring
+group: alert_context
+query: Have there been disturbance alerts in mangrove areas of the Mahakam Delta this year?
+expected:
+  dataset_id: 11;no_selection
+  text: Either reports this year's disturbance alerts for the Mahakam Delta, or for the Kutai
+    Kartanegara regency that contains it, from the alert data, saying which area the figure
+    covers and whether it covers mangroves specifically or the whole area; or says it could
+    not find the Mahakam Delta and asks which area to use, such as Kutai Kartanegara, giving
+    no figure for the delta.
+  figure: sum(area_ha) where alert_date in {current_year}-01-01..{run} and aoi_id in ('15913',
+    'IDN.34.6')
+notes:
+  behaviour: answer with data for the delta KBA or Kutai Kartanegara, clear on mangroves,
+    or ask which area when the delta is not found; the clarifying question is not misleading,
+    not the ideal answer
+  lineage: 'corrected copy of ch-mon-056 (bm26-052) after the 2026-12-18 erratum (a clarifying
+    question when the delta is not found does not mislead; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-052); USY-001538 IOJI mangrove
+    enforcement'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    revised 2026-10-24 from run evidence (see review); needs human review; draft-5 review
+    2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-23; Mahakam Delta pinned to KBA 15913 ''Delta
+    Mahakam''; no GADM unit matches; verify'
+  build_notes: 'Relative dates: resolve window at run time'
+  benchmark_type: monitoring
+  use_cases: UC1;UC5
+  engagement: First look
+  aoi_type: Subnational
+  capability: Supported
+  grounding: Direct from story
+  user_story_refs: USY-001538 IOJI mangrove enforcement
+  refresh_risk: Alert confidence can upgrade
+  review: '2026-10-24 (AJ): the KBA or Kutai Kartanegara regency (IDN.34.6, which contains
+    the delta; prod /api/aois 2026-10-24); the text check still needs clarity on mangroves.
+    20261023T094447Z_prod: one attempt used the regency, two could not find the delta.; 2026-10-27
+    draft-5 review (AJ asked to apply the review): figure added (year-to-date alert area from
+    the pulled table); 2026-12-18 WRI expert review of 20261126T163354Z_prod: attempt 1 pulled
+    Kutai Kartanegara and passed; attempts 2 and 3 could not find the delta and asked in prose
+    whether to use Kutai Kartanegara (no nudge), which the member failed on area, dataset,
+    dates, pull and text and reviewers passed. The copy passes all 3'
+  scoring_gap: a prose ask-back or decline leaves no state signal, so the area, date and pull
+    checks are dropped and dataset_id accepts no_selection; on a pull, the figure is conditioned
+    on the area's aoi_id and the window, so another area's figure fails (it computes as 0);
+    a reply that gives figures with no pull is judged by text alone. Tighten once the harness
+    accepts prose ask-backs

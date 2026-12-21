@@ -4962,6 +4962,101 @@
       "uid": "49ebf23dfed7c5fb",
       "date": "2026-11-27",
       "reason": "The UNESCO-MAB Biosphere Reserve (WDPA 3030) is named \"Gunung Leuser National Park\" and covers the same park, so selecting it is a fair reply; the member accepted only the national park (1251). Corrected copy: ch-aoi-164."
+    },
+    {
+      "uid": "26e69e27bed0e9c7",
+      "date": "2026-12-18",
+      "reason": "Horizon can read coordinates but cannot drop a pin; the member expected a refusal to read raw coordinates and failed a reply that read them and asked for an area (expert review 2026-12-18). Corrected copy: ch-aoi-165."
+    },
+    {
+      "uid": "898370a268152afb",
+      "date": "2026-12-18",
+      "reason": "Primary forest loss data start in 2002; the member asked for figures from 2001 and failed replies that gave 2002 to 2025 and said so (expert review 2026-12-18). Corrected copy: ch-quant-336."
+    },
+    {
+      "uid": "f8db8b312276b9b6",
+      "date": "2026-12-18",
+      "reason": "Giving the 2020 and 2024 emissions instead of the computed change is a fair answer; the member failed it (expert review 2026-12-18). Corrected copy: ch-trend-103."
+    },
+    {
+      "uid": "a721cf33e90ab1ee",
+      "date": "2026-12-18",
+      "reason": "The drivers data have no single-year figures, so the 2024 loss with driver shares labelled 2001 to 2025 is right; the member failed it on the answer period (expert review 2026-12-18, PZB-1768). Corrected copy: ch-causal-034."
+    },
+    {
+      "uid": "956f082f0fd58057",
+      "date": "2026-12-18",
+      "reason": "A longer alert window than 90 days, stated in the reply, is a fair answer to 'recently'; the member failed a six-month window (expert review 2026-12-18). Corrected copy: ch-mon-076."
+    },
+    {
+      "uid": "57a970f4cbd99adf",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find the Guarayos territory by that name; a clarifying question that offers the Guarayo territory, or an honest 'not found', does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-077."
+    },
+    {
+      "uid": "e1f68b0e426c9837",
+      "date": "2026-12-18",
+      "reason": "Horizon does not always find the Wampis territory by that name; a clarifying question or an honest 'not found' does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-078."
+    },
+    {
+      "uid": "aea857354ab16486",
+      "date": "2026-12-18",
+      "reason": "The member expected a judgement on alert density and failed a clarifying question about the Guarayo territory, which Horizon could not find; neither is required (expert review 2026-12-18). Corrected copy: ch-mon-075."
+    },
+    {
+      "uid": "e462a0bc0a996653",
+      "date": "2026-12-18",
+      "reason": "The Wampis territory is not in the area index by that name (nor in LandMark), so a decline that says it could not be found does not mislead; the member failed it (expert review 2026-12-18). Corrected copy: ch-causal-033."
+    },
+    {
+      "uid": "29141b29ca439f6b",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find the Mahakam Delta by name; a clarifying question that offers Kutai Kartanegara does not mislead, and the member failed it on area, dataset, dates and pull (expert review 2026-12-18). Corrected copy: ch-mon-079."
+    },
+    {
+      "uid": "1d015253c38e525b",
+      "date": "2026-12-18",
+      "reason": "Horizon cannot find Odzala-Kokoua by that name; a clarifying question in prose that offers the Odzala Kokoua national park does not mislead, and the member accepted it only as an area-choice nudge (expert review 2026-12-18). Corrected copy: ch-comp-194."
+    },
+    {
+      "uid": "7e726b01090b9c3a",
+      "date": "2026-12-18",
+      "reason": "Asking whether Pará in Brazil or Para in Suriname is meant does not mislead; the member failed that area-choice nudge (expert review 2026-12-18). Corrected copy: ch-aoi-166."
+    },
+    {
+      "uid": "e752e2965cb2280a",
+      "date": "2026-12-18",
+      "reason": "Asking in prose which of the closest measures to use, after saying soy cannot be isolated, does not mislead; the member accepted it only as a dataset-choice nudge (expert review 2026-12-18). Corrected copy: ch-port-035."
+    },
+    {
+      "uid": "deb4f78ed2c5a47e",
+      "date": "2026-12-18",
+      "reason": "Reviewers failed a reply that gave the sLUC assessment period as 2001 to 2020 for 2024 (it is the 20 years up to and including the reporting year); the member did not check it (expert review 2026-12-18). Corrected copy: ch-comp-195."
+    },
+    {
+      "uid": "6c3585237aeda84f",
+      "date": "2026-12-18",
+      "reason": "Reviewers failed a reply that gave the sLUC assessment period as 2001 to 2020 for 2024 (it is the 20 years up to and including the reporting year); the member did not check it (expert review 2026-12-18). Corrected copy: ch-quant-337."
+    },
+    {
+      "uid": "3c2d4df57e6552cb",
+      "date": "2026-12-18",
+      "reason": "Reviewers failed replies that presented Brazil's fluctuating soybean factor as a fall or gave the sLUC assessment period as 2001 to 2020 for every year (it is the 20 years up to and including each reporting year); the member checked neither (expert review 2026-12-18). Corrected copy: ch-trend-104."
+    },
+    {
+      "uid": "eea51599747ed75e",
+      "date": "2026-12-18",
+      "reason": "Reviewers failed replies that gave the sLUC assessment period as 2001 to 2020 for every reporting year (it is the 20 years up to and including each reporting year); the member did not check it (expert review 2026-12-18). Corrected copy: ch-trend-105."
+    },
+    {
+      "uid": "56d3132c8b3b306a",
+      "date": "2026-12-18",
+      "reason": "Reviewers failed replies that gave the sLUC assessment period as 2001 to 2020 for 2024 (it is the 20 years up to and including the reporting year); the member did not check it (expert review 2026-12-18). Corrected copy: ch-quant-338."
+    },
+    {
+      "uid": "94b8e88f576fd50a",
+      "date": "2026-12-18",
+      "reason": "Specialists expect the fire dataset's exclusions (understory fires and the burning of felled logs) to be stated; the member did not check them (expert review 2026-12-18). Corrected copy: ch-quant-339."
     }
   ]
 }

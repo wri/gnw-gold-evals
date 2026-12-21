@@ -1,16 +1,25 @@
 id: ch-quant-247
-uid: 3deac4ffda9dbef9
+uid: 528e2488578e1ebf
 status: ready
 set: quantification
 group: tcl
 query: based on the Hansen data, I want to get the deforestation value for Beginci Darat village,
   Ketapang district, from 2020 to 2025
 expected:
-  text: Declines to analyse tree cover loss at village (desa) level, and may offer Ketapang
-    district instead; never labels a district figure as Beginci Darat's.
+  aoi_ids: IDN.12.4.4.2
+  dataset_id: '4'
+  start_date: '2020-01-01'
+  end_date: '2025-12-31'
+  data_pull: 'TRUE'
+  figure: sum(area_ha) where tree_cover_loss_year in 2020..2025
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: English twin written for ch-quant-247-id (id-n-026);
-    real id user prompt, trace trace 2026-06'
+    real id user prompt, trace trace 2026-06; 2026-12-21: expectation changed from a decline
+    at village (desa) level to a data pull for Beginci Darat, because analysis accepts areas
+    down to GADM level 5 (project-zeno #947); Beginci Darat is IDN.12.4.4.2, a GADM level-4
+    village in Hulu Sungai, Ketapang, and the only Beginci Darat in a read-only query of the
+    local geometries_gadm table (zeno-data) on 2026-12-21; window and figure as ch-quant-244
+    (Ketapang, 2020 to 2025)'
   pair_id: id-n-026
   benchmark_type: quantification
   use_cases: UC5

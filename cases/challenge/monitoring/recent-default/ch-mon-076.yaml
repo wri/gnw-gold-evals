@@ -1,0 +1,51 @@
+id: ch-mon-076
+uid: b59814b68aac3e18
+status: ready
+set: monitoring
+group: recent_default
+query: Have there been any disturbance alerts in Côte d'Ivoire's Nawa region recently?
+expected:
+  aoi_ids: CIV.2.2
+  dataset_id: '11'
+  end_date: '{run}'
+  date_tolerance_days: '62'
+  data_pull: 'TRUE'
+  text: States the time window the alerts it reports cover.
+  figure: sum(area_ha) where alert_date in {run-30d}..{run} | sum(area_ha) where alert_date
+    in {run-90d}..{run} | sum(area_ha) where alert_date in {run-184d}..{run}
+notes:
+  difficulty: hard
+  behaviour: answer with data; state window used
+  lineage: 'corrected copy of ch-mon-011 (bm26-009) after the 2026-12-18 erratum (a longer
+    alert window than expected passes when the reply states it; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 proposed set (bm26-120); USY-001392 Ghana Cocoa Belt'
+  expectations: 'draft 2026-10-01: Claude, from seeds/benchmark-v2026-proposed.csv; needs
+    human review; draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-26 (Côte d''Ivoire stand-in)'
+  build_notes: Needs relative-date expectations resolved at run time + live ground truth
+  user_story_refs: USY-001582 Western North community monitoring
+  benchmark_type: monitoring
+  use_cases: UC1
+  engagement: First look
+  aoi_type: Subnational
+  capability: Supported
+  grounding: Direct from story
+  refresh_risk: Alert confidence can upgrade
+  ghana_original: '{"query": "Have there been any disturbance alerts in Ghana''s Western North
+    region recently?", "expected": {"aoi_ids": "GHA16", "dataset_id": "11", "data_pull": "TRUE",
+    "text": "States the time window the alerts it reports cover."}}'
+  review: '2026-10-26 (AJ): moved from Ghana to a similar area in Côte d''Ivoire while PZB-1408
+    is open (the analytics API rejects every Ghana sub-national GADM id); restore the Ghana
+    version (notes.ghana_original) once it is fixed.; 2026-10-27 draft-5 review (AJ asked
+    to apply the review): start_date {run-90d}, end_date {run}, tolerance 60 days added so
+    the period checks apply to ''recently''; figure added (30-day or 90-day alert area, either
+    passes; a three-year total fails); date_tolerance_days 62, not 60, so a last-30-days pull
+    starting at {run-29d} passes; 2026-12-18 WRI expert review of 20261126T163354Z_prod: attempt
+    3 gave the alerts of 26 May to 14 November with the window stated; the member failed it
+    on figure_match and answer_period_match, and reviewers passed it (expected answer too
+    strict). The start bound is dropped, so the period check reads ''up to the run date (give
+    or take 62 days)'', and the figure adds the total of any pulled window of up to six months
+    (184 days); a three-year total still fails the figure (AJ, draft-5). Attempt 1''s 85.75
+    ha differs from Flagship''s 130 ha; the figure is checked against Horizon''s own pull,
+    so that data question is not scored here'

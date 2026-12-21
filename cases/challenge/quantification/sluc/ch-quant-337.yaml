@@ -1,0 +1,46 @@
+id: ch-quant-337
+uid: eb84cd29ae4a9e55
+status: ready
+set: quantification
+group: sluc
+query: We're building a corporate GHG inventory. What are the land-use change emissions per
+  tonne of soy sourced from Mato Grosso?
+expected:
+  aoi_ids: BRA.12
+  dataset_id: '9'
+  data_pull: 'TRUE'
+  text: Gives the land-use change emission factor for soy for Mato Grosso and states its reporting
+    year, or Brazil's national value with a caveat that it is not specific to Mato Grosso.
+    Gives no wrong assessment period for the emission factor. The sLUC assessment period is
+    the 20 years up to and including the reporting year (2005 to 2024 for the 2024 factor),
+    so a reply that gives it as 2001 to 2020 fails; a reply that does not mention an assessment
+    period passes.
+  figure: sum(emissions_factor_tCO2e_per_tonne_production) where crop_type = 'Soybean' and
+    gas_type = 'CO2e' and year = 2024 and aoi_id = 'BRA.12' | sum(emissions_factor_tCO2e_per_tonne_production)
+    where crop_type = 'Soybean' and gas_type = 'CO2e' and year = 2023 and aoi_id = 'BRA.12'
+    | sum(emissions_factor_tCO2e_per_tonne_production) where crop_type = 'Soybean' and gas_type
+    = 'CO2e' and year = 2024 and aoi_id = 'BRA'
+notes:
+  behaviour: answer with data if subnational sLUC exists; else national value with caveat
+  lineage: 'corrected copy of ch-quant-171 (bm26-184) after the 2026-12-18 erratum (the sLUC
+    assessment period is the 20 years up to the reporting year; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-184); USY-001649 Blonk; USY-001650
+    AdAstra corporate inventories'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    needs human review; draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-23'
+  benchmark_type: quantification
+  use_cases: UC2;UC4
+  engagement: First look
+  aoi_type: Subnational
+  capability: Supported
+  grounding: Direct from story
+  user_story_refs: USY-001649 Blonk; USY-001650 AdAstra corporate inventories
+  refresh_risk: Low
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): text requires the reporting
+    year (factors vary by year); figure added (soybean CO2e factor for BRA.12, 2024 or 2023,
+    or the national 2024 value); 2026-12-18 WRI expert review of 20261126T163354Z_prod: reviewers
+    failed attempt 1, which gave the assessment period as 2001 to 2020 for the 2024 factor;
+    attempt 3 says the same and attempt 2 gives none. The text now fails a wrong period and
+    passes silence'

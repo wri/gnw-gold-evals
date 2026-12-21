@@ -764,11 +764,19 @@
     ],
     "info_only_checks": [
       "answer_traceability",
+      "chart_categories_named",
       "charts_answer_judge",
+      "cited_claims_in_search_result",
+      "cited_claims_supported",
+      "cited_links_resolve",
       "class_value_match",
       "date_coverage",
+      "domain_pitfalls_avoided",
       "ground_truth_answer",
-      "reply_language_match"
+      "internal_text_absent",
+      "reply_language_match",
+      "stray_dollar_absent",
+      "style_words_absent"
     ],
     "catalog_datasets_no_case": [
       "12"

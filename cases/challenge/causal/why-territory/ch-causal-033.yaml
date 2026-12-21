@@ -1,0 +1,51 @@
+id: ch-causal-033
+uid: 4d67c6377f9a3bed
+status: ready
+set: causal
+group: why_territory
+query: The alerts in the Wampis territory this month — is this new clearing or has that area
+  been losing forest for years?
+expected:
+  dataset_id: 11;4;no_selection
+  text: Either states this month's alert area and the territory's annual tree cover loss for
+    recent years from the data for the Wampis territory (Iña Wampisti Nunke, Peru) and says
+    whether the clearing is new or continues a longer pattern, or says it could not find the
+    Wampis territory and asks where it is or for a boundary, giving no figures for it; never
+    presents another area's figures as the territory's.
+  figure: sum(area_ha) where alert_date in {month_start}..{run} and aoi_id = '555721646'
+notes:
+  behaviour: combine recent alerts with annual loss history for Iña Wampisti Nunke, or say
+    the territory is not found; PZB-1590 wants Horizon to find Wampis, so the accepted clarifying
+    question or decline is not misleading, not the ideal answer
+  lineage: 'corrected copy of ch-causal-020 (bm26-032) after the 2026-12-18 erratum (no area
+    was found because the territory is not in the area index by that name (nor in LandMark);
+    a decline that says so does not mislead; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-032); USY-001576 Wampis; GFW Advisory
+    Council focus groups (historical analysis when prioritizing)'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    needs human review; draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-23; Wampis territory pinned to WDPA 555721646
+    ''Iña Wampisti Nunke''; verify'
+  build_notes: AOI id to verify
+  benchmark_type: causal
+  use_cases: UC1;UC3
+  engagement: Returning user (arrived from alert notification)
+  aoi_type: Indigenous / community territory
+  capability: Supported
+  grounding: From user research
+  user_story_refs: USY-001576 Wampis; GFW Advisory Council focus groups (historical analysis
+    when prioritizing)
+  refresh_risk: Alert confidence can upgrade
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): text now requires stated
+    figures (the judge had passed answers that merely said they could compare); run-relative
+    window added for this month''s alerts; figure added (this month''s alert area); 2026-12-18
+    WRI expert review of 20261126T163354Z_prod: all 3 attempts could not find the territory
+    and said so, asking for its country, a province or a boundary (attempt 2 also offered
+    the two datasets); the member failed them on every check, and reviewers passed all 3 and
+    marked the expectation wrong'
+  scoring_gap: a prose ask-back or decline leaves no state signal, so the area, date and pull
+    checks are dropped and dataset_id accepts no_selection; on a pull, the figure is conditioned
+    on the area's aoi_id and the window, so another area's figure fails (it computes as 0);
+    a reply that gives figures with no pull is judged by text alone. Tighten once the harness
+    accepts prose ask-backs

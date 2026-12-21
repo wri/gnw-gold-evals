@@ -1,10 +1,10 @@
 id: ch-quant-011-id
-uid: e8a4cda04719d2df
+uid: 34a7aa1f36d71849
 status: ready
 set: quantification
 group: tcl-fires
 language: id
-twin: ch-quant-011
+twin: ch-quant-339
 query: Dari kehilangan tutupan pohon Indonesia pada tahun 2020, berapa yang disebabkan oleh
   kebakaran dan berapa yang disebabkan oleh penyebab lain?
 expected:
@@ -16,6 +16,8 @@ expected:
   data_pull: 'TRUE'
   figure: sum(tree_cover_loss_from_fires_area_ha) where tree_cover_loss_year = 2020 ; sum(tree_cover_loss_non_fires_area_ha)
     where tree_cover_loss_year = 2020
+  text: Says the fire figures do not include low-intensity understory fires or the burning
+    of logs already felled by mechanical clearing.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: translation of ch-quant-011 (id-t-010)'
   pair_id: id-t-010

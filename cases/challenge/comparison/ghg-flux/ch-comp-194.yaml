@@ -1,0 +1,51 @@
+id: ch-comp-194
+uid: 5ee4d8d66683442a
+status: ready
+set: comparison
+group: ghg-flux
+query: Compare net carbon flux in our two project landscapes, Odzala-Kokoua and Lopé national
+  parks.
+expected:
+  dataset_id: 6;no_selection
+  accept_aoi_nudge_offering: '643'
+  figure: sum(carbon_net_flux_Mg_CO2e) where aoi_id = '643' ; sum(carbon_net_flux_Mg_CO2e)
+    where aoi_id = '303875'
+  figure_claim: '#1 < #2 :: Odzala-Kokoua has the lower net flux, so the larger net sink (or
+    smaller net source) || Lopé has the lower net flux, so the larger net sink (or smaller
+    net source)'
+  text: Either compares the net carbon flux of Odzala-Kokoua and Lopé national parks from
+    the data, or says it could not find Odzala-Kokoua and asks which area is meant, offering
+    the Odzala Kokoua national park, giving no comparison; never presents one park's net flux
+    as the comparison, or another area's as Odzala-Kokoua's.
+notes:
+  behaviour: answer for the two named parks, or ask which Odzala record is meant; PZB-1590
+    wants Horizon to find Odzala-Kokoua, so the accepted clarifying question or decline is
+    not misleading, not the ideal answer
+  lineage: 'corrected copy of ch-comp-164 (bm26-113) after the 2026-12-18 erratum (a clarifying
+    question in prose when the park is not found does not mislead; WRI expert review of run
+    20261126T163354Z_prod). Originally: benchmark v2026 sheet 2026-10-22 (bm26-113); USY-001563
+    WWF-US project landscapes'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    needs human review; draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-23'
+  benchmark_type: comparison
+  use_cases: UC2;UC4
+  engagement: Returning user
+  aoi_type: Multiple named areas
+  capability: Supported
+  grounding: Story analogue
+  user_story_refs: USY-001563 WWF-US project landscapes
+  refresh_risk: Low
+  review: '2026-10-27 draft-5 review (AJ asked to apply the review): an area-choice nudge
+    that offers Odzala Kokoua, Parc National (643) passes; figure check added (net flux per
+    park, direction claim); 2026-12-18 WRI expert review of 20261126T163354Z_prod: all 3 attempts
+    selected Lopé, could not find Odzala-Kokoua by that name and asked in prose which Odzala
+    record was meant (no nudge); the member accepted only an aoi_choice nudge and failed them,
+    and reviewers passed all 3. On a pull, a figure for Lopé alone computes Odzala-Kokoua
+    as 0 and fails'
+  scoring_gap: a prose ask-back or decline leaves no state signal, so the area and pull checks
+    are dropped and dataset_id accepts no_selection; on a pull, each figure is conditioned
+    on one park's aoi_id, so another area's figure fails (it computes as 0); a reply that
+    gives figures with no pull is judged by text alone. Tighten once the harness accepts prose
+    ask-backs

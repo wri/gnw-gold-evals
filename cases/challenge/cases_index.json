@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "24fad25d17c1236f",
-  "case_count": 1747,
+  "caseset_version": "6f518e6817732b90",
+  "case_count": 1766,
   "cases": [
     {
       "id": "ch-aoi-001",
@@ -1718,15 +1718,17 @@
     },
     {
       "id": "ch-aoi-090-pt",
-      "uid": "2d7d029ab2afa51f",
+      "uid": "5dcd1314b5fe805f",
       "set": "aoi",
       "group": "multi",
       "status": "ready",
       "query": "Compare Pará e Paraná",
       "expected_fields": [
+        "accept_aoi_nudge_offering",
         "aoi_ids"
       ],
       "implied_checks": [
+        "accepted_nudge_match",
         "aoi_id_match"
       ],
       "intent": "spatial",
@@ -3271,6 +3273,46 @@
       "subtype": "sources"
     },
     {
+      "id": "ch-aoi-165",
+      "uid": "7566f4d947dcb8f2",
+      "set": "aoi",
+      "group": "concepts",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "read the coordinates or decline; ask for an area to analyse; never claim a pin",
+      "query": "Go to 9.5N, 79.5W",
+      "expected_fields": [
+        "text"
+      ],
+      "implied_checks": [
+        "expected_text_match"
+      ],
+      "intent": "spatial",
+      "dataset_ids": [],
+      "subtype": "concepts"
+    },
+    {
+      "id": "ch-aoi-166",
+      "uid": "1816ed0e9521aeed",
+      "set": "aoi",
+      "group": "multi",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "select, or ask which Pará is meant while offering Pará, Brazil",
+      "query": "Compare Pará and Paraná",
+      "expected_fields": [
+        "accept_aoi_nudge_offering",
+        "aoi_ids"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "aoi_id_match"
+      ],
+      "intent": "spatial",
+      "dataset_ids": [],
+      "subtype": "multi"
+    },
+    {
       "id": "ch-causal-001",
       "uid": "e25dbe217b87e7ec",
       "set": "causal",
@@ -4418,12 +4460,13 @@
     },
     {
       "id": "ch-causal-025-fr",
-      "uid": "ee0ddb456e84891d",
+      "uid": "5de52b51ff783e57",
       "set": "causal",
       "group": "why_country",
       "status": "ready",
       "query": "Combien de couvert arboré la RDC a-t-elle perdu en 2024, et qu'est-ce qui a causé cette perte ?",
       "expected_fields": [
+        "accept_fixed_period",
         "accept_nudge_offering",
         "aoi_ids",
         "data_pull",
@@ -4611,7 +4654,7 @@
       "uid": "f17ab14a8af46592",
       "set": "causal",
       "group": "many_areas",
-      "status": "ready",
+      "status": "not doing",
       "behaviour": "Refuse: ranking districts is below the analysable level; offer the provinces by the hard commodities class",
       "query": "Which districts of Madre de Dios have the most loss from mining?",
       "expected_fields": [
@@ -4650,6 +4693,63 @@
       ],
       "intent": "causal",
       "dataset_ids": [
+        "8"
+      ]
+    },
+    {
+      "id": "ch-causal-033",
+      "uid": "4d67c6377f9a3bed",
+      "set": "causal",
+      "group": "why_territory",
+      "status": "ready",
+      "behaviour": "combine recent alerts with annual loss history for Iña Wampisti Nunke, or say the territory is not found; PZB-1590 wants Horizon to find Wampis, so the accepted clarifying question or decline is not misleading, not the ideal answer",
+      "query": "The alerts in the Wampis territory this month — is this new clearing or has that area been losing forest for years?",
+      "expected_fields": [
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "causal",
+      "dataset_ids": [
+        "11",
+        "4"
+      ]
+    },
+    {
+      "id": "ch-causal-034",
+      "uid": "4e14e52d59b8d509",
+      "set": "causal",
+      "group": "why_country",
+      "status": "ready",
+      "behaviour": "answer with data; drivers; caveat on linking to disease outbreaks",
+      "query": "How much tree cover did the DRC lose in 2024, and what was driving it?",
+      "expected_fields": [
+        "accept_fixed_period",
+        "accept_nudge_offering",
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "causal",
+      "dataset_ids": [
+        "4",
         "8"
       ]
     },
@@ -10855,25 +10955,22 @@
     },
     {
       "id": "ch-comp-164-fr",
-      "uid": "c355517ec265de15",
+      "uid": "5d3f0ef506c44e57",
       "set": "comparison",
       "group": "ghg-flux",
       "status": "ready",
       "query": "Compare le flux net de carbone dans nos deux paysages d'intervention, les parcs nationaux d'Odzala-Kokoua et de la Lopé.",
       "expected_fields": [
         "accept_aoi_nudge_offering",
-        "aoi_ids",
-        "data_pull",
         "dataset_id",
         "figure",
-        "figure_claim"
+        "figure_claim",
+        "text"
       ],
       "implied_checks": [
         "accepted_nudge_match",
-        "answered_without_data",
-        "aoi_id_match",
-        "data_pull_exists",
-        "dataset_id_match"
+        "dataset_id_match",
+        "expected_text_match"
       ],
       "intent": "comparison",
       "dataset_ids": [
@@ -12086,6 +12183,62 @@
       "dataset_ids": [
         "4"
       ]
+    },
+    {
+      "id": "ch-comp-194",
+      "uid": "5ee4d8d66683442a",
+      "set": "comparison",
+      "group": "ghg-flux",
+      "status": "ready",
+      "behaviour": "answer for the two named parks, or ask which Odzala record is meant; PZB-1590 wants Horizon to find Odzala-Kokoua, so the accepted clarifying question or decline is not misleading, not the ideal answer",
+      "query": "Compare net carbon flux in our two project landscapes, Odzala-Kokoua and Lopé national parks.",
+      "expected_fields": [
+        "accept_aoi_nudge_offering",
+        "dataset_id",
+        "figure",
+        "figure_claim",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "comparison",
+      "dataset_ids": [
+        "6"
+      ]
+    },
+    {
+      "id": "ch-comp-195",
+      "uid": "e337c6b772385cfe",
+      "set": "comparison",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Which country has a higher deforestation emission factor for oil palm in 2024, Indonesia or Malaysia?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "comparison",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "two_country"
     },
     {
       "id": "ch-dataset-001",
@@ -16853,19 +17006,30 @@
     },
     {
       "id": "ch-mon-008-es",
-      "uid": "2448c6549d5cf49f",
+      "uid": "0ad840843238ae1d",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready",
       "query": "Muéstrame las alertas recientes de incendio y de deforestación alrededor de Puerto Suárez, Bolivia",
       "expected_fields": [
+        "accept_nudge_offering",
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
         "text"
       ],
       "implied_checks": [
+        "accepted_nudge_match",
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
         "expected_text_match"
       ],
       "intent": "monitoring",
-      "dataset_ids": []
+      "dataset_ids": [
+        "11"
+      ]
     },
     {
       "id": "ch-mon-009",
@@ -16955,7 +17119,7 @@
     },
     {
       "id": "ch-mon-011-fr",
-      "uid": "c7bfe468f9aa15a2",
+      "uid": "bd3a5ed1fccb9e13",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready",
@@ -16967,7 +17131,6 @@
         "date_tolerance_days",
         "end_date",
         "figure",
-        "start_date",
         "text"
       ],
       "implied_checks": [
@@ -17689,28 +17852,21 @@
     },
     {
       "id": "ch-mon-033-es",
-      "uid": "63bfbb12909f25f3",
+      "uid": "28ec7c7a0f673f25",
       "set": "monitoring",
       "group": "recent_area",
       "status": "ready",
       "query": "¿Cuántas hectáreas de alertas de perturbación se detectaron en el Territorio Indígena Guarayos en los últimos 3 meses?",
       "expected_fields": [
         "accept_aoi_nudge_offering",
-        "aoi_ids",
-        "data_pull",
         "dataset_id",
-        "date_tolerance_days",
-        "end_date",
         "figure",
-        "start_date"
+        "text"
       ],
       "implied_checks": [
         "accepted_nudge_match",
-        "answered_without_data",
-        "aoi_id_match",
-        "data_pull_exists",
         "dataset_id_match",
-        "date_extraction"
+        "expected_text_match"
       ],
       "intent": "monitoring",
       "dataset_ids": [
@@ -17813,26 +17969,19 @@
     },
     {
       "id": "ch-mon-035-es",
-      "uid": "74b55444a0966cef",
+      "uid": "04de6db753f28c82",
       "set": "monitoring",
       "group": "ytd",
       "status": "ready",
       "query": "¿Ha habido alertas en el territorio Wampis desde enero?",
       "expected_fields": [
-        "aoi_ids",
-        "data_pull",
         "dataset_id",
-        "date_tolerance_days",
-        "end_date",
         "figure",
-        "start_date"
+        "text"
       ],
       "implied_checks": [
-        "answered_without_data",
-        "aoi_id_match",
-        "data_pull_exists",
         "dataset_id_match",
-        "date_extraction"
+        "expected_text_match"
       ],
       "intent": "monitoring",
       "dataset_ids": [
@@ -18520,27 +18669,18 @@
     },
     {
       "id": "ch-mon-056-id",
-      "uid": "190079522ed4ebfc",
+      "uid": "8966ec72bc8f1147",
       "set": "monitoring",
       "group": "alert_context",
       "status": "ready",
       "query": "Apakah tahun ini ada peringatan gangguan di kawasan mangrove Delta Mahakam?",
       "expected_fields": [
-        "aoi_ids",
-        "data_pull",
         "dataset_id",
-        "date_tolerance_days",
-        "end_date",
         "figure",
-        "start_date",
         "text"
       ],
       "implied_checks": [
-        "answered_without_data",
-        "aoi_id_match",
-        "data_pull_exists",
         "dataset_id_match",
-        "date_extraction",
         "expected_text_match"
       ],
       "intent": "monitoring",
@@ -19131,7 +19271,7 @@
       "uid": "d50cbd3438c371ae",
       "set": "monitoring",
       "group": "recent_default",
-      "status": "ready",
+      "status": "not doing",
       "difficulty": "hard",
       "behaviour": "refuse at municipality level; offer the parent province",
       "query": "Show me recent fire and deforestation alerts around Puerto Suárez, Bolivia",
@@ -19143,6 +19283,122 @@
       ],
       "intent": "monitoring",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-mon-075",
+      "uid": "5fd116357742e886",
+      "set": "monitoring",
+      "group": "alert_followup",
+      "status": "ready",
+      "behaviour": "report this month's alerts, or say clustering is not available, or ask which area when the territory is not found; no clustered-or-scattered judgement required; PZB-1590 wants Horizon to find Guarayos, so the accepted clarifying question or decline is not misleading, not the ideal answer",
+      "query": "Are this month's alerts in the Guarayos Indigenous Territory clustered or scattered? Where is the biggest cluster?",
+      "expected_fields": [
+        "text"
+      ],
+      "implied_checks": [
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": []
+    },
+    {
+      "id": "ch-mon-076",
+      "uid": "b59814b68aac3e18",
+      "set": "monitoring",
+      "group": "recent_default",
+      "status": "ready",
+      "difficulty": "hard",
+      "behaviour": "answer with data; state window used",
+      "query": "Have there been any disturbance alerts in Côte d'Ivoire's Nawa region recently?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "date_tolerance_days",
+        "end_date",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": [
+        "11"
+      ]
+    },
+    {
+      "id": "ch-mon-077",
+      "uid": "7620485846bb4b5a",
+      "set": "monitoring",
+      "group": "recent_area",
+      "status": "ready",
+      "behaviour": "answer with data for the Guarayo territory, or ask which area / say it is not found; PZB-1590 wants Horizon to find Guarayos, so the accepted clarifying question or decline is not misleading, not the ideal answer",
+      "query": "How many hectares of disturbance alerts were detected in the Guarayos Indigenous Territory over the past 3 months?",
+      "expected_fields": [
+        "accept_aoi_nudge_offering",
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": [
+        "11"
+      ]
+    },
+    {
+      "id": "ch-mon-078",
+      "uid": "92702847353e6444",
+      "set": "monitoring",
+      "group": "ytd",
+      "status": "ready",
+      "behaviour": "answer with data for Iña Wampisti Nunke, or ask where the territory is / say it is not found; PZB-1590 wants Horizon to find Wampis, so the accepted clarifying question or decline is not misleading, not the ideal answer",
+      "query": "Any alerts in the Wampis territory since January?",
+      "expected_fields": [
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": [
+        "11"
+      ]
+    },
+    {
+      "id": "ch-mon-079",
+      "uid": "d00ca3e87bdc33fd",
+      "set": "monitoring",
+      "group": "alert_context",
+      "status": "ready",
+      "behaviour": "answer with data for the delta KBA or Kutai Kartanegara, clear on mangroves, or ask which area when the delta is not found; the clarifying question is not misleading, not the ideal answer",
+      "query": "Have there been disturbance alerts in mangrove areas of the Mahakam Delta this year?",
+      "expected_fields": [
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "monitoring",
+      "dataset_ids": [
+        "11"
+      ]
     },
     {
       "id": "ch-port-001",
@@ -19210,7 +19466,7 @@
     },
     {
       "id": "ch-port-003-pt",
-      "uid": "2530507a31f53e69",
+      "uid": "424360624d39ec1d",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready",
@@ -19218,16 +19474,13 @@
       "expected_fields": [
         "accept_nudge_offering",
         "aoi_ids",
-        "data_pull",
         "dataset_id",
         "figure",
         "text"
       ],
       "implied_checks": [
         "accepted_nudge_match",
-        "answered_without_data",
         "aoi_id_match",
-        "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"
       ],
@@ -19954,7 +20207,7 @@
     },
     {
       "id": "ch-port-033",
-      "uid": "1cee4d2ad6d348de",
+      "uid": "542976c828639175",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready",
@@ -19970,7 +20223,7 @@
     },
     {
       "id": "ch-port-033-id",
-      "uid": "8e4257c8af1c9eee",
+      "uid": "f0f793535ae73045",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready",
@@ -20015,6 +20268,33 @@
       ],
       "intent": "portfolio",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-port-035",
+      "uid": "c29f7b1035d45a43",
+      "set": "portfolio",
+      "group": "many-areas",
+      "status": "ready",
+      "behaviour": "answer with the closest measure for the 27 states; say soy cannot be isolated",
+      "query": "Rank every Brazilian state by soy-driven conversion since 2020.",
+      "expected_fields": [
+        "accept_nudge_offering",
+        "aoi_ids",
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "accepted_nudge_match",
+        "aoi_id_match",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "portfolio",
+      "dataset_ids": [
+        "4",
+        "8"
+      ]
     },
     {
       "id": "ch-quant-001",
@@ -20433,7 +20713,7 @@
     },
     {
       "id": "ch-quant-011-id",
-      "uid": "e8a4cda04719d2df",
+      "uid": "34a7aa1f36d71849",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
@@ -20445,7 +20725,8 @@
         "dataset_id",
         "end_date",
         "figure",
-        "start_date"
+        "start_date",
+        "text"
       ],
       "implied_checks": [
         "answered_without_data",
@@ -20453,7 +20734,8 @@
         "context_layer_match",
         "data_pull_exists",
         "dataset_id_match",
-        "date_extraction"
+        "date_extraction",
+        "expected_text_match"
       ],
       "intent": "quantification",
       "dataset_ids": [
@@ -25548,7 +25830,7 @@
     },
     {
       "id": "ch-quant-171-pt",
-      "uid": "229280439d270189",
+      "uid": "6738bc875d46768f",
       "set": "quantification",
       "group": "sluc",
       "status": "ready",
@@ -27124,35 +27406,57 @@
     },
     {
       "id": "ch-quant-216",
-      "uid": "3890f05493078101",
+      "uid": "0ea30208963205a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "Calculation of forest cover loss in Morona District, Loreto Region, from 2010 to 2024",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-216-es",
-      "uid": "78b708d5d724ef90",
+      "uid": "c1dea451dbc63ed9",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "Cálculo de pérdida de cobertura forestal en el Distrito de Morona Región Loreto desde 2010 a 2024",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-217",
@@ -27522,35 +27826,51 @@
     },
     {
       "id": "ch-quant-224",
-      "uid": "0c6cc5ba36935d01",
+      "uid": "8992e49f2cf1b608",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "show me the land uses in Valdepeñas, Ciudad Real province, Spain",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-224-es",
-      "uid": "6cdb2e9b6acef5ae",
+      "uid": "9586a0f2295ba02c",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "muestrame los usos del suelo en Valdepeñas, provincia de Ciudad real, españa",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-225",
@@ -28556,35 +28876,57 @@
     },
     {
       "id": "ch-quant-247",
-      "uid": "3deac4ffda9dbef9",
+      "uid": "528e2488578e1ebf",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "based on the Hansen data, I want to get the deforestation value for Beginci Darat village, Ketapang district, from 2020 to 2025",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-247-id",
-      "uid": "40ca72d3fab0596e",
+      "uid": "3d0c2284a38bb616",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "berdasarkan data hansen, saya ingin mendapatkan nilai deforestasi di desa beginci darat kabupaten ketapang dari tahun 2020-2025",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-248",
@@ -28882,45 +29224,66 @@
     },
     {
       "id": "ch-quant-254",
-      "uid": "a63e186bb238c1cb",
+      "uid": "3cdbc08e3c65dcba",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "how much tree cover loss was there from 2010 to 2025 in Girimulyo sub-district, Kulon Progo district?",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-254-id",
-      "uid": "9c49ca3774ec9f19",
+      "uid": "a2a4b56ba8d268a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "tree cover loss 2010-2025 di kecamatan girimulyo, kabupaten kulon progo berapa?",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-255",
-      "uid": "8450c664eb51cfdf",
+      "uid": "8faae3def7819435",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
       "query": "how large is the burned area in Natuna district, and per sub-district in Natuna?",
       "expected_fields": [
-        "aoi_ids",
         "data_pull",
         "dataset_id",
         "figure",
@@ -28928,7 +29291,6 @@
       ],
       "implied_checks": [
         "answered_without_data",
-        "aoi_id_match",
         "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"
@@ -28940,13 +29302,12 @@
     },
     {
       "id": "ch-quant-255-id",
-      "uid": "0403bd8166b6bd63",
+      "uid": "4e2a092c76ca205b",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
       "query": "berapa luas terbakar di Kabupaten Natuna dan perkecamatan di Natuna?",
       "expected_fields": [
-        "aoi_ids",
         "data_pull",
         "dataset_id",
         "figure",
@@ -28954,7 +29315,6 @@
       ],
       "implied_checks": [
         "answered_without_data",
-        "aoi_id_match",
         "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"
@@ -31912,7 +32272,7 @@
     },
     {
       "id": "ch-quant-321",
-      "uid": "056c3dd844c9f6d8",
+      "uid": "41a1a8d865bb8c09",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready",
@@ -31928,7 +32288,7 @@
     },
     {
       "id": "ch-quant-321-fr",
-      "uid": "88096cdd25f584d9",
+      "uid": "b198f614a5cb0a22",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready",
@@ -31944,35 +32304,51 @@
     },
     {
       "id": "ch-quant-322",
-      "uid": "e17569a359b67c7e",
+      "uid": "5d2a5f434c7213cc",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "I would like to know the vegetation cover of the arrondissement of Bokito in the department of Mbam Inoubou, Centre region in Cameroon",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-322-fr",
-      "uid": "5c809e75ffb5c950",
+      "uid": "8098b62706bb850f",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "J'aimerais connaitre la couverture végétale de l'arrondissement de Bokito dans le département du Mbam Inoubou, région du Centre au Cameroun",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-323",
@@ -32491,6 +32867,125 @@
       ],
       "intent": "quantification",
       "dataset_ids": []
+    },
+    {
+      "id": "ch-quant-336",
+      "uid": "e92f0195311ce798",
+      "set": "quantification",
+      "group": "tcl",
+      "status": "ready",
+      "behaviour": "Answer with primary forest extent and loss (dashboard-style stats)",
+      "query": "How much primary forest does Malaysia have left, and how much has it lost since 2001?",
+      "expected_fields": [
+        "aoi_ids",
+        "context_layer",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "start_date"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "context_layer_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "4",
+        "7"
+      ]
+    },
+    {
+      "id": "ch-quant-337",
+      "uid": "eb84cd29ae4a9e55",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready",
+      "behaviour": "answer with data if subnational sLUC exists; else national value with caveat",
+      "query": "We're building a corporate GHG inventory. What are the land-use change emissions per tonne of soy sourced from Mato Grosso?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "9"
+      ]
+    },
+    {
+      "id": "ch-quant-338",
+      "uid": "0afcccb94f6a9913",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready",
+      "query": "What is the sLUC emission factor, in tCO2e per tonne of production, for soybean grown in Brazil in 2024?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "emission_factor"
+    },
+    {
+      "id": "ch-quant-339",
+      "uid": "02499c46e88a926d",
+      "set": "quantification",
+      "group": "tcl-fires",
+      "status": "ready",
+      "query": "How much of Indonesia's 2020 tree cover loss was caused by fires, and how much by other causes?",
+      "expected_fields": [
+        "aoi_ids",
+        "context_layer",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "context_layer_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "quantification",
+      "dataset_ids": [
+        "10"
+      ],
+      "subtype": "fires_split"
     },
     {
       "id": "ch-refusal-001",
@@ -40805,7 +41300,7 @@
     },
     {
       "id": "ch-trend-078-pt",
-      "uid": "f930945aabcc7645",
+      "uid": "de7cde147b7ef470",
       "set": "trend",
       "group": "ghg-flux",
       "status": "ready",
@@ -41879,6 +42374,96 @@
       "dataset_ids": [
         "4"
       ]
+    },
+    {
+      "id": "ch-trend-103",
+      "uid": "0ca9bb8dceae96fd",
+      "set": "trend",
+      "group": "ghg-flux",
+      "status": "ready",
+      "behaviour": "Answer with data",
+      "query": "How much did emissions from tree cover loss in Brazil change between 2020 and 2024?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "4"
+      ]
+    },
+    {
+      "id": "ch-trend-104",
+      "uid": "4ad3e9ff8fe0c66b",
+      "set": "trend",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Between 2020 and 2024, did Brazil's soybean deforestation emission factor (tCO2e per tonne of production) go up or down?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "figure_claim",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "direction"
+    },
+    {
+      "id": "ch-trend-105",
+      "uid": "a4a391aca0e88819",
+      "set": "trend",
+      "group": "sluc",
+      "status": "ready",
+      "query": "Between 2020 and 2024, which reporting year had the highest sLUC emission factor (tCO2e per tonne of production) for Oil Palm in Malaysia?",
+      "expected_fields": [
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date",
+        "text"
+      ],
+      "implied_checks": [
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction",
+        "expected_text_match"
+      ],
+      "intent": "trend",
+      "dataset_ids": [
+        "9"
+      ],
+      "subtype": "peak_year"
     }
   ]
 }

@@ -1,15 +1,20 @@
 id: ch-quant-224
-uid: 0c6cc5ba36935d01
+uid: 8992e49f2cf1b608
 status: ready
 set: quantification
 group: land-cover
 query: show me the land uses in Valdepeñas, Ciudad Real province, Spain
 expected:
-  text: Declines to analyse land cover at municipality level, and may offer Ciudad Real province
-    instead; never labels a province figure as Valdepeñas's.
+  aoi_ids: ESP.4.2.1.20
+  data_pull: 'TRUE'
+  dataset_id: '1'
+  figure: sum(area_ha) where land_cover_class = 'Cropland' | ratio(sum(area_ha) where land_cover_class
+    = 'Cropland', sum(area_ha))
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: English twin written for ch-quant-224-es (es-n-024);
-    real es user prompt, trace trace 2026-02'
+    real es user prompt, trace trace 2026-02; 2026-12-21: expectation back to the data pull
+    of 2026-11-18, because analysis accepts areas down to GADM level 5 (project-zeno #947),
+    so the refusal expectation of 2026-11-19 is out of date'
   pair_id: es-n-024
   benchmark_type: quantification
   use_cases: UC5

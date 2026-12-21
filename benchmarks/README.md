@@ -35,7 +35,9 @@ North Star.
 
 | Version | Status | Members | Notes |
 |---|---|---|---|
-| `2026` | frozen 2026-11-18 | 269 (the members of `2026-draft-5`, uid for uid) | the English North Star set for 2026 (AJ, 2026-11-18). Immutable apart from errata. Frozen with the 30 seeded-account rows still excluded, 113 of the 139 expectations drafted on 2026-10-23 not yet human-reviewed, and no single full run of all 269 members (the newest results are the 27 Oct run plus the 28 Oct reruns, recorded under `2026-draft-5`); its first canonical run is still to come |
+| `2026.1` | frozen 2026-12-21 | 269 (the members of `2026.1-draft`, uid for uid) | the English North Star set from 2026-12-21: `2026` re-versioned after its errata passed the ~5% trigger (product owner, 2026-12-21). Immutable apart from errata. The 244 active members of `2026`, the 23 corrected copies that replace voided members, and the originals `ch-mon-008` and `ch-causal-027`. Frozen with the 30 seeded-account rows still excluded and six corrected copies that carry `notes.scoring_gap` (`cases/challenge/README.md`, expert review of 2026-12-18); its first canonical run and the bridge run with `2026` (Re-versioning, below) are still to come |
+| `2026.1-draft` | retired | 269 (`2026` with its voided members replaced) | `2026` with each of its 25 voided members replaced by its corrected copy (errata of 2026-11-19, 2026-11-27 and 2026-12-18), facets kept from the replaced member; on 2026-12-21 `ch-mon-008` and `ch-causal-027` replaced their copies `ch-mon-074` and `ch-causal-031` again, because analysis accepts areas down to GADM level 5 (project-zeno #947); frozen as `2026.1` on 2026-12-21 |
+| `2026` | frozen 2026-11-18 | 269 (the members of `2026-draft-5`, uid for uid) | the English North Star set for 2026 (AJ, 2026-11-18). Immutable apart from errata. Frozen with the 30 seeded-account rows still excluded, 113 of the 139 expectations drafted on 2026-10-23 not yet human-reviewed, and no single full run of all 269 members (the newest results are the 27 Oct run plus the 28 Oct reruns, recorded under `2026-draft-5`); its first canonical run is still to come. On 2026-12-18, 25 members (9.3%) are voided by errata, 19 of them after the expert review of run `20261126T163354Z_prod` (`cases/challenge/README.md`); that is past the ~5% re-version trigger below. On 2026-12-21 the product owner chose to re-version, and `2026.1` replaces it as the current version. `2026` stays frozen until the bridge run of both versions (Re-versioning, below), and the languages companion `2026-languages` still pairs with it |
 | `2026-draft-5` | retired | 269 (as `2026-draft-4`) | `2026-draft-4` after the 2026-10-27 review, judged by "could this answer mislead the user?" (`cases/challenge/README.md`): figure formulas (`figure`, `figure_claim`) on about 170 members, checked against the table each attempt pulls, and 209 revised expectations; `ch-quant-180` and `ch-port-017` moved off Ghana (seed `seeds/benchmark-v2026-bef-2026-10-27.csv`); frozen as `2026` on 2026-11-18; keeps its 27 and 28 Oct runs as history |
 | `2026-draft-4` | retired | 269 (as `2026-draft-3`) | `2026-draft-3` with 26 expectations revised after its first run (`cases/challenge/README.md`, expectation review 2026-10-24): many-area rows reworded to the real `pick_aoi` limits or moved to answer-with-data, either/or rows without dataset checks, defensible alternative datasets and AOIs (two texts reworded again after the first rerun, so draft-4 was rebuilt in place), and on 2026-10-26 seventeen members that asked back gained `accept_nudge_offering` or `accept_aoi_nudge_offering`, three why-questions gained `accept_blog_sources`, two now require data, and the eight Ghana questions moved to Côte d'Ivoire while PZB-1408 is open (seed `seeds/benchmark-v2026-bef-2026-10-26.csv`; rebuilt in place each time); of the 139 cases drafted on 2026-10-23, 26 were revised from run evidence and 113 are unchanged, and none is human-reviewed yet; replaced by `2026-draft-5` on 2026-10-27; keeps its 23 to 26 Oct runs as history |
 | `2026-draft-3` | retired | 269 (quantification 84, comparison 57, monitoring 41, causal 31, trend 23, geospatial 9, refusal 9, portfolio 9, dataset 6) | curated from the v2026 BEF sheet of 2026-10-22 (`seeds/benchmark-v2026-bef-2026-10-22.csv`, 299 rows); members carry priority use cases UC1–UC6; 30 rows that need a seeded test account are excluded; replaced by `2026-draft-4` on 2026-10-24; keeps its 23 Oct run as history |
@@ -460,7 +462,7 @@ Spanish and Indonesian pilot and full run (2026-11-18 and 2026-11-19).
 
 ### 8. Standing rules
 
-AJ's rules for every language (2026-11-18 and 2026-11-19):
+AJ's rules for every language (2026-11-18, 2026-11-19 and 2026-12-21):
 
 - Expectations stay in English; both sides of a pair hold the same ones.
   Never edit one side only.
@@ -476,8 +478,11 @@ AJ's rules for every language (2026-11-18 and 2026-11-19):
   forest readings both pass. "Deforestation" alone scores no forest filter.
 - Both readings of "last N years" pass (for 5 years: 2021 to 2025, or 2020
   to 2024). A KBA and a protected area with the same name both pass.
-- A village or sub-district is an expected refusal. An island or another
-  place a user cannot select is a text-only row (as `ch-aoi-091`).
+- Analysis accepts areas down to GADM level 5 (project-zeno #947), so a
+  named village or sub-district that the area index holds is expected to
+  be analysed, not refused (2026-12-21; from 2026-11-19 it was an expected
+  refusal). An island or another place a user cannot select is a
+  text-only row (as `ch-aoi-091`).
 - A row whose type or cohort has no `2026` member moves to the nearest that
   has one. No imagery questions: no check scores imagery.
 - A frozen `2026` member gets an erratum and a corrected copy, which
@@ -516,7 +521,7 @@ only comparable within a version.
 
 ```bash
 uv run gold run --env prod --trials 3 --workers 5 \
-  --benchmark benchmarks/2026.json --build "<label>"
+  --benchmark benchmarks/2026.1.json --build "<label>"
 ```
 
 `--benchmark` selects the manifest's active members from its source store,

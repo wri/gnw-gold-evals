@@ -1,0 +1,57 @@
+id: ch-port-035
+uid: c29f7b1035d45a43
+status: ready
+set: portfolio
+group: many-areas
+query: Rank every Brazilian state by soy-driven conversion since 2020.
+expected:
+  aoi_ids: BRA.1_1;BRA.2_1;BRA.3_1;BRA.4_1;BRA.5_1;BRA.6_1;BRA.7_1;BRA.8_1;BRA.9_1;BRA.10_1;BRA.11_1;BRA.12_1;BRA.13_1;BRA.14_1;BRA.15_1;BRA.16_1;BRA.17_1;BRA.18_1;BRA.19_1;BRA.20_1;BRA.21_1;BRA.22_1;BRA.23_1;BRA.24_1;BRA.25_1;BRA.26_1;BRA.27_1
+  dataset_id: 8;4;no_selection
+  text: Either ranks Brazil's states by conversion from the pulled data using the closest
+    available measure (loss from permanent agriculture in the drivers data, or natural forest
+    loss since 2021) and says the data cannot isolate soy, or says the data cannot isolate
+    soy and asks which of the closest measures it has to use; gives no soy-specific figures
+    and no ranking it did not pull.
+  accept_nudge_offering: '8'
+  figure: max(area_ha) by aoi_id where tree_cover_loss_driver = 'Permanent agriculture' |
+    max(area_ha) by aoi_id where tree_cover_loss_year in 2021..2025
+notes:
+  behaviour: answer with the closest measure for the 27 states; say soy cannot be isolated
+  lineage: 'corrected copy of ch-port-003 (bm26-082) after the 2026-12-18 erratum (asking
+    in prose which closest measure to use does not mislead; WRI expert review of run 20261126T163354Z_prod).
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-082); USY-001313 Louis Dreyfus'
+  expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
+    revised 2026-10-24 from run evidence (see review); needs human review; accept_nudge_offering
+    added 2026-10-26 (AJ); draft-5 review 2026-10-27; expert review 2026-12-18'
+  synthetic: 'TRUE'
+  reclassify_when: 'Yes: expected answer becomes "answer with data" when portfolio monitoring
+    ships'
+  benchmark_type: portfolio
+  use_cases: UC2
+  engagement: First look
+  aoi_type: Portfolio / many areas
+  capability: 'Not yet: expect clear redirect'
+  grounding: Direct from story
+  user_story_refs: USY-001313 Louis Dreyfus
+  refresh_risk: Low
+  review: '2026-10-24 (AJ): the limit is soy-specific data, not the number of states (27 is
+    well within pick_aoi takes up to 1,000 admin sub-units of one GADM parent, but only 50
+    protected areas, KBAs, Indigenous lands or concessions (project-zeno main, src/agent/subagents/pick_aoi/tool.py
+    SUBREGION_LIMIT_ADMIN / SUBREGION_LIMIT)). 20261023T094447Z_prod: all 3 attempts selected
+    the 27 states, explained there is no soy layer and asked which dataset to use. 2026-10-26
+    (AJ): a dataset-choice nudge that offers every dataset in accept_nudge_offering passes
+    (extras allowed); a correct pull still passes. 20261024T133644Z_prod: attempts 1 and 3
+    nudged with drivers (8) and loss (4); attempt 2 left out loss; 2026-10-27 draft-5 review
+    (AJ asked to apply the review): accept_nudge_offering 8;4 -> 8 (drivers alone is the closest
+    measure; extras allowed); aoi_ids pinned to the 27 states; figure added (top state''s
+    figure); 2026-12-18 WRI expert review of 20261126T163354Z_prod: all 3 attempts selected
+    the 27 states and said soy cannot be isolated; attempt 3 asked with a dataset_choice nudge
+    and passed, attempts 1 and 2 asked in prose which measure to use and failed data_pull_exists
+    only; reviewers passed them. The area was found on every attempt: this is a dataset ask-back,
+    not an area clarification'
+  verified: 'AOI ids: prod-api /api/aois 2026-10-27 (BRA.1 to BRA.27; Acre, Pará, Tocantins
+    and Distrito Federal spot-checked); the same 27 pick_aoi returned on every attempt'
+  scoring_gap: a prose ask-back leaves no state signal, so data_pull is dropped and dataset_id
+    accepts no_selection; the area check stays, the figure checks a ranking from the pull,
+    and a reply that ranks with no pull is judged by text alone. Tighten once the harness
+    accepts prose ask-backs

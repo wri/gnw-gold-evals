@@ -1,6 +1,6 @@
 {
-  "caseset_version": "24fad25d17c1236f",
-  "case_count": 1747,
+  "caseset_version": "6f518e6817732b90",
+  "case_count": 1766,
   "source": "challenge-map-v1.csv",
   "cases": [
     {
@@ -635,7 +635,7 @@
     },
     {
       "id": "ch-aoi-090-pt",
-      "uid": "2d7d029ab2afa51f",
+      "uid": "5dcd1314b5fe805f",
       "set": "aoi",
       "group": "multi",
       "status": "ready"
@@ -1215,6 +1215,20 @@
       "status": "ready"
     },
     {
+      "id": "ch-aoi-165",
+      "uid": "7566f4d947dcb8f2",
+      "set": "aoi",
+      "group": "concepts",
+      "status": "ready"
+    },
+    {
+      "id": "ch-aoi-166",
+      "uid": "1816ed0e9521aeed",
+      "set": "aoi",
+      "group": "multi",
+      "status": "ready"
+    },
+    {
       "id": "ch-causal-001",
       "uid": "e25dbe217b87e7ec",
       "set": "causal",
@@ -1496,7 +1510,7 @@
     },
     {
       "id": "ch-causal-025-fr",
-      "uid": "ee0ddb456e84891d",
+      "uid": "5de52b51ff783e57",
       "set": "causal",
       "group": "why_country",
       "status": "ready"
@@ -1555,13 +1569,27 @@
       "uid": "f17ab14a8af46592",
       "set": "causal",
       "group": "many_areas",
-      "status": "ready"
+      "status": "not doing"
     },
     {
       "id": "ch-causal-032",
       "uid": "879fca00d71c21d0",
       "set": "causal",
       "group": "driver_share",
+      "status": "ready"
+    },
+    {
+      "id": "ch-causal-033",
+      "uid": "4d67c6377f9a3bed",
+      "set": "causal",
+      "group": "why_territory",
+      "status": "ready"
+    },
+    {
+      "id": "ch-causal-034",
+      "uid": "4e14e52d59b8d509",
+      "set": "causal",
+      "group": "why_country",
       "status": "ready"
     },
     {
@@ -3148,7 +3176,7 @@
     },
     {
       "id": "ch-comp-164-fr",
-      "uid": "c355517ec265de15",
+      "uid": "5d3f0ef506c44e57",
       "set": "comparison",
       "group": "ghg-flux",
       "status": "ready"
@@ -3501,6 +3529,20 @@
       "uid": "032ba54efe8431db",
       "set": "comparison",
       "group": "many-areas",
+      "status": "ready"
+    },
+    {
+      "id": "ch-comp-194",
+      "uid": "5ee4d8d66683442a",
+      "set": "comparison",
+      "group": "ghg-flux",
+      "status": "ready"
+    },
+    {
+      "id": "ch-comp-195",
+      "uid": "e337c6b772385cfe",
+      "set": "comparison",
+      "group": "sluc",
       "status": "ready"
     },
     {
@@ -4961,7 +5003,7 @@
     },
     {
       "id": "ch-mon-008-es",
-      "uid": "2448c6549d5cf49f",
+      "uid": "0ad840843238ae1d",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready"
@@ -4989,7 +5031,7 @@
     },
     {
       "id": "ch-mon-011-fr",
-      "uid": "c7bfe468f9aa15a2",
+      "uid": "bd3a5ed1fccb9e13",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready"
@@ -5178,7 +5220,7 @@
     },
     {
       "id": "ch-mon-033-es",
-      "uid": "63bfbb12909f25f3",
+      "uid": "28ec7c7a0f673f25",
       "set": "monitoring",
       "group": "recent_area",
       "status": "ready"
@@ -5206,7 +5248,7 @@
     },
     {
       "id": "ch-mon-035-es",
-      "uid": "74b55444a0966cef",
+      "uid": "04de6db753f28c82",
       "set": "monitoring",
       "group": "ytd",
       "status": "ready"
@@ -5416,7 +5458,7 @@
     },
     {
       "id": "ch-mon-056-id",
-      "uid": "190079522ed4ebfc",
+      "uid": "8966ec72bc8f1147",
       "set": "monitoring",
       "group": "alert_context",
       "status": "ready"
@@ -5601,6 +5643,41 @@
       "uid": "d50cbd3438c371ae",
       "set": "monitoring",
       "group": "recent_default",
+      "status": "not doing"
+    },
+    {
+      "id": "ch-mon-075",
+      "uid": "5fd116357742e886",
+      "set": "monitoring",
+      "group": "alert_followup",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-076",
+      "uid": "b59814b68aac3e18",
+      "set": "monitoring",
+      "group": "recent_default",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-077",
+      "uid": "7620485846bb4b5a",
+      "set": "monitoring",
+      "group": "recent_area",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-078",
+      "uid": "92702847353e6444",
+      "set": "monitoring",
+      "group": "ytd",
+      "status": "ready"
+    },
+    {
+      "id": "ch-mon-079",
+      "uid": "d00ca3e87bdc33fd",
+      "set": "monitoring",
+      "group": "alert_context",
       "status": "ready"
     },
     {
@@ -5626,7 +5703,7 @@
     },
     {
       "id": "ch-port-003-pt",
-      "uid": "2530507a31f53e69",
+      "uid": "424360624d39ec1d",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
@@ -5892,14 +5969,14 @@
     },
     {
       "id": "ch-port-033",
-      "uid": "1cee4d2ad6d348de",
+      "uid": "542976c828639175",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
     },
     {
       "id": "ch-port-033-id",
-      "uid": "8e4257c8af1c9eee",
+      "uid": "f0f793535ae73045",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
@@ -5914,6 +5991,13 @@
     {
       "id": "ch-port-034-pt",
       "uid": "2c52f25c984218d0",
+      "set": "portfolio",
+      "group": "many-areas",
+      "status": "ready"
+    },
+    {
+      "id": "ch-port-035",
+      "uid": "c29f7b1035d45a43",
       "set": "portfolio",
       "group": "many-areas",
       "status": "ready"
@@ -6018,7 +6102,7 @@
     },
     {
       "id": "ch-quant-011-id",
-      "uid": "e8a4cda04719d2df",
+      "uid": "34a7aa1f36d71849",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready"
@@ -7355,7 +7439,7 @@
     },
     {
       "id": "ch-quant-171-pt",
-      "uid": "229280439d270189",
+      "uid": "6738bc875d46768f",
       "set": "quantification",
       "group": "sluc",
       "status": "ready"
@@ -7824,14 +7908,14 @@
     },
     {
       "id": "ch-quant-216",
-      "uid": "3890f05493078101",
+      "uid": "0ea30208963205a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-216-es",
-      "uid": "78b708d5d724ef90",
+      "uid": "c1dea451dbc63ed9",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
@@ -7936,14 +8020,14 @@
     },
     {
       "id": "ch-quant-224",
-      "uid": "0c6cc5ba36935d01",
+      "uid": "8992e49f2cf1b608",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
     },
     {
       "id": "ch-quant-224-es",
-      "uid": "6cdb2e9b6acef5ae",
+      "uid": "9586a0f2295ba02c",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
@@ -8258,14 +8342,14 @@
     },
     {
       "id": "ch-quant-247",
-      "uid": "3deac4ffda9dbef9",
+      "uid": "528e2488578e1ebf",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-247-id",
-      "uid": "40ca72d3fab0596e",
+      "uid": "3d0c2284a38bb616",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
@@ -8356,28 +8440,28 @@
     },
     {
       "id": "ch-quant-254",
-      "uid": "a63e186bb238c1cb",
+      "uid": "3cdbc08e3c65dcba",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-254-id",
-      "uid": "9c49ca3774ec9f19",
+      "uid": "a2a4b56ba8d268a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-255",
-      "uid": "8450c664eb51cfdf",
+      "uid": "8faae3def7819435",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready"
     },
     {
       "id": "ch-quant-255-id",
-      "uid": "0403bd8166b6bd63",
+      "uid": "4e2a092c76ca205b",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready"
@@ -9294,28 +9378,28 @@
     },
     {
       "id": "ch-quant-321",
-      "uid": "056c3dd844c9f6d8",
+      "uid": "41a1a8d865bb8c09",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready"
     },
     {
       "id": "ch-quant-321-fr",
-      "uid": "88096cdd25f584d9",
+      "uid": "b198f614a5cb0a22",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready"
     },
     {
       "id": "ch-quant-322",
-      "uid": "e17569a359b67c7e",
+      "uid": "5d2a5f434c7213cc",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
     },
     {
       "id": "ch-quant-322-fr",
-      "uid": "5c809e75ffb5c950",
+      "uid": "8098b62706bb850f",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
@@ -9500,6 +9584,34 @@
       "uid": "44bad3f4145b298e",
       "set": "quantification",
       "group": "unavailable",
+      "status": "ready"
+    },
+    {
+      "id": "ch-quant-336",
+      "uid": "e92f0195311ce798",
+      "set": "quantification",
+      "group": "tcl",
+      "status": "ready"
+    },
+    {
+      "id": "ch-quant-337",
+      "uid": "eb84cd29ae4a9e55",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready"
+    },
+    {
+      "id": "ch-quant-338",
+      "uid": "0afcccb94f6a9913",
+      "set": "quantification",
+      "group": "sluc",
+      "status": "ready"
+    },
+    {
+      "id": "ch-quant-339",
+      "uid": "02499c46e88a926d",
+      "set": "quantification",
+      "group": "tcl-fires",
       "status": "ready"
     },
     {
@@ -11940,7 +12052,7 @@
     },
     {
       "id": "ch-trend-078-pt",
-      "uid": "f930945aabcc7645",
+      "uid": "de7cde147b7ef470",
       "set": "trend",
       "group": "ghg-flux",
       "status": "ready"
@@ -12230,6 +12342,27 @@
       "uid": "187e4832e6369c7d",
       "set": "trend",
       "group": "tcl",
+      "status": "ready"
+    },
+    {
+      "id": "ch-trend-103",
+      "uid": "0ca9bb8dceae96fd",
+      "set": "trend",
+      "group": "ghg-flux",
+      "status": "ready"
+    },
+    {
+      "id": "ch-trend-104",
+      "uid": "4ad3e9ff8fe0c66b",
+      "set": "trend",
+      "group": "sluc",
+      "status": "ready"
+    },
+    {
+      "id": "ch-trend-105",
+      "uid": "a4a391aca0e88819",
+      "set": "trend",
+      "group": "sluc",
       "status": "ready"
     }
   ]

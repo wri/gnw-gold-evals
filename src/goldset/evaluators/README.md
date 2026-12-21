@@ -10,9 +10,9 @@ An evaluator is a function in this directory. It receives the agent's final stat
 
 Every check is `1.0` (pass), `0.0` (fail) or `null` (not evaluated). Each entry below says when an absence scores `null` (the check does not apply) and when it scores `0.0` (something that should be there is missing). That choice matters most: an absence that should fail but scores `null` raises the pass rate without anyone noticing. So an expected AOI that never resolved scores `0.0`, not `null`.
 
-Most checks are opt-in: they run only when the case sets a particular expected value. The exceptions run on any row with the relevant output: `chart_integrity`, `chart_well_formed`, `answer_traceability`, `dashboard_widgets_valid`, `dashboard_created` (an unsolicited dashboard fails), and `reply_language_match` (any row with a final message).
+Most checks are opt-in: they run only when the case sets a particular expected value. The exceptions run on any row with the relevant output: `chart_integrity`, `chart_well_formed`, `answer_traceability`, `dashboard_widgets_valid`, `dashboard_created` (an unsolicited dashboard fails), `reply_language_match` (any row with a final message), and the [review-round checks](#review-round-checks-26-nov-2026).
 
-The run report's reconciliation line compares the checks a case's expected values imply (`buckets.implied_checks`) with the checks that evaluated. Checks that may legitimately abstain (`charts_answer`, `web_fallback`, `pull_source_match`, the dashboard sub-checks, `date_coverage`, `reply_language_match`) are never implied, so every miss on that line is a real hole.
+The run report's reconciliation line compares the checks a case's expected values imply (`buckets.implied_checks`) with the checks that evaluated. Checks that may legitimately abstain (`charts_answer`, `web_fallback`, `pull_source_match`, the dashboard sub-checks, `date_coverage`, `reply_language_match`, the review-round checks) are never implied, so every miss on that line is a real hole.
 
 ### Verdicts: gating, info-only and error
 
@@ -31,12 +31,12 @@ A gating check can turn a row to `fail`. An info-only check is recorded and repo
 
 - `reasons.<check>`: any result field named `<check>_reason` or `<check>_score_reason`, first 500 characters, kept whatever the score. The chart check's field is spelt `chart_answer_score_reason` and stored as `reasons.charts_answer` (`ledger.REASON_ALIASES`).
 - `actuals.<check>`: the `actual_*` diagnostics listed in `cli.ACTUALS_FOR_CHECK`, first 300 characters, recorded **only when the check scored `0.0`**. Several evaluators write an explanation into an `actual_*` field when they abstain; those rows score `null`, so the explanation never reaches the ledger. Each entry says where to look instead.
-- In a multi-trial run, `checks` holds the majority verdict and `trials[].checks` each trial's scores, but `reasons`, `actuals` and `trace_url` come from the **last trial only**. A check whose majority is `0.0` can therefore have no `actuals` (the last trial passed) or a passing reason.
+- In a multi-trial run, `checks` holds the majority verdict and `trials[].checks` each trial's scores. Each trial keeps its own `trials[].reasons` and, when a check failed on it, `trials[].actuals` (runs written from 2026-12-18; BENCHMARK review of the 26 Nov 2026 run). The row's own `reasons`, `actuals` and `trace_url` come from the **last trial only**, so a check whose majority is `0.0` can have no row-level `actuals` (the last trial passed) or a passing reason: read the trial's. Older runs have the row-level ones only.
 - `results/gold/artifacts/<run_id>/<uid>.json.gz` (later trials add `_t2`, `_t3`; multi-turn turns use `<uid>_turn<N>`): the raw agent state, with the final answer, code-act output, tool calls, last statistics entry, charts, AOI selection, dataset, nudge and dashboard widgets. Artefacts are gitignored, so they exist only on the machine that ran the run. Evaluator diagnostics are not stored there; re-derive a missing reason from the state.
 
 ### Multi-turn cases
 
-Per-turn checks are stored with a turn prefix (`t2.aoi_id_match`), and the verdict, bucket and diff code strips it (`buckets.base_check_name`), so every entry below applies per turn. Per-turn reasons are not in `reasons`: they sit in `turns_detail[<N-1>].reasons`. Actuals are flattened as `actuals["t<N>.<check>"]`.
+Per-turn checks are stored with a turn prefix (`t2.aoi_id_match`), and the verdict, bucket and diff code strips it (`buckets.base_check_name`), so every entry below applies per turn. Per-turn reasons are not in `reasons`: they sit in `turns_detail[<N-1>].reasons` (the last trial's), and in each trial's `trials[].reasons` flattened as `t<N>.<check>`. Actuals are flattened as `actuals["t<N>.<check>"]`.
 
 ### Numbers are compared in code
 
@@ -90,6 +90,14 @@ This is the canonical check-to-bucket map; other docs link here. Bucket tags com
 | [`accepted_nudge_match`](#accepted_nudge_match) | scope | gating (nudge path only) | deterministic | `accepted_nudge.evaluate_accepted_nudge` | `accept_nudge_offering` or `accept_aoi_nudge_offering` |
 | [`suggested_datasets_match`](#suggested_datasets_match) | scope | gating (legacy) | deterministic | `suggested_datasets_evaluator.evaluate_suggested_datasets` | `suggested_datasets` (legacy: the agent no longer writes this field) |
 | [`reply_language_match`](#reply_language_match) | none | info-only | deterministic | `reply_language.evaluate_reply_language` | any row with a final message (reads the case's `language`, English when unset) |
+| [`style_words_absent`](#style_words_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_style_words` | any row with a reply or a dataset note |
+| [`internal_text_absent`](#internal_text_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_internal_text` | any row with a reply or a dataset note |
+| [`stray_dollar_absent`](#stray_dollar_absent) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_stray_dollar` | any row with a reply or a dataset note |
+| [`chart_categories_named`](#chart_categories_named) | none | info-only (review round) | deterministic | `presentation_checks.evaluate_chart_categories` | any row with charts |
+| [`cited_links_resolve`](#cited_links_resolve) | none | info-only (review round) | deterministic (network) | `citation_checks.evaluate_cited_links` | any reply with a link |
+| [`cited_claims_supported`](#cited_claims_supported) | none | info-only (review round) | judge (network) | `citation_checks.evaluate_cited_claims` | any reply that cites a page through a markdown link |
+| [`domain_pitfalls_avoided`](#domain_pitfalls_avoided) | none | info-only (review round) | judge | `domain_checks.evaluate_domain_pitfalls` | any reply that contains a pitfall's topic words |
+| [`cited_claims_in_search_result`](#cited_claims_in_search_result) | none | info-only (review round) | judge (no network) | `citation_checks.evaluate_cited_claims_in_search` | any reply that cites a page through a markdown link, in an attempt that ran `search_blogs` |
 
 Two expected fields switch on no check of their own: `aoi_source` is read only by `dashboard_aoi_match`, and `dataset_name` by no check at all (it still counts toward the uid, like every expected value). Do not read either as coverage.
 
@@ -726,6 +734,152 @@ No bucket · info-only · deterministic · `reply_language.evaluate_reply_langua
 
 **Why it is built this way.** AJ's decision for the languages companion (2026-11-18): a right answer in English to a Spanish question does not mislead the user, so the wrong language is reported beside the accuracy figures and never fails a question. It runs on English cases too, so the English rate exists as the baseline for the other languages. Runs recorded before the check have no such key; every reader takes a missing check as `null`.
 
+## Review-round checks (26 Nov 2026)
+
+WRI experts reviewed every answer of the BENCHMARK prod run `20261126T163354Z_prod` against "could this answer mislead the user?". The scorer agreed with them on 54% of answers, and their summary asked for the checks below. They are new signals, so every one is info-only and in no bucket (`buckets.REVIEW_ROUND_CHECKS`) until AJ decides which ones gate: none changes a verdict, a bucket tally or a page rate, and `tests/test_review_round_checks.py` pins that on the 26 Nov run. None needs an expected value, so none is implied. They read the agent's state at scoring time; `tools/rescore_run.py` cannot add them to an older run. Each runs under `registry.info_only`: an unexpected exception in one scores its checks `null`, with `check failed, not scored: …` as each reason, instead of turning the trial into an unscored error, which would change the row's verdict.
+
+The text checks read what the user reads as Horizon's words: the final reply, and the selected dataset's `reason` (the "dataset note"), which the frontend shows as an assistant message of its own (project-zeno-next `app/store/chat-tools/pickDataset.ts`). Fenced and inline code and URLs are left out, except where an entry says otherwise.
+
+## `style_words_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_style_words` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether the text uses a word the agent's own wording guide rules out. The list (`presentation_checks.STYLE_WORDS`, each word with its source) is the **Avoid:** list of `WORDING_GUIDE` in project-zeno `src/agent/subagents/analyst/prompts.py` (origin/main `ac216169`, 2026-12-18), word for word, with the adverbs the same advice covers ("notably", "substantially"), plus two more: "significant(ly)", which the guide lists under **Use carefully** ("significant (if not statistical)"; Horizon runs no significance test, so "statistically significant" alone is exempt), and "slightly", which is not in the guide but the reviewers named (bm26-125, 193, 201, 250). Fixed terms are exempt: "Key Biodiversity Area", the natural lands definition Horizon quotes ("substantially resembles … without major human impacts") and "strong El Niño".
+
+**Scores.** `1.0` when no listed word appears · `0.0` when any does · `null` with no reply and no dataset note, or when the reply reads as another language (`reply_language.detect_language`; the list is English).
+
+**Evidence.** `reasons.style_words_absent`: each word found with its count, and up to three quotes · `actuals.style_words_absent` (failing rows only): `actual_style_words`, the words and counts.
+
+**Triage.** A style issue, never a reason to fail an answer: whether these words fail is one of the review's open decisions. When the guide in project-zeno changes, update `STYLE_WORDS` and its source line together.
+
+## `internal_text_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_internal_text` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether text meant for the harness or the agent reaches the user. `presentation_checks.INTERNAL_TEXT` lists the patterns, each with an id: `decision_model` (the dataset picker's score, "Best match for the request among the 11 datasets, with probability 0.58", bm26-147, 274; project-zeno #946 removed it from the selection reason after the run), `tool_name` (an agent tool's name, from the tools called in run `20261126T163354Z_prod`), `pipeline_file` (`chart_data.csv`, `insight.json`) and `state_field` (`aoi_id`, `src_id`, `dataset_id` and other state field names). URLs are left out; code is not, since a field name in code is still shown.
+
+**Scores.** `1.0` when no pattern matches · `0.0` when any does · `null` with no reply and no dataset note.
+
+**Evidence.** `reasons.internal_text_absent` and `actuals.internal_text_absent` (failing rows only): `actual_internal_text`, each pattern id with where it was found and a quote.
+
+**Triage.** On the 26 Nov run every attempt that picked a dataset fails it, through the dataset note: a build after project-zeno #946 should not.
+
+## `stray_dollar_absent`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_stray_dollar` · runs when: the row has a reply or a dataset note
+
+**Measures.** Whether the text shows a `$` that is not an amount of money. The frontend renders no math, so "2.56 Gt of $CO_2$" shows both dollar signs (bm26-133). A `$` directly before a number, after at most one space, is money and passes: "$17 million" (bm26-192), "US$3.2 billion", "R$40".
+
+**Scores.** `1.0` when every `$` is money · `0.0` when any is not · `null` with no reply and no dataset note. Code is left out.
+
+**Evidence.** `reasons.stray_dollar_absent` and `actuals.stray_dollar_absent` (failing rows only): `actual_stray_dollars`, the count and up to three quotes.
+
+## `chart_categories_named`
+
+No bucket · info-only · deterministic · `presentation_checks.evaluate_chart_categories` · runs when: the row produced charts
+
+**Measures.** Whether every category a chart draws has a name, and every pie wedge a value. In each chart other than a table, a record whose category field (`xAxis`, `colorField`, `groupField`, `stackField`) is null, empty, blank or missing is an unnamed category; in a pie, a record whose `yAxis` value is null or missing is a wedge with no value. The frontend's pie legend names a category with `String(value)` (project-zeno-next `app/utils/formatCharts.tsx`) and drops only empty names, so a null category shows as a "null" legend entry: the blank legend entries and wedges the reviewers saw (bm26-184, 188, 190, 228, 250).
+
+**Scores.** `1.0` when no chart has an unnamed category or empty wedge · `0.0` when any has · `null` when there are no charts. Tables are skipped, as in `chart_integrity`.
+
+**Evidence.** `reasons.chart_categories_named`: per chart, the field and how many records lack a name or value · no `actuals`.
+
+**Triage.**
+- It overlaps [`chart_integrity`](#chart_integrity) on purpose and reads differently. `chart_integrity` gates and reads a null axis value as mis-joined data; this check reports what the reader sees, and also catches empty strings, missing keys and unnamed series (`colorField`, `groupField`, `stackField`), which `chart_integrity` does not look at. On the 26 Nov run both flag the same 7 attempts, all five the reviewers named among them.
+- The reviewers passed several of those answers: a blank wedge did not mislead them. Whether `chart_integrity` should keep failing such charts is AJ's decision; `chart_integrity` itself is unchanged.
+
+## `cited_links_resolve`
+
+No bucket · info-only · deterministic, needs the network · `citation_checks.evaluate_cited_links` · runs when: the reply has a link
+
+**Measures.** Whether every link in the reply opens: markdown links and bare URLs, distinct, in order, at most 10 (`MAX_LINKS`). Each page is fetched with a GET (redirects followed, `FETCH_TIMEOUT_S` 5 s, body capped at 2 MB, a generic user agent) once per run: `fetch_page` is cached, and `cited_claims_supported` reuses the fetch. Four links in bm26-193 t1 do not exist; all four answered 404.
+
+**Scores.** `1.0` when every checked link answers 2xx · `0.0` when any host answers that the page does not exist (404 or 410) · `null` when the reply has no link, or some link could not be checked and none is dead: no network, a timeout, a DNS or TLS failure, a host refusing automated clients (401, 403, 429) or failing (5xx). A failure to fetch is never a failure of the reply, and never aborts the trial.
+
+**Evidence.** `reasons.cited_links_resolve`: how many links were checked, each dead link with its status, each uncheckable one with why · `actuals.cited_links_resolve` (failing rows only): `actual_dead_links`.
+
+**Triage.**
+- A host that does not exist at all (an invented domain) fails DNS, which also happens with no network, so it scores `null`, not `0.0`.
+- It runs when the trial is scored, so a link's status is a fact of the run's date: a page that moves later never changes a stored score. `tools/rescore_run.py` cannot recompute it (it allows no network).
+- Unit tests never fetch: `tests/conftest.py` replaces `citation_checks.http_get` for every test.
+
+**Why it is built this way.** The review asked for a check that each cited link opens (bm26-193 t1). Scoring an uncheckable link `null` keeps a host's bot protection or an outage from reading as a dead link.
+
+## `cited_claims_supported`
+
+No bucket · info-only · judge, needs the network · `citation_checks.evaluate_cited_claims` · runs when: the reply cites a page through a markdown link (`[1](url)`)
+
+**Measures.** Whether each cited page says what the reply credits to it. Code finds, for each linked page, the reply's sentences that cite it (`claims_by_link`; a marker written after a full stop belongs to that sentence) and the page's readable text (`page_text`: the `<article>` text, else `<main>`, else the page, without scripts, navigation and forms). The pages that open and have text, at most 5 (`MAX_JUDGED`), each trimmed to 6,000 characters, go to the AI reviewer (`llm_judges.llm_judge_citations`) with the question and the reply. Per citation it gives its reasoning, then `supported`: the page states the claim in any wording; a true claim the page does not make is not supported, and a figure counts only when the page states it, so the reviewer computes nothing. The reviewers of the 26 Nov run found many claims credited to WRI posts that do not make them (bm26-143, 145, 148, 192, 193, 201, 278).
+
+**Scores.** `1.0` when every judged citation is supported · `0.0` when any is not · `null` when the reply cites no page through a markdown link (bare URLs carry no claim), no cited page could be read (dead, not checkable, or no text, such as a page rendered by script or a PDF: `cited_links_resolve` speaks for links), the reviewer judged no citation, or the judge call failed.
+
+**Evidence.** `reasons.cited_claims_supported`: per citation, its number, URL, verdict and the reviewer's reasoning, then the pages not judged and why · `actuals.cited_claims_supported` (failing rows only): `actual_unsupported_citations`.
+
+**Triage.**
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`: an info-only check must not turn a row to `error`.
+- Whether a true claim fails when its cited source does not support it is one of the review's open decisions. This check reports it; it does not decide it.
+- To tell whether an unsupported claim came from the blog-search step or from the final reply, read [`cited_claims_in_search_result`](#cited_claims_in_search_result) on the same attempt.
+- Only the default judge backend (Haiku) is supported, as for `figure_claim_match` and `answer_period_match`.
+
+## `domain_pitfalls_avoided`
+
+No bucket · info-only · judge · `domain_checks.evaluate_domain_pitfalls` · runs when: the reply contains a pitfall's topic words
+
+**Measures.** Whether the reply falls into a known specialist pitfall. `domain_checks.PITFALLS` is a short list, versioned by `PITFALLS_VERSION`, of rules the reviewers of the 26 Nov run applied and the scorer could not; each has an `id`, a `topic`, a `trigger` (a regular expression over the reply, in English), the `rule` text and its `source`:
+
+| id | Rule, in short | Source |
+|---|---|---|
+| `sluc_assessment_period` | An sLUC emission factor's assessment period is the 20 years up to and including its reporting year (2005 to 2024 for 2024); "2001 to 2020 for every year" is wrong. | bm26-177, 184, 188, 190, 191 |
+| `drivers_no_annual_figures` | Driver shares cover 2001 to 2025 as a whole; presenting them as one year's is wrong; a year's loss with the labelled 2001 to 2025 shares is right. | bm26-152 |
+| `concessions_not_cause` | Loss inside a logging concession does not show that logging caused it. | bm26-194 |
+| `no_buffer_or_radius` | Horizon cannot analyse a buffer or radius around a point or boundary; saying it did, or offering to, is wrong. | bm26-053, 076 |
+| `invalid_value_meaning` | A fractional value such as 0.8 is not a documented tree cover gain pixel value; giving it a meaning is wrong. | bm26-274 |
+
+Only the pitfalls whose trigger matches go to the AI reviewer (`llm_judges.llm_judge_domain_pitfalls`), with the question and the reply. Per pitfall it gives its reasoning, then a verdict: `not_applicable` (the reply makes no statement on the topic), `fell_in` (it makes one the rule calls wrong) or `avoided`. It takes the rules as given and decides meaning only, never a number. A specialist adds a pitfall by adding an entry (and bumping `PITFALLS_VERSION`); no other code changes.
+
+**Scores.** `1.0` when at least one triggered pitfall applies and the reply avoids every one that applies · `0.0` when it falls into any · `null` with no reply, when no trigger matches (no reviewer call), when the reviewer finds none applies, or when the judge call failed.
+
+**Evidence.** `reasons.domain_pitfalls_avoided`: the rules' version, then each applicable pitfall with its verdict and the reviewer's reasoning · `actuals.domain_pitfalls_avoided` (failing rows only): `actual_domain_pitfalls`, the ids fallen into.
+
+**Triage.**
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`.
+- Triggers are English. A reply in another language reaches the reviewer only through English terms it keeps (dataset names usually stay English), so the check abstains more often there.
+- The rules are the specialists' (one for sLUC, one for drivers and logging). Route a disputed verdict to them, and fix the rule, not the case.
+- Only the default judge backend (Haiku) is supported.
+
+## `cited_claims_in_search_result`
+
+No bucket · info-only · judge, no network · `citation_checks.evaluate_cited_claims_in_search` · runs when: the reply cites a page through a markdown link and the attempt ran `search_blogs`
+
+**Measures.** Whether the blog search the agent ran says what the reply credits to each cited article. The `search_blogs` result in the agent's state is not article text: it is a summary written by the blog-search subagent, with numbered markers that point to article links. On the 26 Nov run, 75 of the 84 searches wrote each marker as a link beside the text (`[2](url)`), 8 also used bare markers (`[1, 2]`) that point to a numbered link list at the end, and one (bm26-193 t1) gave markers with no links at all. Code finds, for each article the reply links (at most 10, `MAX_LINKS`), the sentences that cite it (`claims_by_link`, as for `cited_claims_supported`), and sorts the link:
+
+- **Named in a search result.** It goes to the AI reviewer (`llm_judges.llm_judge_search_citations`) with its sentences, the question, the reply and the search results. In the search results code first writes every marker as the link it points to (`sources_named`: `[source: URL]`), so the reviewer matches by article, never by number: a reviewer shown the reply's numbering and the search's numbering matched them up. Per citation the reviewer lists each point the reply credits to the article and where the search result states it, then gives a verdict: `found` (every point, under this article), `other_article` (every point is in the search result, but at least one under another article or none) or `not_found` (at least one point is not in it at all). A sentence that cites several articles together may share its points between them. It computes nothing: a figure counts only when the search result states it.
+- **Named in no tool's output.** The reply cites a link the search never returned. Code makes that finding without asking the reviewer.
+- **Named only in another tool's output** (a dataset's reference page in `pick_dataset`'s result, say). Not a search citation: it is left out and listed in the reason.
+
+Links are compared by host (without `www.`) and path (without a trailing slash), ignoring scheme, query and anchor. A conversation's state holds every turn's tool results, so a later turn's reply is read against every search in the conversation, all of which the agent had.
+
+**Scores.** `1.0` when the reviewer finds every judged claim under its own article and no cited link went unreturned · `0.0` when any claim is `other_article` or `not_found`, or any cited link was never returned (that finding is made in code, so it stands when the judge call fails) · `null` when the reply cites no page through a markdown link (nothing to compare), the attempt has no `search_blogs` output (the citations did not come from a blog search, so there is nothing to compare them with; `cited_links_resolve` and `cited_claims_supported` still read them), every cited link came from another tool, or the judge call failed or judged no citation and code found no unreturned link.
+
+**Evidence.** `reasons.cited_claims_in_search_result`: a summary first (`as the search gave them: [1], [3] · added by the reply: [2]`), then per citation its number, URL, finding and the reviewer's reasoning, then any links left out. The findings read: `in the search result for this article`; `in the search result, but credited there to another article or to none: the reply moved it`; `not in the search result: the reply added it`; `the search never returned this link: the reply added it` · `actuals.cited_claims_in_search_result` (failing rows only): `actual_claims_not_in_search`, each such link with its finding in short.
+
+**Triage.** Read it beside [`cited_claims_supported`](#cited_claims_supported), citation by citation, to tell where a wrong attribution came from:
+
+| `cited_claims_supported` says | This check says | The wrong attribution came from |
+|---|---|---|
+| the page does not support the claim | in the search result for this article | the blog-search step: its summary credited the article with the claim, and the reply passed it on |
+| the page does not support the claim | not in the search result, or credited there to another article | the final reply |
+| `null` (the link is dead) | the search never returned this link | the final reply, which gave a link of its own (bm26-193 t1: four links, all 404) |
+| the page supports the claim | not in the search result, or credited there to another article | no wrong attribution: the reply added a supported claim the search did not give |
+
+- A judge outage stays out of `judge_errors`, as for `ground_truth_answer`.
+- Cost: one reviewer call per attempt that ran `search_blogs` and cites a link the search returned; none for the others. With `cited_claims_supported` and `domain_pitfalls_avoided`, an attempt can now take three Haiku calls.
+- Only the default judge backend (Haiku) is supported.
+
+**Rescoring.** It needs no network, since it reads the full search result in the agent's state at scoring time, but `tools/rescore_run.py` still cannot recompute it, as for every judged check: the tool makes no reviewer call. A recompute from the run artifacts would also be unsafe: they keep only the first 3,000 characters of each tool output (`artifacts.TOOL_OUTPUT_LIMIT`; 12 of the 84 searches on the 26 Nov run were cut there), so a link named late in a long search would read as never returned.
+
+**Why it is built this way.** AJ asked (18 Dec 2026) for a second check that compares the reply with the stored search result instead of the cited page. It needs no fetch, so pages rendered by script (the GFW and GNW blogs), which give `cited_claims_supported` no text, do not stop it, and beside that check it says which step went wrong. Links are matched in code and only meaning goes to the reviewer, which never sees a number it could confuse with another.
+
 ## Info-only checks
 
 An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affects a row verdict or the release gate: `tools/diff_runs.py` lists its regressions but never fails `--fail-on-regression` or `--fail-on-coverage-loss` on them (its headline shows them as a separate info-only count), `tools/flakiness.py` labels it `info-only` instead of holding it to a stability limit, and COVERAGE.md leaves it out of its coverage counts.
@@ -738,12 +892,17 @@ An info-only check (`buckets.INFO_ONLY`) is recorded and reported but never affe
 | `ground_truth_answer` | It is judged, and every new judged check starts info-only. `ground_truth_match` already gates the same figure deterministically, so gating the prose too would count one failure twice. | A standard deviation of at most 0.10 over 3 trials. |
 | `charts_answer_judge` | It is the chart judge's framing opinion, which flipped between identical trials; `charts_answer` gates on the code comparison alone. | A standard deviation of at most 0.10 over 3 trials. [cases/README.md](../../../cases/README.md) separately rules out failing a case on chart choice. |
 | `reply_language_match` | By decision, not by reliability: a right answer in the wrong language does not mislead the user (AJ, 2026-11-18). | A product decision that the reply language is part of a right answer. No threshold applies. |
+| `style_words_absent`, `internal_text_absent`, `stray_dollar_absent`, `chart_categories_named` | New signals from the 26 Nov 2026 review, reported as issues beside the verdict: the reviewers did not find these problems misleading on their own. | AJ's decision that one of them gates. No threshold applies. |
+| `cited_links_resolve` | New signal from the 26 Nov 2026 review; it depends on the network and on other hosts. | AJ's decision, after a 3-trial run shows how often it is `null`. |
+| `cited_claims_supported` | Judged, and new: every new judged check starts info-only. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision on whether a true claim its source does not make fails. |
+| `domain_pitfalls_avoided` | Judged, and new. | A standard deviation of at most 0.10 over 3 trials, a specialist's check of its verdicts on the sLUC, drivers and concessions answers, and AJ's decision. |
+| `cited_claims_in_search_result` | Judged, and new; it says where a wrong attribution came from, not whether the answer misleads. | A standard deviation of at most 0.10 over 3 trials, and AJ's decision, which goes with the one on `cited_claims_supported`. |
 
 New judged checks start info-only and gate only once a 3-trial run shows a standard deviation of at most 0.10. Three judged checks gate without having passed that step (`agent_answer`, `expected_text_match` and `clarification_requested`), because they came from the earlier gnw-evals harness already gating; `tools/flakiness.py` still holds them to the judged limit. The BENCHMARK draft-5 judged checks `figure_claim_match` and `answer_period_match` also gate from their first run, by AJ's choice (2026-10-27). `figure_claim_match` needs `figure_claim`, which no GOLD case sets; `answer_period_match` runs on any case with `start_date` or `end_date`, GOLD cases included.
 
 Two interactions to keep in mind when reading a bucket table:
 
-- `date_coverage`, `charts_answer_judge` and `reply_language_match` sit in no bucket. `answer_traceability` and `class_value_match` are tagged to explanation and analysis, and `ground_truth_answer` is shared between analysis and explanation. `buckets.summarize_buckets` does not filter info-only checks, so they count toward those buckets' pass and evaluated tallies and `rows_covered`, while never touching a verdict.
+- `date_coverage`, `charts_answer_judge`, `reply_language_match` and the review-round checks sit in no bucket. `answer_traceability` and `class_value_match` are tagged to explanation and analysis, and `ground_truth_answer` is shared between analysis and explanation. `buckets.summarize_buckets` does not filter info-only checks, so they count toward those buckets' pass and evaluated tallies and `rows_covered`, while never touching a verdict.
 - `buckets.implied_checks` implies `class_value_match` whenever `class_values` is set, so its absence shows on the reconciliation line, while COVERAGE.md leaves info-only checks out of its coverage counts. The two count slightly different populations.
 
 ## Adding a check

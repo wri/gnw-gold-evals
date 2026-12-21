@@ -120,6 +120,13 @@ ACTUALS_FOR_CHECK = {
     "ground_truth_match": ("agent_ground_truth",),
     "ground_truth_answer": ("agent_ground_truth_answer",),
     "reply_language_match": ("actual_reply_language",),
+    "style_words_absent": ("actual_style_words",),
+    "internal_text_absent": ("actual_internal_text",),
+    "stray_dollar_absent": ("actual_stray_dollars",),
+    "cited_links_resolve": ("actual_dead_links",),
+    "cited_claims_supported": ("actual_unsupported_citations",),
+    "domain_pitfalls_avoided": ("actual_domain_pitfalls",),
+    "cited_claims_in_search_result": ("actual_claims_not_in_search",),
 }
 ACTUAL_TRIM = 300
 
@@ -219,6 +226,19 @@ def _unscored(entry: dict) -> str | None:
     return None
 
 
+def attempt_reasons(entry: dict) -> dict:
+    """One attempt's reasons. A multi-turn attempt keeps them per turn in
+    ``turns_detail``; they are flattened here under the turn prefix
+    (``t2.aoi_id_match``), as the conversation's ``actuals`` already are."""
+    if "turns_detail" in entry:
+        return {
+            f"t{number}.{check}": text
+            for number, turn in enumerate(entry["turns_detail"], start=1)
+            for check, text in ((turn or {}).get("reasons") or {}).items()
+        }
+    return dict(entry.get("reasons") or {})
+
+
 def merge_trials(entries: list[dict]) -> dict:
     """Fold per-trial entries into one: per-check majority + per-trial detail
     (the row verdict is the majority of the attempts, ``buckets.row_verdict``).
@@ -227,7 +247,14 @@ def merge_trials(entries: list[dict]) -> dict:
     majority, its reason kept as its trial's ``error``. An attempt that got
     no reply keeps ``no_answer`` on its trial and counts as a failed attempt
     (``buckets.row_verdict``). The row carries ``error`` only when no
-    attempt could be scored (AJ, 2026-10-27)."""
+    attempt could be scored (AJ, 2026-10-27).
+
+    Every trial keeps its own ``reasons`` (always written, ``{}`` when none)
+    and, when a check failed, its ``actuals``. Before 2026-12-18 only the
+    last trial's survived, on the row, so reviewers could not see why the
+    other attempts failed (BENCHMARK review of the 26 Nov 2026 run). The row
+    still carries the last trial's ``reasons`` and ``actuals`` for readers
+    of older runs."""
     if len(entries) == 1:
         return entries[0]
     unscored = [_unscored(e) for e in entries]
@@ -243,6 +270,8 @@ def merge_trials(entries: list[dict]) -> dict:
     merged["trials"] = [
         {
             "checks": e["checks"],
+            "reasons": attempt_reasons(e),
+            **({"actuals": e["actuals"]} if e.get("actuals") else {}),
             "latency_s": e.get("latency_s"),
             **({"stream_s": e["stream_s"]} if e.get("stream_s") is not None else {}),
             **({"no_answer": e["no_answer"]} if e.get("no_answer") else {}),

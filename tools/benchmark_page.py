@@ -32,6 +32,18 @@ a stricter standard only adds questions. Keys follow ``ATTRIBUTION``; zero
 counts are left out. Each standard's counts sum to the scored questions
 less that standard's accurate ones.
 
+Each ``failed_checks`` item carries the row's ``reason`` and ``actual``
+(the last trial's) and, for runs whose trials keep their own reasons
+(written from 2026-12-18), ``per_trial_reason`` and ``per_trial_actual``,
+aligned with ``per_trial``. Each question also carries ``issues``: the
+review-round checks (``buckets.REVIEW_ROUND_CHECKS``: style words, internal
+text, stray ``$``, unnamed chart categories, dead links, unsupported
+citations, domain pitfalls, citations the blog search did not give) that
+flagged at least one trial, in the same shape, when there are any. They are
+info-only, so they never touch a verdict or a rate. The frontend does not
+read these keys yet; its ``z.object`` parser drops keys it does not know,
+so they are safe to add.
+
 **Combined pages** (``--base <earlier run>``, repeatable): after a few
 members' cases are revised, rerun only those members (``gold run --benchmark
 <v> --missing-from <earlier run>``) and write the page from the rerun plus
@@ -87,6 +99,7 @@ from goldset.benchmark import (  # noqa: E402
 )
 from goldset.buckets import (  # noqa: E402
     DEDICATED,
+    REVIEW_ROUND_CHECKS,
     base_check_name,
     buckets_for,
     is_info_only,
@@ -241,6 +254,21 @@ def load_attempts(artifacts: Path, uid: str, trials: int) -> list[dict[str, Any]
     return out
 
 
+def per_trial_detail(entry: dict[str, Any], check: str) -> dict[str, list[str | None]]:
+    """Each trial's reason and actual for one check, aligned with ``per_trial``.
+
+    Only runs whose trials keep their own reasons (written from 2026-12-18,
+    ``cli.merge_trials``) have them; older runs give ``{}``, so a page never
+    shows "no reason" for a reason that was simply not recorded."""
+    trials = entry["trials"]
+    if not trials or not all("reasons" in t for t in trials):
+        return {}
+    return {
+        "per_trial_reason": [(t.get("reasons") or {}).get(check) for t in trials],
+        "per_trial_actual": [(t.get("actuals") or {}).get(check) for t in trials],
+    }
+
+
 def failed_checks(entry: dict[str, Any]) -> list[dict[str, Any]]:
     """Gating checks that failed on at least one trial."""
     out = []
@@ -257,6 +285,28 @@ def failed_checks(entry: dict[str, Any]) -> list[dict[str, Any]]:
             "per_trial": [None if v is None else v == 1.0 for v in per_trial],
             "actual": (entry.get("actuals") or {}).get(check),
             "reason": (entry.get("reasons") or {}).get(check),
+            # Additive: the FE parses a failed check with zod's z.object,
+            # which drops keys it does not know (zod 4.6.7, checked
+            # 2026-12-18 on project-zeno-next main and develop).
+            **per_trial_detail(entry, check),
+        })
+    return out
+
+
+def issues(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Review-round checks (``buckets.REVIEW_ROUND_CHECKS``) that flagged at
+    least one trial: problems reported beside the verdict, never part of it.
+    Runs recorded before the checks existed have none."""
+    out = []
+    for check in sorted(REVIEW_ROUND_CHECKS):
+        per_trial = [(t.get("checks") or {}).get(check) for t in entry["trials"]]
+        if 0.0 not in per_trial:
+            continue
+        out.append({
+            "check": check,
+            "per_trial": [None if v is None else v == 1.0 for v in per_trial],
+            "reason": (entry.get("reasons") or {}).get(check),
+            **per_trial_detail(entry, check),
         })
     return out
 
@@ -469,6 +519,10 @@ def build_page(run: dict[str, Any], bench: Benchmark, cases: dict[str, Case],
             "consistent": cr.strict_clean(entry),
             "primary_failure": cr.primary_failure(entry) if verdict == "fail" else None,
             "failed_checks": failed_checks(entry),
+            # Additive, like per_trial_reason (the FE's z.object drops it),
+            # and only when there is one, so a page from a run recorded
+            # before the review-round checks keeps its exact bytes.
+            **({"issues": found} if (found := issues(entry)) else {}),
             "expected": expected,
             "drafted": "draft" in case.notes.get("expectations", ""),
             "run_id": source[m.uid][0],

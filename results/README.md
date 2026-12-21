@@ -70,10 +70,13 @@ Trimmed from `results/gold/runs/20260831T163347Z_prod.json`:
       },
       "latency_s": 126.2,
       "trace_url": "https://langfuse.globalnaturewatch.org/project/wri_lcl/traces/...",
-      "trials": [                        // trials > 1 only: each trial's own checks
-        {"checks": {"aoi_id_match": 1.0, "dataset_id_match": 0.0, ...}, "latency_s": 17.0},
-        {"checks": {...}, "latency_s": 20.7},
-        {"checks": {...}, "latency_s": 126.2}
+      "trials": [                        // trials > 1 only: each trial's own checks,
+        {"checks": {"aoi_id_match": 1.0, "dataset_id_match": 0.0, ...},
+         "reasons": {...},               // its reasons ({} when none; runs from 2026-12-18)
+         "actuals": {"dataset_id_match": "11"},  // its failed checks' actuals, when any
+         "latency_s": 17.0},
+        {"checks": {...}, "reasons": {}, "latency_s": 20.7},
+        {"checks": {...}, "reasons": {...}, "latency_s": 126.2}
       ]
     }
   ],
@@ -188,9 +191,15 @@ Optional fields, written only when they apply:
   case. Its `checks` map holds each check's majority verdict: pass only if
   more than half of the trials that evaluated it passed (ties fail), `null`
   if no trial evaluated it. `trials` lists every trial as
-  `{"checks": {...}, "latency_s": ...}`. `error` and `judge_errors` collect
-  the errors of every trial; `reasons`, `actuals`, `latency_s`, `trace_url`
-  and `turns_detail` come from the last trial. The row's verdict is the
+  `{"checks": {...}, "reasons": {...}, "latency_s": ...}`, plus `actuals`
+  when a check failed on it. `error` and `judge_errors` collect
+  the errors of every trial; the row's own `reasons`, `actuals`, `latency_s`, `trace_url`
+  and `turns_detail` come from the last trial. Runs written before
+  2026-12-18 have no `reasons` or `actuals` on their trials: they kept the
+  last trial's only, so the scorer's reasons for earlier attempts are lost
+  for them (BENCHMARK review of the 26 Nov 2026 run). A multi-turn trial
+  flattens its turns' reasons under the turn prefix (`t2.state_delta`), as
+  `actuals` are. The row's verdict is the
   majority of its attempts' verdicts (`buckets.row_verdict`, since
   2026-10-28), not a reading of those per-check majorities.
 - **Ground truth is recorded, not trusted.** A case carrying

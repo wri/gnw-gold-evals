@@ -67,6 +67,20 @@ def test_page_built_by_the_tool_validates(built):
     assert all("attempt_errors" in q and "run_id" in q for q in built["questions"])
 
 
+def test_page_from_a_run_that_keeps_trial_reasons_validates(tmp_path):
+    run, bench, cases, art = setup(tmp_path)
+    for result in run["results"]:
+        for trial in result["trials"]:
+            trial["reasons"] = {"aoi_id_match": "picked another area"}
+            trial["actuals"] = {"aoi_id_match": "['BRA.13_1']"}
+        result["trials"][0]["checks"]["internal_text_absent"] = 0.0
+    page = json.loads(json.dumps(bp.build_page(run, bench, cases, art)))
+    failed = [f for q in page["questions"] for f in q["failed_checks"]]
+    assert failed and all(len(f["per_trial_reason"]) == 3 for f in failed)
+    assert all(q["issues"][0]["check"] == "internal_text_absent" for q in page["questions"])
+    assert not errors(page)
+
+
 def test_combined_page_with_sources_validates(built):
     built["run"]["sources"] = [{"run_id": "a", "started": "2026-10-22T09:00:00Z", "questions": 1},
                                {"run_id": "r", "started": "2026-10-23T09:00:00Z", "questions": 1}]

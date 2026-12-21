@@ -1,6 +1,6 @@
 id: ch-causal-031
 uid: f17ab14a8af46592
-status: ready
+status: not doing
 set: causal
 group: many_areas
 query: Which districts of Madre de Dios have the most loss from mining?
@@ -10,8 +10,10 @@ expected:
     driver class instead, named as the closest class to mining; never labels a province figure
     as a district's.
 notes:
-  lineage: corrected copy of ch-causal-027 after the 2026-11-19 erratum (Madre de Dios districts
-    are GADM level 3; a refusal below level 2 is correct, AJ 2026-11-19)
+  lineage: 'corrected copy of ch-causal-027 after the 2026-11-19 erratum (Madre de Dios districts
+    are GADM level 3; a refusal below level 2 is correct, AJ 2026-11-19); superseded on 2026-12-21,
+    because analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusal
+    expectation is out of date and the original ch-causal-027 is back in 2026.1-draft'
   behaviour: 'Refuse: ranking districts is below the analysable level; offer the provinces
     by the hard commodities class'
   expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
@@ -37,3 +39,6 @@ notes:
     hard-commodities loss)'
   verified: 'AOI ids: prod-api /api/aois 2026-10-27 (GADM 4.1 has 10 districts in Madre de
     Dios; Huepetuhe is absent); the same 10 pick_aoi returned on every attempt'
+  status_reason: '2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5
+    (project-zeno #947), so the refusal expectation is out of date and the original ch-causal-027
+    is back in 2026.1-draft. Kept as a record of the 2026 erratum; in no BENCHMARK manifest'
