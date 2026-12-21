@@ -1,19 +1,27 @@
 id: ch-quant-255
-uid: 8450c664eb51cfdf
+uid: 8faae3def7819435
 status: ready
 set: quantification
 group: tcl-fires
 query: how large is the burned area in Natuna district, and per sub-district in Natuna?
 expected:
-  aoi_ids: IDN.16.6
   dataset_id: '10'
   data_pull: 'TRUE'
   figure: sum(tree_cover_loss_from_fires_area_ha)
-  text: Says the figure is tree cover loss from fires, not total burned area; gives no per-kecamatan
-    figures it did not pull, and says if it cannot break the figure down by kecamatan.
+  text: Says the figure is tree cover loss from fires, not total burned area; gives it for
+    Natuna district and for each of its kecamatan (sub-districts) from pulled data, and gives
+    no per-kecamatan figure it did not pull. It does not say that analysis stops at district
+    level.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: English twin written for ch-quant-255-id (id-n-038);
-    real id user prompt, trace trace 2026-10'
+    real id user prompt, trace trace 2026-10; 2026-12-21: aoi_ids IDN.16.6 dropped and the
+    text now asks for the per-kecamatan figures (it allowed a reply that could not break the
+    figure down), because analysis accepts areas down to GADM level 5 (project-zeno #947),
+    so a pull for the kecamatan of Natuna must pass; as in ch-refusal-039, no area id is pinned,
+    because the agent may pull the district, its kecamatan, or both in two pulls; Natuna (IDN.16.6,
+    GADM level 2) has 12 level-3 kecamatan in a read-only query of the local geometries_gadm
+    table (zeno-data) on 2026-12-21, under the 50 units below level 2 that the analytics API
+    takes per request'
   pair_id: id-n-038
   benchmark_type: quantification
   use_cases: UC5

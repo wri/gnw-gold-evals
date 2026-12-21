@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "8ae3549712915dc1",
+  "caseset_version": "058a72fffaaf7ca9",
   "case_count": 1766,
   "cases": [
     {
@@ -29278,13 +29278,12 @@
     },
     {
       "id": "ch-quant-255",
-      "uid": "8450c664eb51cfdf",
+      "uid": "8faae3def7819435",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
       "query": "how large is the burned area in Natuna district, and per sub-district in Natuna?",
       "expected_fields": [
-        "aoi_ids",
         "data_pull",
         "dataset_id",
         "figure",
@@ -29292,7 +29291,6 @@
       ],
       "implied_checks": [
         "answered_without_data",
-        "aoi_id_match",
         "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"
@@ -29304,13 +29302,12 @@
     },
     {
       "id": "ch-quant-255-id",
-      "uid": "0403bd8166b6bd63",
+      "uid": "4e2a092c76ca205b",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready",
       "query": "berapa luas terbakar di Kabupaten Natuna dan perkecamatan di Natuna?",
       "expected_fields": [
-        "aoi_ids",
         "data_pull",
         "dataset_id",
         "figure",
@@ -29318,7 +29315,6 @@
       ],
       "implied_checks": [
         "answered_without_data",
-        "aoi_id_match",
         "data_pull_exists",
         "dataset_id_match",
         "expected_text_match"

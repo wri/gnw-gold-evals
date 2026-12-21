@@ -1,5 +1,5 @@
 {
-  "caseset_version": "8ae3549712915dc1",
+  "caseset_version": "058a72fffaaf7ca9",
   "case_count": 1766,
   "source": "challenge-map-v1.csv",
   "cases": [
@@ -8454,14 +8454,14 @@
     },
     {
       "id": "ch-quant-255",
-      "uid": "8450c664eb51cfdf",
+      "uid": "8faae3def7819435",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready"
     },
     {
       "id": "ch-quant-255-id",
-      "uid": "0403bd8166b6bd63",
+      "uid": "4e2a092c76ca205b",
       "set": "quantification",
       "group": "tcl-fires",
       "status": "ready"

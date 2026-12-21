@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 8ae3549712915dc1` · 1766 cases · not doing 2 · ready 1729 · todo 35 · **1764 active** (everything but `not doing` runs by default)
+`caseset_version 058a72fffaaf7ca9` · 1766 cases · not doing 2 · ready 1729 · todo 35 · **1764 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-21_
 
@@ -115,7 +115,7 @@ exists.
 | field | cases | switches on |
 |---|---|---|
 | dataset_id | 1173 | dataset_id_match |
-| aoi_ids | 1056 | aoi_id_match |
+| aoi_ids | 1054 | aoi_id_match |
 | data_pull | 962 | data_pull_exists, answered_without_data |
 | text | 807 | expected_text_match |
 | start_date | 517 | date_extraction (a pulled window containing the period passes), answer_period_match |

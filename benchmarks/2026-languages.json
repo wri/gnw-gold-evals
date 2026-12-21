@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "8ae3549712915dc1"
+    "caseset_version": "058a72fffaaf7ca9"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -4598,7 +4598,7 @@
       "twin_uid": "3cdbc08e3c65dcba"
     },
     {
-      "uid": "8450c664eb51cfdf",
+      "uid": "8faae3def7819435",
       "id": "ch-quant-255",
       "type": "quantification",
       "set": "quantification",
@@ -4610,7 +4610,7 @@
       ]
     },
     {
-      "uid": "0403bd8166b6bd63",
+      "uid": "4e2a092c76ca205b",
       "id": "ch-quant-255-id",
       "type": "quantification",
       "set": "quantification",
@@ -4621,7 +4621,7 @@
         "explanation"
       ],
       "language": "id",
-      "twin_uid": "8450c664eb51cfdf"
+      "twin_uid": "8faae3def7819435"
     },
     {
       "uid": "225bc4cb68cf4c81",
