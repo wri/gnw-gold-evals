@@ -1,5 +1,5 @@
 {
-  "caseset_version": "8f9314d3b12ab470",
+  "caseset_version": "5e7474020fbeb74d",
   "case_count": 1766,
   "source": "challenge-map-v1.csv",
   "cases": [
@@ -5003,7 +5003,7 @@
     },
     {
       "id": "ch-mon-008-es",
-      "uid": "2448c6549d5cf49f",
+      "uid": "0ad840843238ae1d",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready"

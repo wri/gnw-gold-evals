@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "8f9314d3b12ab470",
+  "caseset_version": "5e7474020fbeb74d",
   "case_count": 1766,
   "statuses": {
     "ready": 1731,
@@ -610,7 +610,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1303,
+      "dedicated": 1304,
       "shared_only": 0
     },
     "analysis": {
@@ -626,24 +626,24 @@
       "shared_only": 0
     },
     "scope": {
-      "dedicated": 546,
+      "dedicated": 547,
       "shared_only": 0
     }
   },
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1162,
+      "cases": 1163,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1045,
+      "cases": 1046,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 951,
+      "cases": 952,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
@@ -688,7 +688,7 @@
     },
     {
       "field": "accept_nudge_offering",
-      "cases": 81,
+      "cases": 82,
       "switches_on": "accepted_nudge_match (nudge path; pull-path checks n/a there)"
     },
     {
@@ -948,8 +948,8 @@
         "dataset_id": "11",
         "dataset_name": "Integrated alerts",
         "missing_instructions": [],
-        "cases": 163,
-        "answer_graded": 53,
+        "cases": 164,
+        "answer_graded": 54,
         "parameters": [],
         "context_layers": [
           {

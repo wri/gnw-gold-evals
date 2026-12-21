@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "8f9314d3b12ab470",
+  "caseset_version": "5e7474020fbeb74d",
   "case_count": 1766,
   "cases": [
     {
@@ -17006,19 +17006,30 @@
     },
     {
       "id": "ch-mon-008-es",
-      "uid": "2448c6549d5cf49f",
+      "uid": "0ad840843238ae1d",
       "set": "monitoring",
       "group": "recent_default",
       "status": "ready",
       "query": "Muéstrame las alertas recientes de incendio y de deforestación alrededor de Puerto Suárez, Bolivia",
       "expected_fields": [
+        "accept_nudge_offering",
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
         "text"
       ],
       "implied_checks": [
+        "accepted_nudge_match",
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
         "expected_text_match"
       ],
       "intent": "monitoring",
-      "dataset_ids": []
+      "dataset_ids": [
+        "11"
+      ]
     },
     {
       "id": "ch-mon-009",
