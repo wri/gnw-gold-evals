@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "5e7474020fbeb74d",
+  "caseset_version": "87205781a77615b4",
   "case_count": 1766,
   "cases": [
     {
@@ -27406,35 +27406,57 @@
     },
     {
       "id": "ch-quant-216",
-      "uid": "3890f05493078101",
+      "uid": "0ea30208963205a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "Calculation of forest cover loss in Morona District, Loreto Region, from 2010 to 2024",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-216-es",
-      "uid": "78b708d5d724ef90",
+      "uid": "c1dea451dbc63ed9",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "Cálculo de pérdida de cobertura forestal en el Distrito de Morona Región Loreto desde 2010 a 2024",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-217",
@@ -27804,35 +27826,51 @@
     },
     {
       "id": "ch-quant-224",
-      "uid": "0c6cc5ba36935d01",
+      "uid": "8992e49f2cf1b608",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "show me the land uses in Valdepeñas, Ciudad Real province, Spain",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-224-es",
-      "uid": "6cdb2e9b6acef5ae",
+      "uid": "9586a0f2295ba02c",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "muestrame los usos del suelo en Valdepeñas, provincia de Ciudad real, españa",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-225",

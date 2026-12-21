@@ -1,5 +1,5 @@
 {
-  "caseset_version": "5e7474020fbeb74d",
+  "caseset_version": "87205781a77615b4",
   "case_count": 1766,
   "source": "challenge-map-v1.csv",
   "cases": [
@@ -7908,14 +7908,14 @@
     },
     {
       "id": "ch-quant-216",
-      "uid": "3890f05493078101",
+      "uid": "0ea30208963205a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-216-es",
-      "uid": "78b708d5d724ef90",
+      "uid": "c1dea451dbc63ed9",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
@@ -8020,14 +8020,14 @@
     },
     {
       "id": "ch-quant-224",
-      "uid": "0c6cc5ba36935d01",
+      "uid": "8992e49f2cf1b608",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
     },
     {
       "id": "ch-quant-224-es",
-      "uid": "6cdb2e9b6acef5ae",
+      "uid": "9586a0f2295ba02c",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"

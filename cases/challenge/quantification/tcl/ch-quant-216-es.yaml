@@ -1,5 +1,5 @@
 id: ch-quant-216-es
-uid: 78b708d5d724ef90
+uid: c1dea451dbc63ed9
 status: ready
 set: quantification
 group: tcl
@@ -8,11 +8,17 @@ twin: ch-quant-216
 query: Cálculo de pérdida de cobertura forestal en el Distrito de Morona Región Loreto desde
   2010 a 2024
 expected:
-  text: Declines to analyse tree cover loss at district level, and may offer Alto Amazonas
-    province instead; never labels a province figure as Morona's.
+  aoi_ids: PER.17.1.7
+  data_pull: 'TRUE'
+  dataset_id: '4'
+  end_date: '2024-12-31'
+  figure: sum(area_ha) where tree_cover_loss_year in 2010..2024
+  start_date: '2010-01-01'
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: prompt as typed (es-n-016); real es user prompt,
-    trace trace 2026-03'
+    trace trace 2026-03; 2026-12-21: expectation back to the data pull of 2026-11-18, because
+    analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusal expectation
+    of 2026-11-19 is out of date'
   pair_id: es-n-016
   benchmark_type: quantification
   use_cases: UC5
