@@ -460,7 +460,7 @@ Spanish and Indonesian pilot and full run (2026-11-18 and 2026-11-19).
 
 ### 8. Standing rules
 
-AJ's rules for every language (2026-11-18 and 2026-11-19):
+AJ's rules for every language (2026-11-18, 2026-11-19 and 2026-12-21):
 
 - Expectations stay in English; both sides of a pair hold the same ones.
   Never edit one side only.
@@ -476,8 +476,11 @@ AJ's rules for every language (2026-11-18 and 2026-11-19):
   forest readings both pass. "Deforestation" alone scores no forest filter.
 - Both readings of "last N years" pass (for 5 years: 2021 to 2025, or 2020
   to 2024). A KBA and a protected area with the same name both pass.
-- A village or sub-district is an expected refusal. An island or another
-  place a user cannot select is a text-only row (as `ch-aoi-091`).
+- Analysis accepts areas down to GADM level 5 (project-zeno #947), so a
+  named village or sub-district that the area index holds is expected to
+  be analysed, not refused (2026-12-21; from 2026-11-19 it was an expected
+  refusal). An island or another place a user cannot select is a
+  text-only row (as `ch-aoi-091`).
 - A row whose type or cohort has no `2026` member moves to the nearest that
   has one. No imagery questions: no check scores imagery.
 - A frozen `2026` member gets an erratum and a corrected copy, which
