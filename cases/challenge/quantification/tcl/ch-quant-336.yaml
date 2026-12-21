@@ -15,7 +15,7 @@ notes:
   behaviour: Answer with primary forest extent and loss (dashboard-style stats)
   lineage: 'corrected copy of ch-quant-164 (bm26-133) after the 2026-12-18 erratum (primary
     forest loss data start in 2002, not 2001; WRI expert review of run 20261126T163354Z_prod).
-    Originally: benchmark v2026 BEF sheet 2026-10-22 (bm26-133); Map exploration research
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-133); Map exploration research
     (Malaysia dashboard stats); USY-001512'
   expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
     needs human review; expert review 2026-12-18'

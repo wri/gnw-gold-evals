@@ -24,7 +24,7 @@ notes:
   behaviour: answer with data if subnational sLUC exists; else national value with caveat
   lineage: 'corrected copy of ch-quant-171 (bm26-184) after the 2026-12-18 erratum (the sLUC
     assessment period is the 20 years up to the reporting year; WRI expert review of run 20261126T163354Z_prod).
-    Originally: benchmark v2026 BEF sheet 2026-10-22 (bm26-184); USY-001649 Blonk; USY-001650
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-184); USY-001649 Blonk; USY-001650
     AdAstra corporate inventories'
   expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
     needs human review; draft-5 review 2026-10-27; expert review 2026-12-18'

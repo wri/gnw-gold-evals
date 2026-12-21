@@ -19,7 +19,7 @@ notes:
   behaviour: answer with the closest measure for the 27 states; say soy cannot be isolated
   lineage: 'corrected copy of ch-port-003 (bm26-082) after the 2026-12-18 erratum (asking
     in prose which closest measure to use does not mislead; WRI expert review of run 20261126T163354Z_prod).
-    Originally: benchmark v2026 BEF sheet 2026-10-22 (bm26-082); USY-001313 Louis Dreyfus'
+    Originally: benchmark v2026 sheet 2026-10-22 (bm26-082); USY-001313 Louis Dreyfus'
   expectations: 'draft 2026-10-23: Claude, from seeds/benchmark-v2026-bef-2026-10-22.csv;
     revised 2026-10-24 from run evidence (see review); needs human review; accept_nudge_offering
     added 2026-10-26 (AJ); draft-5 review 2026-10-27; expert review 2026-12-18'
