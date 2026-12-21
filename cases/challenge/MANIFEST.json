@@ -1,5 +1,5 @@
 {
-  "caseset_version": "87205781a77615b4",
+  "caseset_version": "8ae3549712915dc1",
   "case_count": 1766,
   "source": "challenge-map-v1.csv",
   "cases": [
@@ -8342,14 +8342,14 @@
     },
     {
       "id": "ch-quant-247",
-      "uid": "3deac4ffda9dbef9",
+      "uid": "528e2488578e1ebf",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-247-id",
-      "uid": "40ca72d3fab0596e",
+      "uid": "3d0c2284a38bb616",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
@@ -8440,14 +8440,14 @@
     },
     {
       "id": "ch-quant-254",
-      "uid": "a63e186bb238c1cb",
+      "uid": "3cdbc08e3c65dcba",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
     },
     {
       "id": "ch-quant-254-id",
-      "uid": "9c49ca3774ec9f19",
+      "uid": "a2a4b56ba8d268a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready"
@@ -9392,14 +9392,14 @@
     },
     {
       "id": "ch-quant-322",
-      "uid": "e17569a359b67c7e",
+      "uid": "5d2a5f434c7213cc",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"
     },
     {
       "id": "ch-quant-322-fr",
-      "uid": "5c809e75ffb5c950",
+      "uid": "8098b62706bb850f",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready"

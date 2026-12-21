@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 87205781a77615b4` · 1766 cases · not doing 2 · ready 1729 · todo 35 · **1764 active** (everything but `not doing` runs by default)
+`caseset_version 8ae3549712915dc1` · 1766 cases · not doing 2 · ready 1729 · todo 35 · **1764 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-21_
 
@@ -104,9 +104,9 @@ exists.
 
 | bucket | via dedicated check | via shared only | total | of active |
 |---|---|---|---|---|
-| retrieval | 1308 | 0 | 1308 | 74% |
+| retrieval | 1314 | 0 | 1314 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 815 | 0 | 815 | 46% |
+| explanation | 809 | 0 | 809 | 46% |
 | output | 0 | 0 | 0 | 0% |
 | scope | 547 | 0 | 547 | 31% |
 
@@ -114,13 +114,13 @@ exists.
 
 | field | cases | switches on |
 |---|---|---|
-| dataset_id | 1167 | dataset_id_match |
-| aoi_ids | 1050 | aoi_id_match |
-| data_pull | 956 | data_pull_exists, answered_without_data |
-| text | 813 | expected_text_match |
-| start_date | 513 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| end_date | 512 | date_extraction (a pulled window containing the period passes), answer_period_match |
-| figure | 500 | figure_match (computed from the agent's own pulled table) |
+| dataset_id | 1173 | dataset_id_match |
+| aoi_ids | 1056 | aoi_id_match |
+| data_pull | 962 | data_pull_exists, answered_without_data |
+| text | 807 | expected_text_match |
+| start_date | 517 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| end_date | 516 | date_extraction (a pulled window containing the period passes), answer_period_match |
+| figure | 506 | figure_match (computed from the agent's own pulled table) |
 | forbidden_tools | 270 | forbidden_tools_absent |
 | context_layer | 243 | context_layer_match |
 | scope | 187 | scope_match |
@@ -164,10 +164,10 @@ answer-graded column) exercise the other three.
 
 | id | dataset | cases | answer-graded | parameters covered | context layers covered |
 |---|---|---|---|---|---|
-| 1 | Global land cover | 106 | 39 | — | — |
+| 1 | Global land cover | 108 | 39 | — | — |
 | 2 | Global natural/semi-natural grassland extent | 69 | 8 | — | — |
 | 3 | SBTN Natural Lands Map | 84 | 24 | — | — |
-| 4 | Tree cover loss | 384 | 139 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
+| 4 | Tree cover loss | 388 | 139 | canopy_cover ×15 | primary_forest ×39, intact_forest ×6, natural_forest ×4 |
 | 5 | Tree cover gain | 57 | 9 | — | — |
 | 6 | Forest greenhouse gas net flux | 76 | 17 | canopy_cover ×5 | — |
 | 7 | Tree cover | 79 | 33 | canopy_cover ×12 | primary_forest ×14 |

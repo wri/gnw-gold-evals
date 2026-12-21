@@ -7,7 +7,7 @@
   "pairs_with": "2026",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "87205781a77615b4"
+    "caseset_version": "8ae3549712915dc1"
   },
   "sampling": {
     "tool": "tools/benchmark_languages.py",
@@ -4400,28 +4400,28 @@
       "twin_uid": "1abecc14e96369dc"
     },
     {
-      "uid": "3deac4ffda9dbef9",
+      "uid": "528e2488578e1ebf",
       "id": "ch-quant-247",
       "type": "quantification",
       "set": "quantification",
       "cohort": "tcl",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ]
     },
     {
-      "uid": "40ca72d3fab0596e",
+      "uid": "3d0c2284a38bb616",
       "id": "ch-quant-247-id",
       "type": "quantification",
       "set": "quantification",
       "cohort": "tcl",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ],
       "language": "id",
-      "twin_uid": "3deac4ffda9dbef9"
+      "twin_uid": "528e2488578e1ebf"
     },
     {
       "uid": "784b3c33378159b0",
@@ -4574,28 +4574,28 @@
       "twin_uid": "a7320c303c1c6c2d"
     },
     {
-      "uid": "a63e186bb238c1cb",
+      "uid": "3cdbc08e3c65dcba",
       "id": "ch-quant-254",
       "type": "quantification",
       "set": "quantification",
       "cohort": "tcl",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ]
     },
     {
-      "uid": "9c49ca3774ec9f19",
+      "uid": "a2a4b56ba8d268a1",
       "id": "ch-quant-254-id",
       "type": "quantification",
       "set": "quantification",
       "cohort": "tcl",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ],
       "language": "id",
-      "twin_uid": "a63e186bb238c1cb"
+      "twin_uid": "3cdbc08e3c65dcba"
     },
     {
       "uid": "8450c664eb51cfdf",
@@ -6294,28 +6294,28 @@
       "twin_uid": "056c3dd844c9f6d8"
     },
     {
-      "uid": "e17569a359b67c7e",
+      "uid": "5d2a5f434c7213cc",
       "id": "ch-quant-322",
       "type": "quantification",
       "set": "quantification",
       "cohort": "land-cover",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ]
     },
     {
-      "uid": "5c809e75ffb5c950",
+      "uid": "8098b62706bb850f",
       "id": "ch-quant-322-fr",
       "type": "quantification",
       "set": "quantification",
       "cohort": "land-cover",
       "difficulty": "",
       "stages": [
-        "explanation"
+        "retrieval"
       ],
       "language": "fr",
-      "twin_uid": "e17569a359b67c7e"
+      "twin_uid": "5d2a5f434c7213cc"
     },
     {
       "uid": "8cc55ad2dd906e60",

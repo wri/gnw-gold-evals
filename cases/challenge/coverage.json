@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "87205781a77615b4",
+  "caseset_version": "8ae3549712915dc1",
   "case_count": 1766,
   "statuses": {
     "not doing": 2,
@@ -613,7 +613,7 @@
   ],
   "bucket_coverage": {
     "retrieval": {
-      "dedicated": 1308,
+      "dedicated": 1314,
       "shared_only": 0
     },
     "analysis": {
@@ -621,7 +621,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 815,
+      "dedicated": 809,
       "shared_only": 0
     },
     "output": {
@@ -636,37 +636,37 @@
   "expected_fields": [
     {
       "field": "dataset_id",
-      "cases": 1167,
+      "cases": 1173,
       "switches_on": "dataset_id_match"
     },
     {
       "field": "aoi_ids",
-      "cases": 1050,
+      "cases": 1056,
       "switches_on": "aoi_id_match"
     },
     {
       "field": "data_pull",
-      "cases": 956,
+      "cases": 962,
       "switches_on": "data_pull_exists, answered_without_data"
     },
     {
       "field": "text",
-      "cases": 813,
+      "cases": 807,
       "switches_on": "expected_text_match"
     },
     {
       "field": "start_date",
-      "cases": 513,
+      "cases": 517,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "end_date",
-      "cases": 512,
+      "cases": 516,
       "switches_on": "date_extraction (a pulled window containing the period passes), answer_period_match"
     },
     {
       "field": "figure",
-      "cases": 500,
+      "cases": 506,
       "switches_on": "figure_match (computed from the agent's own pulled table)"
     },
     {
@@ -809,7 +809,7 @@
         "dataset_id": "1",
         "dataset_name": "Global land cover",
         "missing_instructions": [],
-        "cases": 106,
+        "cases": 108,
         "answer_graded": 39,
         "parameters": [],
         "context_layers": []
@@ -836,7 +836,7 @@
         "dataset_id": "4",
         "dataset_name": "Tree cover loss",
         "missing_instructions": [],
-        "cases": 384,
+        "cases": 388,
         "answer_graded": 139,
         "parameters": [
           {

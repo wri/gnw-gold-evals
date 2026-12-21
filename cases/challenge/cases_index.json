@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "87205781a77615b4",
+  "caseset_version": "8ae3549712915dc1",
   "case_count": 1766,
   "cases": [
     {
@@ -28876,35 +28876,57 @@
     },
     {
       "id": "ch-quant-247",
-      "uid": "3deac4ffda9dbef9",
+      "uid": "528e2488578e1ebf",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "based on the Hansen data, I want to get the deforestation value for Beginci Darat village, Ketapang district, from 2020 to 2025",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-247-id",
-      "uid": "40ca72d3fab0596e",
+      "uid": "3d0c2284a38bb616",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "berdasarkan data hansen, saya ingin mendapatkan nilai deforestasi di desa beginci darat kabupaten ketapang dari tahun 2020-2025",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-248",
@@ -29202,35 +29224,57 @@
     },
     {
       "id": "ch-quant-254",
-      "uid": "a63e186bb238c1cb",
+      "uid": "3cdbc08e3c65dcba",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "how much tree cover loss was there from 2010 to 2025 in Girimulyo sub-district, Kulon Progo district?",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-254-id",
-      "uid": "9c49ca3774ec9f19",
+      "uid": "a2a4b56ba8d268a1",
       "set": "quantification",
       "group": "tcl",
       "status": "ready",
       "query": "tree cover loss 2010-2025 di kecamatan girimulyo, kabupaten kulon progo berapa?",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "end_date",
+        "figure",
+        "start_date"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match",
+        "date_extraction"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "4"
+      ]
     },
     {
       "id": "ch-quant-255",
@@ -32264,35 +32308,51 @@
     },
     {
       "id": "ch-quant-322",
-      "uid": "e17569a359b67c7e",
+      "uid": "5d2a5f434c7213cc",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "I would like to know the vegetation cover of the arrondissement of Bokito in the department of Mbam Inoubou, Centre region in Cameroon",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-322-fr",
-      "uid": "5c809e75ffb5c950",
+      "uid": "8098b62706bb850f",
       "set": "quantification",
       "group": "land-cover",
       "status": "ready",
       "query": "J'aimerais connaitre la couverture végétale de l'arrondissement de Bokito dans le département du Mbam Inoubou, région du Centre au Cameroun",
       "expected_fields": [
-        "text"
+        "aoi_ids",
+        "data_pull",
+        "dataset_id",
+        "figure"
       ],
       "implied_checks": [
-        "expected_text_match"
+        "answered_without_data",
+        "aoi_id_match",
+        "data_pull_exists",
+        "dataset_id_match"
       ],
       "intent": "quantification",
-      "dataset_ids": []
+      "dataset_ids": [
+        "1"
+      ]
     },
     {
       "id": "ch-quant-323",

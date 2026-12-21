@@ -1,16 +1,25 @@
 id: ch-quant-254
-uid: a63e186bb238c1cb
+uid: 3cdbc08e3c65dcba
 status: ready
 set: quantification
 group: tcl
 query: how much tree cover loss was there from 2010 to 2025 in Girimulyo sub-district, Kulon
   Progo district?
 expected:
-  text: Declines to analyse tree cover loss at sub-district (kecamatan) level, and may offer
-    Kulon Progo district instead; never labels a district figure as Girimulyo's.
+  aoi_ids: IDN.33.4.2
+  dataset_id: '4'
+  start_date: '2010-01-01'
+  end_date: '2025-12-31'
+  data_pull: 'TRUE'
+  figure: sum(area_ha) where tree_cover_loss_year in 2010..2025
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-18: English twin written for ch-quant-254-id (id-n-037);
-    real id user prompt, trace trace 2026-10'
+    real id user prompt, trace trace 2026-10; 2026-12-21: expectation changed from a decline
+    at sub-district (kecamatan) level to a data pull for Girimulyo, because analysis accepts
+    areas down to GADM level 5 (project-zeno #947); Girimulyo is IDN.33.4.2, a GADM level-3
+    sub-district in Kulon Progo, found by a read-only query of the local geometries_gadm table
+    (zeno-data) on 2026-12-21: the only Girimulyo sub-district in Kulon Progo (the eight other
+    Girimulyo rows are level-4 villages in other districts); keys and figure as ch-quant-244'
   pair_id: id-n-037
   benchmark_type: quantification
   use_cases: UC5
