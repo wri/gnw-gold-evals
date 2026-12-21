@@ -4,10 +4,11 @@
   "caseset_version": "5e7474020fbeb74d",
   "case_count": 1766,
   "statuses": {
-    "ready": 1731,
+    "not doing": 2,
+    "ready": 1729,
     "todo": 35
   },
-  "active_count": 1766,
+  "active_count": 1764,
   "groups": [
     {
       "group": "acronyms",
@@ -294,9 +295,10 @@
     {
       "group": "many_areas",
       "cases": 5,
-      "active": 5,
+      "active": 4,
       "statuses": {
-        "ready": 5
+        "not doing": 1,
+        "ready": 4
       }
     },
     {
@@ -391,9 +393,10 @@
     {
       "group": "recent_default",
       "cases": 10,
-      "active": 10,
+      "active": 9,
       "statuses": {
-        "ready": 10
+        "not doing": 1,
+        "ready": 9
       }
     },
     {
@@ -618,7 +621,7 @@
       "shared_only": 0
     },
     "explanation": {
-      "dedicated": 821,
+      "dedicated": 819,
       "shared_only": 0
     },
     "output": {
@@ -648,7 +651,7 @@
     },
     {
       "field": "text",
-      "cases": 819,
+      "cases": 817,
       "switches_on": "expected_text_match"
     },
     {
@@ -979,6 +982,18 @@
     }
   },
   "parked": [
+    {
+      "id": "ch-causal-031",
+      "status": "not doing",
+      "group": "many_areas",
+      "reason": "2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusal expectation is out of date and the original ch-causal-027 is back in 2026.1-draft. Kept as a record of the 2026 erratum; in no BENCHMARK manifest"
+    },
+    {
+      "id": "ch-mon-074",
+      "status": "not doing",
+      "group": "recent_default",
+      "reason": "2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusal expectation is out of date and the original ch-mon-008 is back in 2026.1-draft. Kept as a record of the 2026 erratum; in no BENCHMARK manifest"
+    },
     {
       "id": "ch-aoi-095",
       "status": "todo",

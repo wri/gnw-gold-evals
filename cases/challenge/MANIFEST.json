@@ -1569,7 +1569,7 @@
       "uid": "f17ab14a8af46592",
       "set": "causal",
       "group": "many_areas",
-      "status": "ready"
+      "status": "not doing"
     },
     {
       "id": "ch-causal-032",
@@ -5643,7 +5643,7 @@
       "uid": "d50cbd3438c371ae",
       "set": "monitoring",
       "group": "recent_default",
-      "status": "ready"
+      "status": "not doing"
     },
     {
       "id": "ch-mon-075",

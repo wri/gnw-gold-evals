@@ -6,7 +6,7 @@ is stale (`--check`). Coverage counts use **gating** checks only;
 info-only checks are listed separately (they never enter a verdict).
 Terms are defined in the [README glossary](../../README.md#glossary).
 
-`caseset_version 5e7474020fbeb74d` · 1766 cases · ready 1731 · todo 35 · **1766 active** (everything but `not doing` runs by default)
+`caseset_version 5e7474020fbeb74d` · 1766 cases · not doing 2 · ready 1729 · todo 35 · **1764 active** (everything but `not doing` runs by default)
 
 _Last updated: 2026-12-21_
 
@@ -49,7 +49,7 @@ _Last updated: 2026-12-21_
 | integrated-alerts | 64 | 64 | ready 64 |
 | land-cover | 81 | 81 | ready 81 |
 | many-areas | 52 | 52 | ready 52 |
-| many_areas | 5 | 5 | ready 5 |
+| many_areas | 5 | 4 | not doing 1, ready 4 |
 | method | 76 | 76 | ready 76 |
 | monthly_recent | 3 | 3 | ready 3 |
 | multi | 18 | 18 | ready 18 |
@@ -61,7 +61,7 @@ _Last updated: 2026-12-21_
 | premise_check | 4 | 4 | ready 4 |
 | ranking | 8 | 8 | ready 8 |
 | recent_area | 13 | 13 | ready 13 |
-| recent_default | 10 | 10 | ready 10 |
+| recent_default | 10 | 9 | not doing 1, ready 9 |
 | recent_presence | 9 | 9 | ready 9 |
 | recent_rank | 2 | 2 | ready 2 |
 | recent_summary | 2 | 2 | ready 2 |
@@ -106,7 +106,7 @@ exists.
 |---|---|---|---|---|
 | retrieval | 1304 | 0 | 1304 | 74% |
 | analysis | 32 | 0 | 32 | 2% |
-| explanation | 821 | 0 | 821 | 46% |
+| explanation | 819 | 0 | 819 | 46% |
 | output | 0 | 0 | 0 | 0% |
 | scope | 547 | 0 | 547 | 31% |
 
@@ -117,7 +117,7 @@ exists.
 | dataset_id | 1163 | dataset_id_match |
 | aoi_ids | 1046 | aoi_id_match |
 | data_pull | 952 | data_pull_exists, answered_without_data |
-| text | 819 | expected_text_match |
+| text | 817 | expected_text_match |
 | start_date | 511 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | end_date | 510 | date_extraction (a pulled window containing the period passes), answer_period_match |
 | figure | 496 | figure_match (computed from the agent's own pulled table) |
@@ -185,6 +185,8 @@ answer-graded column) exercise the other three.
 
 | id | status | group | reason |
 |---|---|---|---|
+| ch-causal-031 | not doing | many_areas | 2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusa... |
+| ch-mon-074 | not doing | recent_default | 2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusa... |
 | ch-aoi-095 | todo | expansion | — |
 | ch-aoi-098 | todo | expansion | — |
 | ch-aoi-099 | todo | expansion | — |

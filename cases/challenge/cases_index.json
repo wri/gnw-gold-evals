@@ -4654,7 +4654,7 @@
       "uid": "f17ab14a8af46592",
       "set": "causal",
       "group": "many_areas",
-      "status": "ready",
+      "status": "not doing",
       "behaviour": "Refuse: ranking districts is below the analysable level; offer the provinces by the hard commodities class",
       "query": "Which districts of Madre de Dios have the most loss from mining?",
       "expected_fields": [
@@ -19271,7 +19271,7 @@
       "uid": "d50cbd3438c371ae",
       "set": "monitoring",
       "group": "recent_default",
-      "status": "ready",
+      "status": "not doing",
       "difficulty": "hard",
       "behaviour": "refuse at municipality level; offer the parent province",
       "query": "Show me recent fire and deforestation alerts around Puerto Suárez, Bolivia",

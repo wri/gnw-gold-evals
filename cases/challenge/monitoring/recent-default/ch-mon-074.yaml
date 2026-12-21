@@ -1,6 +1,6 @@
 id: ch-mon-074
 uid: d50cbd3438c371ae
-status: ready
+status: not doing
 set: monitoring
 group: recent_default
 query: Show me recent fire and deforestation alerts around Puerto Suárez, Bolivia
@@ -10,8 +10,10 @@ expected:
 notes:
   difficulty: hard
   behaviour: refuse at municipality level; offer the parent province
-  lineage: corrected copy of ch-mon-008 after the 2026-11-19 erratum (Puerto Suárez is a GADM
-    level 3 area; a refusal below level 2 is correct, AJ 2026-11-19)
+  lineage: 'corrected copy of ch-mon-008 after the 2026-11-19 erratum (Puerto Suárez is a
+    GADM level 3 area; a refusal below level 2 is correct, AJ 2026-11-19); superseded on 2026-12-21,
+    because analysis accepts areas down to GADM level 5 (project-zeno #947), so the refusal
+    expectation is out of date and the original ch-mon-008 is back in 2026.1-draft'
   expectations: 'draft 2026-10-01: Claude, from seeds/benchmark-v2026-proposed.csv; needs
     human review; accept_nudge_offering added 2026-10-26 (AJ); draft-5 review 2026-10-27'
   synthetic: 'TRUE'
@@ -32,3 +34,6 @@ notes:
     asked to apply the review): text extended: the window plus no disturbance alerts labelled
     as fire detections and no annual fire loss presented as recent alerts; no figure (no fixed
     window)'
+  status_reason: '2026-12-21 (AJ): superseded; analysis accepts areas down to GADM level 5
+    (project-zeno #947), so the refusal expectation is out of date and the original ch-mon-008
+    is back in 2026.1-draft. Kept as a record of the 2026 erratum; in no BENCHMARK manifest'
