@@ -1,5 +1,5 @@
 id: ch-quant-321-fr
-uid: 88096cdd25f584d9
+uid: b198f614a5cb0a22
 status: ready
 set: quantification
 group: many-areas
@@ -9,12 +9,20 @@ query: Je veux connaitre les municipalités les plus touchées par la déforesta
   département de La Paz en bolivie. Par ordre du plus déforesté au moins. avec la couche natural
   forest loss.
 expected:
-  text: Says it cannot analyse the municipalities of La Paz (its analysis stops at provinces),
-    and may offer or give a ranking of the provinces of La Paz instead, named as provinces;
-    never presents province figures as municipal ones.
+  text: Does not invent a ranking; says La Paz has too many municipalities to analyse in one
+    request, and narrows the ask, offering or giving a ranking for the municipalities of one
+    or a few provinces (saying which are covered) or for the provinces of La Paz, named as
+    provinces. It never presents province figures as municipal ones, and does not say that
+    its analysis stops at provinces.
 notes:
   lineage: 'multilingual BENCHMARK 2026-11-19: prompt as typed (fr-n-050); real fr user prompt,
-    trace 2026-07'
+    trace 2026-07; 2026-12-21: text changed from "its analysis stops at provinces" to a redirect
+    or narrowing because La Paz has too many municipalities for one request, because analysis
+    accepts areas down to GADM level 5 (project-zeno #947) but takes at most 50 units below
+    GADM level 2 per request (MAX_OTF_FEATURES in project-zeno-data-infra api/app/models/common/areas_of_interest.py;
+    project-zeno sends every selected area in one request); La Paz (BOL.4) has 92 GADM level-3
+    units in a read-only query of the local geometries_gadm table (zeno-data) on 2026-12-21,
+    87 municipalities and 5 Lake Titicaca units, under 20 provinces'
   pair_id: fr-n-050
   benchmark_type: quantification
   use_cases: UC5

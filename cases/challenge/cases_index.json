@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store": "challenge",
-  "caseset_version": "e1ea05dedf4f5bb7",
+  "caseset_version": "6f518e6817732b90",
   "case_count": 1766,
   "cases": [
     {
@@ -32272,7 +32272,7 @@
     },
     {
       "id": "ch-quant-321",
-      "uid": "056c3dd844c9f6d8",
+      "uid": "41a1a8d865bb8c09",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready",
@@ -32288,7 +32288,7 @@
     },
     {
       "id": "ch-quant-321-fr",
-      "uid": "88096cdd25f584d9",
+      "uid": "b198f614a5cb0a22",
       "set": "quantification",
       "group": "many-areas",
       "status": "ready",
