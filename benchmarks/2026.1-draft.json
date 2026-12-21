@@ -5,7 +5,7 @@
   "created": "2026-12-18",
   "source": {
     "cases_dir": "cases/challenge",
-    "caseset_version": "8f9314d3b12ab470",
+    "caseset_version": "5e7474020fbeb74d",
     "revised_from": "2026"
   },
   "sampling": {
@@ -194,7 +194,7 @@
         "reason": "needs a seeded test account (FIXTURE: Test Portfolio (25 custom polygons, preloaded in test account)); not runnable yet"
       }
     ],
-    "revision": "2026 with each of its 25 voided members replaced by its corrected copy (errata of 2026-11-19, 2026-11-27 and 2026-12-18); facets kept from the replaced member"
+    "revision": "2026 with each of its 25 voided members replaced by its corrected copy (errata of 2026-11-19, 2026-11-27 and 2026-12-18); facets kept from the replaced member; on 2026-12-21 ch-mon-008 and ch-causal-027 replaced their copies ch-mon-074 and ch-causal-031 again: analysis accepts areas down to GADM level 5 (project-zeno #947), so the copies' refusal expectation is out of date"
   },
   "stage_order": [
     "scope",
@@ -386,13 +386,15 @@
       "synthetic": true
     },
     {
-      "uid": "d50cbd3438c371ae",
-      "id": "ch-mon-074",
+      "uid": "b2e97b229a637777",
+      "id": "ch-mon-008",
       "type": "monitoring",
       "set": "monitoring",
       "cohort": "recent_default",
       "difficulty": "hard",
       "stages": [
+        "scope",
+        "retrieval",
         "explanation"
       ],
       "benchmark_id": "bm26-007",
@@ -4056,13 +4058,14 @@
       "synthetic": true
     },
     {
-      "uid": "f17ab14a8af46592",
-      "id": "ch-causal-031",
+      "uid": "633eb6ad958a67e0",
+      "id": "ch-causal-027",
       "type": "causal",
       "set": "causal",
       "cohort": "many_areas",
       "difficulty": "",
       "stages": [
+        "retrieval",
         "explanation"
       ],
       "benchmark_id": "bm26-248",
