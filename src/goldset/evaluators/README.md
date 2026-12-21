@@ -844,7 +844,7 @@ Only the pitfalls whose trigger matches go to the AI reviewer (`llm_judges.llm_j
 **Triage.**
 - A judge outage stays out of `judge_errors`, as for `ground_truth_answer`.
 - Triggers are English. A reply in another language reaches the reviewer only through English terms it keeps (dataset names usually stay English), so the check abstains more often there.
-- The rules are the specialists' (David for sLUC, Michelle for drivers and logging). Route a disputed verdict to them, and fix the rule, not the case.
+- The rules are the specialists' (one for sLUC, one for drivers and logging). Route a disputed verdict to them, and fix the rule, not the case.
 - Only the default judge backend (Haiku) is supported.
 
 ## `cited_claims_in_search_result`

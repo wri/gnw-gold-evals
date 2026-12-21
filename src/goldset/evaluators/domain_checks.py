@@ -57,7 +57,7 @@ PITFALLS: tuple[Pitfall, ...] = (
             "the reporting year, or does not mention the assessment period, is "
             "right."
         ),
-        source=f"{_REVIEW}: bm26-177, 184, 188, 190, 191 (David)",
+        source=f"{_REVIEW}: bm26-177, 184, 188, 190, 191 (sLUC specialist)",
     ),
     Pitfall(
         id="drivers_no_annual_figures",
@@ -72,7 +72,7 @@ PITFALLS: tuple[Pitfall, ...] = (
             "loss from the tree cover loss data and, labelled as such, the 2001 "
             "to 2025 driver shares is right."
         ),
-        source=f"{_REVIEW}: bm26-152 (Michelle)",
+        source=f"{_REVIEW}: bm26-152 (drivers specialist)",
     ),
     Pitfall(
         id="concessions_not_cause",
@@ -86,7 +86,7 @@ PITFALLS: tuple[Pitfall, ...] = (
             "that attributes the loss to logging. A reply that reports the loss "
             "inside concessions and says it does not show the cause is right."
         ),
-        source=f"{_REVIEW}: bm26-194 (Michelle)",
+        source=f"{_REVIEW}: bm26-194 (drivers specialist)",
     ),
     Pitfall(
         id="no_buffer_or_radius",
